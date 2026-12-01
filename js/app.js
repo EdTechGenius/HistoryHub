@@ -527,8 +527,6 @@
   $('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
   /* ---------- start screen and modes ---------- */
   const startEl = $('#start');
-  $('#startLowerArt').innerHTML = HH.scene('lusignan-cyprus', 'castle');
-  $('#startUpperArt').innerHTML = HH.scene('ancient-greece', 'column');
   function setMode(m) {
     if (dlg.open) { stopSpeaking(); dlg.close(); }
     state.mode = m;

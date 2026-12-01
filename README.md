@@ -66,3 +66,12 @@ All the content lives in `js/data/`, separate from the code:
 - **School topics**: Pompeii and Vesuvius, Pirates, Past and present, Journey into space, History of Australia
 
 Famous people appear in each organiser’s "Famous people" section (for example, Florence Nightingale and Mary Seacole in Victorians, and Yuri Gagarin, Valentina Tereshkova and Neil Armstrong in Journey into space).
+
+## Photo credits
+
+The start screen photos come from Wikimedia Commons:
+
+- [Pyramids of Giza](https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg) by Ricardo Liberato, licensed under CC BY-SA 2.0.
+- [Lascaux II cave painting replica](https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg) by Jack Versloot, licensed under CC BY 2.0.
+
+The credits are also shown on the start screen. Please keep them there if the photos are used.
