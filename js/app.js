@@ -238,6 +238,45 @@
     $$('details.dd', bar).forEach((d, i) => { d.open = !!wasOpen[i]; });
   }
 
+  /* ---------- maps ---------- */
+  let mapUid = 0;
+  function placeFor(p) {
+    if (HH.places && HH.places[p.id]) return HH.places[p.id];
+    const a = HH.at && HH.at[p.id];
+    if (!a) return null;
+    const w = a[3] || 30, h = w / 1.6;
+    return { box: [a[0] - w / 2, a[1] - h / 2, a[0] + w / 2, a[1] + h / 2], pins: [[a[0], a[1], a[2]]] };
+  }
+  function mapSVG(p) {
+    const pl = placeFor(p);
+    if (!pl || !HH.mapData) return '';
+    const [w, s, e, n] = pl.box;
+    const k = Math.cos(Math.max(-70, Math.min(70, (s + n) / 2)) * Math.PI / 180);
+    let x0 = w * 10 * k, y0 = -n * 10, W = (e - w) * 10 * k, H = (n - s) * 10;
+    if (W / H < 1.6) { const nw = H * 1.6; x0 -= (nw - W) / 2; W = nw; } else { const nh = W / 1.6; y0 -= (nh - H) / 2; H = nh; }
+    const fs = W / 30, r = W / 120, id = 'hhland' + (++mapUid);
+    const pins = pl.pins.map(([lon, lat, label, opt]) => {
+      const x = lon * 10 * k, y = -lat * 10;
+      if (opt === 't') return `<text class="map-water" x="${x}" y="${y}" text-anchor="middle" font-size="${fs * .85}" stroke-width="${fs * .22}">${esc(label)}</text>`;
+      const left = opt === 'l';
+      return `<g class="pin"><circle cx="${x}" cy="${y}" r="${r * 2}" class="pin-halo"/><circle cx="${x}" cy="${y}" r="${r}" class="pin-dot" stroke-width="${r * .45}"/>
+        <text x="${x + (left ? -1 : 1) * r * 2.6}" y="${y + fs * .35}" text-anchor="${left ? 'end' : 'start'}" font-size="${fs}" stroke-width="${fs * .25}">${esc(label)}</text></g>`;
+    }).join('');
+    let inset = '';
+    if (e - w < 100) {
+      const iw = W * .25, ih = iw / 2, br = pl.inset === 'br', ix = br ? x0 + W - iw - W * .02 : x0 + W * .02, iy = br ? y0 + H - ih - W * .02 : y0 + W * .02;
+      const bw = Math.max((e - w) * 10, 90), bh = Math.max((n - s) * 10, 90), bx = (w + e) * 5 - bw / 2, by = -(n + s) * 5 - bh / 2;
+      inset = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" class="inset-frame" stroke-width="${W / 300}"/>
+        <svg x="${ix}" y="${iy}" width="${iw}" height="${ih}" viewBox="-1800 -800 3600 1800" preserveAspectRatio="xMidYMid slice"><path d="${HH.mapData.world}" class="map-land inset-land"/>
+        <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" class="map-box" stroke-width="40"/></svg>`;
+    }
+    const names = pl.pins.filter(q => q[3] !== 't').map(q => q[2]).join(', ');
+    return `<svg class="map" viewBox="${x0} ${y0} ${W} ${H}" role="img" aria-label="Map showing ${esc(names)}">
+      <rect x="${x0}" y="${y0}" width="${W}" height="${H}" class="map-sea"/>
+      <g transform="scale(${k} 1)"><path id="${id}" d="${HH.mapData.land}" class="map-land"/><use href="#${id}" x="3600"/><use href="#${id}" x="-3600"/>${w < 35 && e > 32 && s < 36 && n > 34 ? `<path d="${HH.mapData.cyprus}" transform="scale(.1)" class="map-land map-hi"/>` : ''}</g>
+      ${pins}${inset}</svg>`;
+  }
+
   /* ---------- organiser dialog ---------- */
   const dlg = $('#org');
   const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[state.level === 'lower' ? 'l' : 'u'] : v;
@@ -265,14 +304,16 @@
       s.push(['moments', 'Key moments', 'scroll', `<ol class="moments">${forLevel(o.moments).map(m => `<li><span class="m-date">${esc(m[0])}</span><span>${esc(m[1])}</span></li>`).join('')}</ol>`]);
       s.push(['words', 'Key words', 'book', `<dl class="words">${forLevel(o.words).map(w => `<div><dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join('')}</dl>`]);
       s.push(['people', 'Key people', 'head', `<ul class="people">${forLevel(o.people).map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>`]);
-      s.push(['where', 'Where in the world?', 'globe', `<p>${esc(pick(o.where))}</p>`]);
+      s.push(['where', 'Where in the world?', 'globe', mapSVG(p) + `<p>${esc(pick(o.where))}</p>`]);
       s.push(['life', 'Daily life', 'roundhouse', ul(pick(o.life))]);
       s.push(['evidence', 'How do we know?', 'seal', ul(pick(o.evidence))]);
       s.push(['legacy', 'What did they leave behind?', 'column', ul(pick(o.legacy))]);
     } else {
       s.push(['summary', 'In a nutshell', 'star8', `<p class="nutshell">${esc(p.summary)}</p><p class="soon">A full knowledge organiser for this period is coming soon.</p>`, 'span']);
+      const m = mapSVG(p);
+      if (m) s.push(['where', 'Where in the world?', 'globe', m]);
     }
-    s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o ? '' : 'span']);
+    s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o || placeFor(p) ? '' : 'span']);
     if (o) {
       s.push(['think', L === 'lower' ? 'Talk about it' : 'Think like a historian', 'bull', ul(pick(o.think))]);
       s.push(['teacher', 'Teacher notes', 'shield', `<h4>Common misconceptions</h4>${ul(o.myths)}<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>`, 'span']);
@@ -288,20 +329,19 @@
     dlg.className = 'org era-' + p.era;
     dlg.innerHTML = `<div class="org-inner">
       <header class="org-head">
+        <div class="org-art">${HH.scene(p.id, p.icon)}</div>
         <div class="org-badge">${HH.icon(p.icon)}</div>
         <div class="org-title">
           <p class="org-kicker">${esc(region.name)} · ${esc(era.name)} · ${o ? 'Knowledge organiser' : 'Summary card'}</p>
           <h2 id="orgTitle">${esc(p.name)}</h2>
           <p class="org-dates">${esc(p.dates)}</p>
           ${o ? `<p class="org-q"><span>Enquiry question</span>${esc(pick(o.question))}</p>` : ''}
-        </div>
-        <div class="org-actions">
-          ${levelToggleHTML('org-level')}
-          <div class="org-btns">
+          <div class="org-actions">
+            ${levelToggleHTML('org-level')}
             ${o ? `<button class="btn" data-act="compare">${HH.icon('bow')}Compare</button><button class="btn" data-act="print">${HH.icon('scroll')}Print</button>` : ''}
-            <button class="btn icon-btn close" data-act="close" aria-label="Close">✕</button>
           </div>
         </div>
+        <button class="btn icon-btn close" data-act="close" aria-label="Close">✕</button>
       </header>
       <div class="org-body">
         <nav class="org-nav" aria-label="Sections">${secs.map(([id, t]) => `<a href="#sec-${id}" data-sec="${id}">${esc(t)}</a>`).join('')}</nav>
@@ -396,7 +436,7 @@
       <span class="cmp-bar-dates">${esc(p.dates)}</span></div>`;
     const rows = [
       ['Enquiry question', o => `<p class="q">${esc(pick(o.question))}</p>`],
-      ['Where in the world?', o => `<p>${esc(pick(o.where))}</p>`],
+      ['Where in the world?', (o, p) => mapSVG(p) + `<p>${esc(pick(o.where))}</p>`],
       ['Big ideas', o => ul(pick(o.big))],
       ['Daily life', o => ul(pick(o.life))],
       ['How do we know?', o => ul(pick(o.evidence))],
@@ -417,12 +457,12 @@
       <p class="cmp-sentence">${compareSentence(a, b)}</p>
       <div class="cmp-table">
         <div class="cmp-headrow">
-          <button class="cmp-card era-${a.era}" data-open="${a.id}">${HH.icon(a.icon)}<span><b>${esc(a.name)}</b><small>${esc(regionsById[a.region].name)} · open organiser</small></span></button>
-          <button class="cmp-card era-${b.era}" data-open="${b.id}">${HH.icon(b.icon)}<span><b>${esc(b.name)}</b><small>${esc(regionsById[b.region].name)} · open organiser</small></span></button>
+          <button class="cmp-card era-${a.era}" data-open="${a.id}"><span class="cmp-art">${HH.scene(a.id, a.icon)}</span>${HH.icon(a.icon)}<span><b>${esc(a.name)}</b><small>${esc(regionsById[a.region].name)} · open organiser</small></span></button>
+          <button class="cmp-card era-${b.era}" data-open="${b.id}"><span class="cmp-art">${HH.scene(b.id, b.icon)}</span>${HH.icon(b.icon)}<span><b>${esc(b.name)}</b><small>${esc(regionsById[b.region].name)} · open organiser</small></span></button>
         </div>
         ${rows.map(([t, f]) => `<div class="cmp-row"><h3>${esc(t)}</h3>
-          <div class="cmp-cell era-${a.era}" data-name="${esc(a.name)}">${f(oa)}</div>
-          <div class="cmp-cell era-${b.era}" data-name="${esc(b.name)}">${f(ob)}</div></div>`).join('')}
+          <div class="cmp-cell era-${a.era}" data-name="${esc(a.name)}">${f(oa, a)}</div>
+          <div class="cmp-cell era-${b.era}" data-name="${esc(b.name)}">${f(ob, b)}</div></div>`).join('')}
       </div>
       <div class="cmp-prompts"><h3>${state.level === 'lower' ? 'Talk about it' : 'Think like a historian'}</h3>${ul(prompts)}</div>
     </div></div>`;
