@@ -6,8 +6,8 @@ An interactive world history timeline for primary classrooms (Years 1–6), with
 
 When HistoryHub opens, pupils or teachers choose a timeline:
 
-- **Lower primary (Years 1–3)**: the same timeline, simplified to the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Castles & Crusaders, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
-- **Upper primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
+- **Lower Primary (Years 1–3)**: the same timeline, simplified to the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Castles & Crusaders, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
+- **Upper Primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
@@ -39,7 +39,7 @@ All the content lives in `js/data/`, separate from the code:
 
 | File | What it holds |
 | --- | --- |
-| `curriculum.js` | Which periods appear on the Lower primary timeline (and any simpler names for younger pupils) |
+| `curriculum.js` | Which periods appear on the Lower Primary timeline (and any simpler names for younger pupils) |
 | `core.js` | Eras (and their colours), world regions, theme tags |
 | `periods.js` | Every period on the timeline: name, region, era, start and end years, icon, themes, one-line summary |
 | `organisers-britain.js` | Full organisers for Britain up to 1066 |
@@ -49,8 +49,8 @@ All the content lives in `js/data/`, separate from the code:
 | `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
 | `places.js` | Map areas and labelled places for each period |
 
-- **Changing the Lower primary topics**: edit `curriculum.js`. Add or remove a period id, and optionally give it a simpler name.
-- **Hiding a period from Upper primary**: add `lowerOnly: true` to it in `periods.js` (used for "Past and present").
+- **Changing the Lower Primary topics**: edit `curriculum.js`. Add or remove a period id, and optionally give it a simpler name.
+- **Hiding a period from Upper Primary**: add `lowerOnly: true` to it in `periods.js` (used for "Past and present").
 - **Years**: negative numbers are BC and positive numbers are AD. For example, `-3100` is 3100 BC. Use `'today'` for periods that continue now.
 - **Adding a period**: add a line to `periods.js`. It appears on the timeline straight away as a summary card.
 - **Changing a map**: edit the period's entry in `places.js`. The box is the area shown, as west, south, east and north in degrees. Each pin is longitude, latitude and a label; add `'l'` to put the label on the left, or `'t'` for text only, such as a river or sea.

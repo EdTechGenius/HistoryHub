@@ -218,7 +218,7 @@ Object.assign(HH.organisers, {
       'Not all castles in Cyprus were built by the Crusaders. Some, such as St Hilarion, began as Byzantine forts.',
       'Richard did not plan to conquer Cyprus. It happened because of a storm and a quarrel.'
     ],
-    curriculum: 'Year 2 "Castles": local history (Cyprus). Upper primary: a study of an aspect of history beyond 1066 and local history of Cyprus.'
+    curriculum: 'Year 2 "Castles": local history (Cyprus). Upper Primary: a study of an aspect of history beyond 1066 and local history of Cyprus.'
   },
 
   'pirates': {

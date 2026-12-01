@@ -1,7 +1,7 @@
 /*
-  What appears on the Lower primary timeline (Years 1–3).
+  What appears on the Lower Primary timeline (Years 1–3).
   Each entry is [period id, optional simpler name for younger pupils].
-  Upper primary (Years 4–6) shows every period on the timeline.
+  Upper Primary (Years 4–6) shows every period on the timeline.
 */
 HH.lowerTimeline = [
   ['stone-age-britain', 'Stone Age'],

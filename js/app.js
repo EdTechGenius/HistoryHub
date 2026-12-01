@@ -47,7 +47,7 @@
   });
   const byId = Object.fromEntries(HH.periods.map(p => [p.id, p]));
   const orgPeriods = HH.periods.filter(p => p.hasOrg && !p.lowerOnly);
-  // Lower primary timeline: chosen topics plus famous people
+  // Lower Primary timeline: the chosen topics
   const lowerIds = new Set();
   (HH.lowerTimeline || []).forEach(([id, nm]) => { if (!byId[id]) return; lowerIds.add(id); if (nm) byId[id].lowerName = nm; });
   const nameOf = p => (state.mode === 'lower' && p.lowerName) || p.name;
@@ -538,7 +538,7 @@
     store.set('mode', m);
     document.body.dataset.mode = m;
     startEl.hidden = true;
-    $('#modeName').textContent = m === 'lower' ? 'Lower primary' : 'Upper primary';
+    $('#modeName').textContent = m === 'lower' ? 'Lower Primary' : 'Upper Primary';
     $('#modeYears').textContent = m === 'lower' ? 'Years 1–3' : 'Years 4–6';
     render(false);
     try { history.replaceState(null, '', '#' + m); } catch (e) { /* ignore */ }
