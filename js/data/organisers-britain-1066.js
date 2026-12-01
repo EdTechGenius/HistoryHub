@@ -280,8 +280,8 @@ Object.assign(HH.organisers, {
       ['Queen Victoria', 'The queen who reigned for 63 years.', 1],
       ['Prince Albert', 'Victoria’s husband, who organised the Great Exhibition.', 0],
       ['Isambard Kingdom Brunel', 'An engineer who built railways, bridges, tunnels and steamships.', 1],
-      ['Florence Nightingale', 'A nurse who improved hospitals and nursing.', 1],
-      ['Mary Seacole', 'A Jamaican-born nurse who cared for soldiers in the Crimean War.', 1],
+      ['Florence Nightingale', 'A nurse who made army hospitals cleaner and safer in the Crimean War. She checked on soldiers at night with a lamp, so she was called "the Lady with the Lamp". In 1860 she opened a school to train nurses.', 1],
+      ['Mary Seacole', 'A nurse and healer from Jamaica who paid for her own journey to the Crimean War. She opened the British Hotel, where she gave soldiers food, medicine and care.', 1],
       ['Ada Lovelace', 'A mathematician who wrote what is often called the first computer program.', 0],
       ['Dr Thomas Barnardo', 'A doctor who opened homes for children who had nowhere to live.', 0],
       ['Charles Dickens', 'A writer whose stories showed the hard lives of the poor.', 0]

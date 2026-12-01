@@ -473,9 +473,9 @@ Object.assign(HH.organisers, {
       ['Cold War', 'A long rivalry between the USA and the Soviet Union, without them fighting each other directly.', 0]
     ],
     people: [
-      ['Yuri Gagarin', 'A Soviet pilot who became the first person in space on 12 April 1961.', 1],
-      ['Valentina Tereshkova', 'A Soviet factory worker and parachutist who became the first woman in space in 1963.', 1],
-      ['Neil Armstrong', 'An American astronaut, the first person to walk on the Moon.', 1],
+      ['Yuri Gagarin', 'A pilot from a village in Russia who became the first person in space on 12 April 1961. He flew once around the Earth in about 1 hour 48 minutes.', 1],
+      ['Valentina Tereshkova', 'A factory worker and keen parachutist from Russia who became the first woman in space in 1963. She went around the Earth 48 times.', 1],
+      ['Neil Armstrong', 'An American astronaut, the first person to walk on the Moon, in 1969. He said, "That’s one small step for a man, one giant leap for mankind."', 1],
       ['Buzz Aldrin', 'The second person to walk on the Moon.', 0],
       ['Laika', 'A dog who was the first animal to orbit the Earth, in 1957.', 0],
       ['Katherine Johnson', 'A NASA mathematician whose calculations helped astronauts travel safely.', 0]

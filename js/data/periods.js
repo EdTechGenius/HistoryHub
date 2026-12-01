@@ -305,18 +305,6 @@ HH.periods = [
     summary: 'People first travelled into space and walked on the Moon.' },
   { id: 'living-memory', name: 'Past and present', region: 'britain', era: 'modern', start: 1950, end: 'today', lowerOnly: true,
     dates: '1950s to today', icon: 'toy', tags: ['inventions'],
-    summary: 'How have toys, homes and schools changed since our grandparents were young?' },
+    summary: 'How have toys, homes and schools changed since our grandparents were young?' }
 
-  /* ---------------- FAMOUS PEOPLE (Lower primary) ----------------
-     start / end mark the moment they are best known for. */
-  { id: 'florence-nightingale', name: 'Florence Nightingale', region: 'people', era: 'modern', start: 1854, end: 1856, lowerOnly: true,
-    dates: '1820 to 1910', icon: 'lamp', tags: [], summary: 'A nurse who made hospitals cleaner and safer.' },
-  { id: 'mary-seacole', name: 'Mary Seacole', region: 'people', era: 'modern', start: 1854, end: 1856, lowerOnly: true,
-    dates: '1805 to 1881', icon: 'heart', tags: [], summary: 'A nurse from Jamaica who cared for soldiers in the Crimean War.' },
-  { id: 'yuri-gagarin', name: 'Yuri Gagarin', region: 'people', era: 'modern', start: 1961, end: 1962, lowerOnly: true,
-    dates: '1934 to 1968', icon: 'rocket', tags: [], summary: 'The first person to travel into space, in 1961.' },
-  { id: 'valentina-tereshkova', name: 'Valentina Tereshkova', region: 'people', era: 'modern', start: 1963, end: 1964, lowerOnly: true,
-    dates: 'born 1937', icon: 'rocket', tags: [], summary: 'The first woman to travel into space, in 1963.' },
-  { id: 'neil-armstrong', name: 'Neil Armstrong', region: 'people', era: 'modern', start: 1969, end: 1970, lowerOnly: true,
-    dates: '1930 to 2012', icon: 'moon', tags: [], summary: 'The first person to walk on the Moon, in 1969.' }
 ];

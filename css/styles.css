@@ -217,7 +217,6 @@ body[data-mode="lower"] #views { display: none; }
 .card.big .card-name { font: 600 17px/1.15 var(--display); }
 .card.big .card-dates { font-size: 13px; margin-top: 3px; }
 .card.big.sz-mid .card-dates { display: block; }
-.lane-people .lane-track { background: color-mix(in srgb, var(--e-modern) 5%, var(--surface)); }
 body[data-mode="lower"] .lane-name { font-size: 19px; }
 
 /* ---------- organiser dialog ---------- */

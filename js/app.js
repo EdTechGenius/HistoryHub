@@ -50,7 +50,6 @@
   // Lower primary timeline: chosen topics plus famous people
   const lowerIds = new Set();
   (HH.lowerTimeline || []).forEach(([id, nm]) => { if (!byId[id]) return; lowerIds.add(id); if (nm) byId[id].lowerName = nm; });
-  HH.periods.filter(p => p.region === 'people').forEach(p => lowerIds.add(p.id));
   // which year groups study each period
   const yearsOf = {};
   Object.entries(HH.years || {}).forEach(([y, v]) => v.periods.forEach(id => (yearsOf[id] = yearsOf[id] || []).push(Number(y))));
@@ -197,8 +196,7 @@
   function currentLanes() {
     if (state.mode === 'lower') {
       return [
-        { id: 'topics', name: 'Our topics', note: 'Years 1–3', periods: HH.periods.filter(p => lowerIds.has(p.id) && p.region !== 'people') },
-        { id: 'people', name: 'Famous people', note: '', periods: HH.periods.filter(p => lowerIds.has(p.id) && p.region === 'people') }
+        { id: 'topics', name: 'Our topics', note: 'Years 1–3', periods: HH.periods.filter(p => lowerIds.has(p.id)) }
       ];
     }
     return HH.regions.filter(r => !state.hidden.has(r.id))
@@ -362,7 +360,7 @@
       s.push(['big', 'Big ideas', 'star8', ul(pick(o.big)), 'span']);
       if (o.moments) s.push(['moments', p.region === 'people' ? 'Their life' : 'Key moments', 'scroll', `<ol class="moments">${forLevel(o.moments).map(m => `<li><span class="m-date">${esc(m[0])}</span><span>${esc(m[1])}</span></li>`).join('')}</ol>`]);
       if (o.words) s.push(['words', 'Key words', 'book', `<dl class="words">${forLevel(o.words).map(w => `<div><dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join('')}</dl>`]);
-      if (o.people) s.push(['people', 'Key people', 'head', `<ul class="people">${forLevel(o.people).map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>`]);
+      if (o.people) s.push(['people', 'Famous people', 'head', `<ul class="people">${forLevel(o.people).map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>`]);
       if (o.where) s.push(['where', 'Where in the world?', 'globe', mapSVG(p) + `<p>${esc(pick(o.where))}</p>`]);
       if (o.life) s.push(['life', 'Daily life', 'roundhouse', ul(pick(o.life))]);
       if (o.evidence) s.push(['evidence', 'How do we know?', 'seal', ul(pick(o.evidence))]);
@@ -562,6 +560,7 @@
   $('#startLowerArt').innerHTML = HH.scene('lusignan-cyprus', 'castle');
   $('#startUpperArt').innerHTML = HH.scene('ancient-greece', 'column');
   function setMode(m) {
+    if (dlg.open) { stopSpeaking(); dlg.close(); }
     state.mode = m;
     state.year = null; state.tag = null; state.view = 'overview'; state.zoomOv = 1;
     state.level = m;
@@ -604,11 +603,14 @@
       const y = Number(b.dataset.year) || null;
       state.year = state.year === y ? null : y;
       renderTimeline(true);
-      const first = $$('.card.hit', stage).sort((a, b) => a.offsetLeft - b.offsetLeft)[0], tl = $('.tl', stage);
-      if (first && tl) {
-        const r = first.getBoundingClientRect(), t = tl.getBoundingClientRect();
-        tl.scrollLeft = Math.max(0, first.offsetLeft - 40);
-        tl.scrollTop = Math.max(0, r.top - t.top + tl.scrollTop - 70);
+      // bring the highlighted topics into view: earliest one sideways, highest row up and down
+      const hits = $$('.card.hit', stage), tl = $('.tl', stage);
+      if (hits.length && tl) {
+        const t = tl.getBoundingClientRect();
+        const left = Math.min(...hits.map(c => c.offsetLeft));
+        const top = Math.min(...hits.map(c => c.getBoundingClientRect().top)) - t.top + tl.scrollTop;
+        tl.scrollLeft = Math.max(0, left - 40);
+        tl.scrollTop = Math.max(0, top - 70);
       }
       return;
     }
