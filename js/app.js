@@ -1,0 +1,536 @@
+/* HistoryHub timeline app. Plain JavaScript, no build step. */
+(function () {
+  'use strict';
+  const HH = window.HH;
+  const TODAY = new Date().getFullYear();
+  const OV_START = -12000;           // overview starts here; older periods are shown "torn" at the left
+  const ROW_H = 74, CARD_H = 66, LANE_PAD = 8, AXIS_H = 56;
+
+  /* ---------- helpers ---------- */
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('hh.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('hh.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  };
+  const num = n => Math.round(n).toLocaleString('en-GB');
+  function roundNice(n) {
+    n = Math.abs(n);
+    if (n < 20) return Math.round(n);
+    const mag = Math.pow(10, Math.floor(Math.log10(n)) - 1);
+    return Math.round(n / mag) * mag;
+  }
+  function fmtYear(y) {
+    if (y >= TODAY) return 'today';
+    if (y <= -20000) return 'about ' + num(roundNice(TODAY - y)) + ' years ago';
+    if (y <= 0) return num(Math.abs(y) || 1) + ' BC';
+    if (y < 1000) return 'AD ' + y;
+    return String(y);
+  }
+  function fmtShort(y) {
+    if (y >= TODAY) return 'today';
+    if (y <= -20000) return num(roundNice(TODAY - y)) + ' yrs ago';
+    return fmtYear(y);
+  }
+
+  /* ---------- data prep ---------- */
+  const regionsById = Object.fromEntries(HH.regions.map(r => [r.id, r]));
+  const erasById = Object.fromEntries(HH.eras.map(e => [e.id, e]));
+  const tagsById = Object.fromEntries(HH.tags.map(t => [t.id, t]));
+  HH.periods.forEach(p => {
+    if (p.end === 'today') { p.end = TODAY; p.ongoing = true; }
+    p.hasOrg = !!HH.organisers[p.id];
+    if (!p.dates) p.dates = 'c. ' + fmtYear(p.start) + ' to ' + (p.ongoing ? 'today' : (p.end < 1500 ? 'c. ' : '') + fmtYear(p.end));
+    p.tags = p.tags || [];
+  });
+  const byId = Object.fromEntries(HH.periods.map(p => [p.id, p]));
+  const orgPeriods = HH.periods.filter(p => p.hasOrg);
+
+  /* ---------- state ---------- */
+  const state = {
+    view: 'overview',
+    level: store.get('level', 'lower'),
+    hidden: new Set(store.get('hidden', [])),
+    tag: null,
+    range: store.get('range', -10000),
+    zoomOv: 1,
+    zoomTrue: 1,
+    cmpA: 'roman-britain',
+    cmpB: 'roman-cyprus',
+    openId: null
+  };
+
+  /* ---------- scales ---------- */
+  function overviewScale(periods, zoom) {
+    const s = p => Math.max(p.start, OV_START);
+    const set = new Set([OV_START, TODAY, -3200, 1]);
+    periods.forEach(p => { set.add(s(p)); set.add(p.end); });
+    const pts = Array.from(set).sort((a, b) => a - b);
+    const index = new Map(pts.map((y, i) => [y, i]));
+    const w = [];
+    for (let i = 0; i < pts.length - 1; i++) w.push(6 + 22 * Math.log10(1 + pts[i + 1] - pts[i]));
+    const MINW = 128;
+    const sorted = periods.slice().sort((a, b) => (a.end - s(a)) - (b.end - s(b)));
+    for (let pass = 0; pass < 4; pass++) {
+      sorted.forEach(p => {
+        const i0 = index.get(s(p)), i1 = index.get(p.end);
+        let sum = 0; for (let i = i0; i < i1; i++) sum += w[i];
+        if (sum < MINW) { const f = MINW / sum; for (let i = i0; i < i1; i++) w[i] *= f; }
+      });
+    }
+    const cum = [0]; w.forEach((g, i) => cum.push(cum[i] + g * zoom));
+    function x(y) {
+      if (y <= pts[0]) return 0;
+      if (y >= pts[pts.length - 1]) return cum[cum.length - 1];
+      let lo = 0, hi = pts.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (pts[mid] <= y) lo = mid; else hi = mid; }
+      return cum[lo] + (cum[lo + 1] - cum[lo]) * (y - pts[lo]) / (pts[lo + 1] - pts[lo]);
+    }
+    return { kind: 'overview', x, width: cum[cum.length - 1], start: OV_START, pts };
+  }
+  function trueScale(start, avail, zoom) {
+    const ppy = avail * zoom / (TODAY - start);
+    return { kind: 'true', x: y => (Math.max(y, start) - start) * ppy, width: (TODAY - start) * ppy, start, ppy };
+  }
+
+  /* ---------- timeline ---------- */
+  const stage = $('#stage');
+  const labelW = () => (window.innerWidth < 640 ? 96 : 156);
+
+  function renderTimeline(keepScroll) {
+    const old = $('.tl', stage);
+    const prev = old ? { l: old.scrollLeft, t: old.scrollTop, w: old.scrollWidth, cw: old.clientWidth } : null;
+    const lw = labelW();
+    const visRegions = HH.regions.filter(r => !state.hidden.has(r.id));
+    const periods = HH.periods.filter(p => !state.hidden.has(p.region));
+    const avail = Math.max(300, stage.clientWidth - lw - 28);
+    const sc = state.view === 'true' ? trueScale(state.range, avail, state.zoomTrue) : overviewScale(periods, state.zoomOv);
+    const W = Math.ceil(sc.width) + 24;
+
+    // lanes
+    let lanesHTML = '';
+    visRegions.forEach(r => {
+      const list = periods.filter(p => p.region === r.id && p.end > sc.start).sort((a, b) => a.start - b.start || b.end - a.end);
+      const rowEnds = [];
+      let cards = '';
+      list.forEach((p, i) => {
+        const x0 = sc.x(p.start), x1 = sc.x(p.end);
+        let row = rowEnds.findIndex(e => e <= x0 + 0.5);
+        if (row === -1) { row = rowEnds.length; rowEnds.push(0); }
+        rowEnds[row] = x1;
+        cards += cardHTML(p, x0, x1, row, i % 2 === 1, p.start < sc.start);
+      });
+      const rows = Math.max(1, rowEnds.length);
+      const h = rows * ROW_H - (ROW_H - CARD_H) + LANE_PAD * 2;
+      lanesHTML += `<div class="lane lane-${r.id}" style="height:${h}px">
+        <div class="lane-label"><span class="lane-name">${esc(r.name)}</span>${r.note ? `<span class="lane-note">${esc(r.note)}</span>` : ''}</div>
+        <div class="lane-track" style="width:${W}px">${cards}</div></div>`;
+    });
+
+    // axis ticks
+    const ticks = [];
+    if (sc.kind === 'overview') {
+      let last = -1e9;
+      sc.pts.forEach(y => {
+        const x = sc.x(y);
+        if (y >= TODAY) return;
+        if (x - last >= 78) { ticks.push([x, y === 1 ? 'AD 1' : fmtShort(y)]); last = x; }
+      });
+    } else {
+      const raw = 88 / sc.ppy;
+      const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+      for (let y = Math.ceil(sc.start / step) * step; y < TODAY - step * 0.6; y += step) {
+        ticks.push([sc.x(y), y === 0 ? '' : fmtShort(y)]);
+      }
+    }
+    const writeX = sc.x(-3200), adX = sc.x(1), todayX = sc.x(TODAY);
+    const tickHTML = ticks.filter(t => t[1]).map(([x, t]) => `<span class="tick" style="left:${x}px">${esc(t)}</span>`).join('');
+    const gridHTML = ticks.map(([x]) => `<span class="gl" style="left:${x}px"></span>`).join('');
+
+    stage.innerHTML = `<div class="tl" tabindex="0" aria-label="Timeline. Scroll sideways to move through time.">
+      <div class="tl-canvas" style="width:${lw + W}px;--lw:${lw}px">
+        <div class="axis">
+          <div class="axis-corner">Years</div>
+          <div class="axis-track" style="width:${W}px">
+            ${writeX > 4 ? `<span class="zone-label" style="width:${writeX}px"><span>Prehistory: before writing</span></span>` : ''}
+            ${adX > 0 && adX < sc.width ? `<span class="adbc" style="left:${adX}px">BC <b>|</b> AD</span>` : ''}
+            ${tickHTML}
+            <span class="tick tick-today" style="left:${todayX}px">Today</span>
+          </div>
+        </div>
+        <div class="overlay" style="left:${lw}px;width:${W}px">
+          ${writeX > 4 ? `<span class="zone" style="width:${writeX}px"></span>` : ''}
+          ${gridHTML}
+          ${adX > 0 && adX < sc.width ? `<span class="adline" style="left:${adX}px"></span>` : ''}
+          <span class="todayline" style="left:${todayX}px"></span>
+        </div>
+        ${lanesHTML}
+      </div></div>`;
+
+    const tl = $('.tl', stage);
+    if (prev && keepScroll) {
+      if (keepScroll === 'zoom') {
+        const centre = (prev.l + prev.cw / 2) / prev.w;
+        tl.scrollLeft = centre * tl.scrollWidth - tl.clientWidth / 2;
+      } else tl.scrollLeft = prev.l;
+      tl.scrollTop = prev.t;
+    }
+    renderBar(sc);
+  }
+
+  function cardHTML(p, x0, x1, row, alt, clipped) {
+    const w = Math.max(x1 - x0 - 3, 4);
+    const size = w >= 92 ? 'full' : w >= 46 ? 'mid' : w >= 24 ? 'icon' : 'thin';
+    const cls = ['card', 'era-' + p.era, 'sz-' + size, p.hasOrg ? 'has-org' : 'no-org'];
+    if (alt) cls.push('alt');
+    if (clipped) cls.push('clip');
+    if (state.tag) cls.push(p.tags.includes(state.tag) ? 'hit' : 'dim');
+    const dates = clipped ? '← began ' + fmtShort(p.start) : fmtShort(p.start) + ' – ' + (p.ongoing ? 'today' : fmtShort(p.end));
+    return `<button class="${cls.join(' ')}" style="left:${x0}px;top:${LANE_PAD + row * ROW_H}px;width:${w}px" data-id="${p.id}"
+      title="${esc(p.name)}: ${esc(p.dates)}" aria-label="${esc(p.name)}, ${esc(p.dates)}${p.hasOrg ? ', knowledge organiser' : ''}">
+      <span class="card-band"></span>
+      <span class="card-body">${HH.icon(p.icon)}<span class="card-text"><span class="card-name">${esc(p.name)}</span><span class="card-dates">${esc(dates)}</span></span></span>
+    </button>`;
+  }
+
+  /* ---------- control bar ---------- */
+  const bar = $('#bar');
+  function renderBar(sc) {
+    let note = '', controls = '';
+    if (state.view === 'overview') {
+      note = `<b>Not to scale.</b> Long stretches of time are squashed so every period fits. Try <button class="linkbtn" data-view="true">True scale</button> to see how long things really lasted.`;
+    } else if (state.view === 'true') {
+      const steps = [10, 100, 1000, 10000, 100000];
+      const step = steps.find(s => s * sc.ppy >= 36) || 100000;
+      const sa = byId['stone-age-britain'], rb = byId['roman-britain'];
+      const times = roundNice((sa.end - sa.start) / (rb.end - rb.start));
+      note = `<b>True scale.</b> Every year takes the same space. <span class="scalebar"><i style="width:${Math.min(step * sc.ppy, 180)}px"></i>${num(step)} years</span>
+        <span class="fact">The Stone Age in Britain lasted about ${num(times)} times longer than Roman Britain!</span>`;
+      const ranges = [[-3200, 'Since writing began'], [-10000, 'Since 10,000 BC'], [-100000, 'Last 100,000 years'], [-900000, 'Since the first people in Britain']];
+      controls += `<label class="range-pick">Show <select id="rangeSel">${ranges.map(([v, t]) => `<option value="${v}"${v === state.range ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+    }
+    if (state.view !== 'compare') {
+      controls += `<div class="zoom" role="group" aria-label="Zoom">
+        <button class="btn icon-btn" data-zoom="out" aria-label="Zoom out">−</button>
+        <button class="btn" data-zoom="fit">${state.view === 'true' ? 'Fit' : 'Reset'}</button>
+        <button class="btn icon-btn" data-zoom="in" aria-label="Zoom in">+</button></div>`;
+    } else {
+      note = '<b>Compare.</b> Pick two periods to see them side by side. What is the same? What is different?';
+    }
+    const filters = state.view === 'compare' ? '' : `
+      <details class="dd"><summary>${state.tag ? 'Theme: ' + esc(tagsById[state.tag].name) : 'Spot a theme'}</summary>
+        <div class="dd-panel"><p class="dd-help">Light up every period linked to a theme.</p><div class="chips">
+        ${HH.tags.map(t => `<button class="chip${state.tag === t.id ? ' on' : ''}" data-tag="${t.id}" aria-pressed="${state.tag === t.id}">${esc(t.name)}</button>`).join('')}
+        ${state.tag ? '<button class="chip clear" data-tag="">Clear</button>' : ''}</div></div></details>
+      <details class="dd"><summary>Regions${state.hidden.size ? ' (' + (HH.regions.length - state.hidden.size) + ')' : ''}</summary>
+        <div class="dd-panel"><p class="dd-help">Choose which parts of the world to show.</p><div class="chips">
+        ${HH.regions.map(r => `<button class="chip${state.hidden.has(r.id) ? '' : ' on'}" data-region="${r.id}" aria-pressed="${!state.hidden.has(r.id)}">${esc(r.name)}</button>`).join('')}
+        </div></div></details>
+      <div class="legend" aria-label="Key">
+        ${HH.eras.map(e => `<span class="lg era-${e.id}" title="${esc(e.span)}"><i class="sw"></i>${esc(e.name)}</span>`).join('')}
+        <span class="lg lg-org"><i class="box solid"></i>Knowledge organiser</span><span class="lg lg-org"><i class="box dashed"></i>Summary</span>
+      </div>`;
+    const wasOpen = $$('details.dd', bar).map(d => d.open);
+    bar.innerHTML = `<div class="bar-row"><p class="note">${note}</p><div class="controls">${controls}</div></div>
+      <div class="bar-row filters">${filters}</div>`;
+    $$('details.dd', bar).forEach((d, i) => { d.open = !!wasOpen[i]; });
+  }
+
+  /* ---------- organiser dialog ---------- */
+  const dlg = $('#org');
+  const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[state.level === 'lower' ? 'l' : 'u'] : v;
+  const forLevel = arr => (state.level === 'lower' ? arr.filter(a => a[2]) : arr);
+  const ul = arr => `<ul class="bul">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+
+  function overlaps(p) {
+    return HH.periods.filter(o => o.id !== p.id && o.start < p.end && o.end > p.start);
+  }
+  function sameTimeHTML(p) {
+    const list = overlaps(p);
+    if (!list.length) return '<p>Nothing else on this timeline yet.</p>';
+    const groups = HH.regions.map(r => [r, list.filter(o => o.region === r.id)]).filter(g => g[1].length);
+    return `<p>While <b>${esc(p.name)}</b> was happening (${esc(p.dates)}), these were happening too:</p>` +
+      groups.map(([r, ps]) => `<div class="same-group"><h4>${esc(r.name)}</h4><div class="chips">${ps.map(o =>
+        `<button class="chip era-${o.era} chip-period${o.hasOrg ? ' has-org' : ''}" data-open="${o.id}">${HH.icon(o.icon)}${esc(o.name)}</button>`).join('')}</div></div>`).join('');
+  }
+
+  function sectionsFor(p) {
+    const o = HH.organisers[p.id];
+    const L = state.level;
+    const s = [];
+    if (o) {
+      s.push(['big', 'Big ideas', 'star8', ul(pick(o.big)), 'span']);
+      s.push(['moments', 'Key moments', 'scroll', `<ol class="moments">${forLevel(o.moments).map(m => `<li><span class="m-date">${esc(m[0])}</span><span>${esc(m[1])}</span></li>`).join('')}</ol>`]);
+      s.push(['words', 'Key words', 'book', `<dl class="words">${forLevel(o.words).map(w => `<div><dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join('')}</dl>`]);
+      s.push(['people', 'Key people', 'head', `<ul class="people">${forLevel(o.people).map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>`]);
+      s.push(['where', 'Where in the world?', 'globe', `<p>${esc(pick(o.where))}</p>`]);
+      s.push(['life', 'Daily life', 'roundhouse', ul(pick(o.life))]);
+      s.push(['evidence', 'How do we know?', 'seal', ul(pick(o.evidence))]);
+      s.push(['legacy', 'What did they leave behind?', 'column', ul(pick(o.legacy))]);
+    } else {
+      s.push(['summary', 'In a nutshell', 'star8', `<p class="nutshell">${esc(p.summary)}</p><p class="soon">A full knowledge organiser for this period is coming soon.</p>`, 'span']);
+    }
+    s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o ? '' : 'span']);
+    if (o) {
+      s.push(['think', L === 'lower' ? 'Talk about it' : 'Think like a historian', 'bull', ul(pick(o.think))]);
+      s.push(['teacher', 'Teacher notes', 'shield', `<h4>Common misconceptions</h4>${ul(o.myths)}<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>`, 'span']);
+    }
+    return s;
+  }
+
+  function renderOrganiser(p) {
+    const o = HH.organisers[p.id];
+    const region = regionsById[p.region], era = erasById[p.era];
+    const secs = sectionsFor(p);
+    const canRead = 'speechSynthesis' in window;
+    dlg.className = 'org era-' + p.era;
+    dlg.innerHTML = `<div class="org-inner">
+      <header class="org-head">
+        <div class="org-badge">${HH.icon(p.icon)}</div>
+        <div class="org-title">
+          <p class="org-kicker">${esc(region.name)} · ${esc(era.name)} · ${o ? 'Knowledge organiser' : 'Summary card'}</p>
+          <h2 id="orgTitle">${esc(p.name)}</h2>
+          <p class="org-dates">${esc(p.dates)}</p>
+          ${o ? `<p class="org-q"><span>Enquiry question</span>${esc(pick(o.question))}</p>` : ''}
+        </div>
+        <div class="org-actions">
+          ${levelToggleHTML('org-level')}
+          <div class="org-btns">
+            ${o ? `<button class="btn" data-act="compare">${HH.icon('bow')}Compare</button><button class="btn" data-act="print">${HH.icon('scroll')}Print</button>` : ''}
+            <button class="btn icon-btn close" data-act="close" aria-label="Close">✕</button>
+          </div>
+        </div>
+      </header>
+      <div class="org-body">
+        <nav class="org-nav" aria-label="Sections">${secs.map(([id, t]) => `<a href="#sec-${id}" data-sec="${id}">${esc(t)}</a>`).join('')}</nav>
+        <div class="org-main"><div class="org-cols">${secs.map(([id, t, ic, body, span]) => `
+          <section class="sec sec-${id}${span ? ' span' : ''}" id="sec-${id}">
+            <div class="sec-head">${HH.icon(ic)}<h3>${esc(t)}</h3>${canRead ? `<button class="read" data-read="${id}" aria-label="Read ${esc(t)} aloud">${HH.icon('radio')}<span>Read aloud</span></button>` : ''}</div>
+            <div class="sec-body">${body}</div>
+          </section>`).join('')}</div></div>
+      </div></div>`;
+  }
+
+  function openPeriod(id) {
+    const p = byId[id];
+    if (!p) return;
+    stopSpeaking();
+    state.openId = id;
+    renderOrganiser(p);
+    if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+    $('.org-main', dlg).scrollTop = 0;
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ }
+  }
+  function closePeriod() {
+    stopSpeaking();
+    state.openId = null;
+    if (dlg.open) dlg.close();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+  dlg.addEventListener('close', () => { state.openId = null; stopSpeaking(); });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) return closePeriod();
+    const t = e.target.closest('button, a');
+    if (!t) return;
+    if (t.dataset.act === 'close') closePeriod();
+    else if (t.dataset.act === 'print') window.print();
+    else if (t.dataset.act === 'compare') {
+      if (state.cmpB === state.openId) state.cmpB = state.cmpA;
+      state.cmpA = state.openId;
+      closePeriod();
+      setView('compare');
+    } else if (t.dataset.open) openPeriod(t.dataset.open);
+    else if (t.dataset.sec) { e.preventDefault(); const sec = $('#sec-' + t.dataset.sec, dlg); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else if (t.dataset.read) speak(t);
+    else if (t.dataset.level) setLevel(t.dataset.level);
+  });
+
+  /* ---------- read aloud ---------- */
+  function stopSpeaking() {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+    $$('.read.on').forEach(b => b.classList.remove('on'));
+  }
+  function speak(btn) {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const wasOn = btn.classList.contains('on');
+    stopSpeaking();
+    if (wasOn) return;
+    const body = btn.closest('.sec').querySelector('.sec-body');
+    const title = btn.closest('.sec').querySelector('h3').textContent;
+    const u = new SpeechSynthesisUtterance(title + '. ' + body.innerText.replace(/\n+/g, '. '));
+    u.lang = 'en-GB';
+    u.rate = state.level === 'lower' ? 0.88 : 1;
+    const v = synth.getVoices().find(v => /en[-_]GB/i.test(v.lang));
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => btn.classList.remove('on');
+    btn.classList.add('on');
+    synth.speak(u);
+  }
+
+  /* ---------- compare ---------- */
+  function optionsHTML(sel) {
+    return HH.regions.map(r => {
+      const ps = orgPeriods.filter(p => p.region === r.id);
+      return ps.length ? `<optgroup label="${esc(r.name)}">${ps.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>` : '';
+    }).join('');
+  }
+  function compareSentence(a, b) {
+    const [first, second] = a.start <= b.start ? [a, b] : [b, a];
+    const ov = Math.min(a.end, b.end) - Math.max(a.start, b.start);
+    if (ov > 0) {
+      const lead = second.start - first.start;
+      return `They overlapped for about <b>${num(roundNice(ov))} years</b>. ${lead > 0 ? `${esc(first.name)} began about ${num(roundNice(lead))} years before ${esc(second.name)}.` : 'They began at about the same time.'}`;
+    }
+    const gap = second.start - first.end;
+    return `They did <b>not</b> happen at the same time. There were about <b>${num(roundNice(gap))} years</b> between the end of ${esc(first.name)} and the start of ${esc(second.name)}.`;
+  }
+  function renderCompare() {
+    const a = byId[state.cmpA], b = byId[state.cmpB];
+    const oa = HH.organisers[a.id], ob = HH.organisers[b.id];
+    const lo = Math.min(a.start, b.start), hi = Math.max(a.end, b.end), span = hi - lo;
+    const barRow = p => `<div class="cmp-bar era-${p.era}"><span class="cmp-bar-name">${esc(p.name)}</span>
+      <span class="cmp-bar-track"><i style="left:${(p.start - lo) / span * 100}%;width:${Math.max((p.end - p.start) / span * 100, 0.6)}%"></i></span>
+      <span class="cmp-bar-dates">${esc(p.dates)}</span></div>`;
+    const rows = [
+      ['Enquiry question', o => `<p class="q">${esc(pick(o.question))}</p>`],
+      ['Where in the world?', o => `<p>${esc(pick(o.where))}</p>`],
+      ['Big ideas', o => ul(pick(o.big))],
+      ['Daily life', o => ul(pick(o.life))],
+      ['How do we know?', o => ul(pick(o.evidence))],
+      ['What did they leave behind?', o => ul(pick(o.legacy))],
+      ['Key words', o => `<p class="wordlist">${forLevel(o.words).map(w => `<span>${esc(w[0])}</span>`).join('')}</p>`]
+    ];
+    const prompts = state.level === 'lower'
+      ? ['What is the same about these two?', 'What is different?', 'Which one would you rather visit? Why?']
+      : ['Find two similarities and two differences.', 'Why might they be different? Think about place, time, beliefs and resources.', (Math.min(a.end, b.end) > Math.max(a.start, b.start)) ? 'They overlapped in time. Could people from one have known about the other? How?' : 'They never overlapped. Could one have influenced the other in any way?'];
+    stage.innerHTML = `<div class="cmp-wrap"><div class="cmp">
+      <div class="cmp-pick">
+        <label><span>Compare</span><select id="cmpA">${optionsHTML(a.id)}</select></label>
+        <button class="btn icon-btn" id="cmpSwap" aria-label="Swap the two periods">⇄</button>
+        <label><span>with</span><select id="cmpB">${optionsHTML(b.id)}</select></label>
+      </div>
+      <div class="cmp-time" aria-label="When they happened, drawn to true scale">${barRow(a)}${barRow(b)}
+        <div class="cmp-axis"><span>${esc(fmtYear(lo))}</span><span>${esc(fmtYear(hi))}</span></div></div>
+      <p class="cmp-sentence">${compareSentence(a, b)}</p>
+      <div class="cmp-table">
+        <div class="cmp-headrow">
+          <button class="cmp-card era-${a.era}" data-open="${a.id}">${HH.icon(a.icon)}<span><b>${esc(a.name)}</b><small>${esc(regionsById[a.region].name)} · open organiser</small></span></button>
+          <button class="cmp-card era-${b.era}" data-open="${b.id}">${HH.icon(b.icon)}<span><b>${esc(b.name)}</b><small>${esc(regionsById[b.region].name)} · open organiser</small></span></button>
+        </div>
+        ${rows.map(([t, f]) => `<div class="cmp-row"><h3>${esc(t)}</h3>
+          <div class="cmp-cell era-${a.era}" data-name="${esc(a.name)}">${f(oa)}</div>
+          <div class="cmp-cell era-${b.era}" data-name="${esc(b.name)}">${f(ob)}</div></div>`).join('')}
+      </div>
+      <div class="cmp-prompts"><h3>${state.level === 'lower' ? 'Talk about it' : 'Think like a historian'}</h3>${ul(prompts)}</div>
+    </div></div>`;
+    renderBar(null);
+  }
+
+  /* ---------- views, level, routing ---------- */
+  function levelToggleHTML(cls) {
+    return `<div class="seg ${cls}" role="group" aria-label="Reading level">
+      <button data-level="lower" aria-pressed="${state.level === 'lower'}">Years 1–3</button>
+      <button data-level="upper" aria-pressed="${state.level === 'upper'}">Years 4–6</button></div>`;
+  }
+  function render(keepScroll) {
+    $$('#views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+    document.body.dataset.view = state.view;
+    if (state.view === 'compare') renderCompare(); else renderTimeline(keepScroll);
+  }
+  function setView(v) {
+    state.view = v;
+    render(false);
+    try { history.replaceState(null, '', v === 'compare' ? '#compare' : location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+  function setLevel(l) {
+    state.level = l;
+    store.set('level', l);
+    $('#topLevel').innerHTML = levelToggleHTML('top-level').replace(/^<div[^>]*>|<\/div>$/g, '');
+    if (state.openId) {
+      const main = $('.org-main', dlg), st = main ? main.scrollTop : 0;
+      stopSpeaking();
+      renderOrganiser(byId[state.openId]);
+      $('.org-main', dlg).scrollTop = st;
+    }
+    if (state.view === 'compare') renderCompare();
+  }
+
+  $('#views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); });
+  $('#topLevel').addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b) setLevel(b.dataset.level); });
+
+  stage.addEventListener('click', e => {
+    const c = e.target.closest('[data-id], [data-open]');
+    if (c) openPeriod(c.dataset.id || c.dataset.open);
+    if (e.target.id === 'cmpSwap') { [state.cmpA, state.cmpB] = [state.cmpB, state.cmpA]; renderCompare(); }
+  });
+  stage.addEventListener('change', e => {
+    if (e.target.id === 'cmpA') state.cmpA = e.target.value;
+    if (e.target.id === 'cmpB') state.cmpB = e.target.value;
+    if (e.target.id === 'cmpA' || e.target.id === 'cmpB') renderCompare();
+  });
+
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.view) return setView(b.dataset.view);
+    if (b.dataset.zoom) {
+      const key = state.view === 'true' ? 'zoomTrue' : 'zoomOv';
+      const [min, max] = state.view === 'true' ? [1, 256] : [0.5, 3];
+      if (b.dataset.zoom === 'fit') state[key] = 1;
+      else state[key] = Math.min(max, Math.max(min, state[key] * (b.dataset.zoom === 'in' ? (state.view === 'true' ? 2 : 1.25) : (state.view === 'true' ? 0.5 : 0.8))));
+      return renderTimeline('zoom');
+    }
+    if (b.dataset.tag !== undefined) {
+      state.tag = b.dataset.tag && state.tag !== b.dataset.tag ? b.dataset.tag : null;
+      return renderTimeline(true);
+    }
+    if (b.dataset.region) {
+      const id = b.dataset.region;
+      if (state.hidden.has(id)) state.hidden.delete(id);
+      else if (state.hidden.size < HH.regions.length - 1) state.hidden.add(id);
+      store.set('hidden', Array.from(state.hidden));
+      return renderTimeline(true);
+    }
+  });
+  bar.addEventListener('change', e => {
+    if (e.target.id === 'rangeSel') { state.range = Number(e.target.value); state.zoomTrue = 1; store.set('range', state.range); renderTimeline(false); }
+  });
+  document.addEventListener('click', e => {
+    if (!document.contains(e.target)) return; // the bar was just re-drawn
+    $$('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  });
+
+  /* ---------- full screen ---------- */
+  const fullBtn = $('#fullBtn');
+  function updateFull() {
+    const on = !!document.fullscreenElement || document.body.classList.contains('presenting');
+    fullBtn.innerHTML = HH.icon('mosaic') + (on ? 'Exit full screen' : 'Full screen');
+    fullBtn.setAttribute('aria-pressed', String(on));
+  }
+  fullBtn.addEventListener('click', async () => {
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) { /* ignore */ } return; }
+    if (document.body.classList.contains('presenting')) { document.body.classList.remove('presenting'); updateFull(); render(true); return; }
+    try { await document.documentElement.requestFullscreen(); }
+    catch (e) { document.body.classList.add('presenting'); updateFull(); render(true); }
+  });
+  document.addEventListener('fullscreenchange', () => { updateFull(); render(true); });
+
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (state.view !== 'compare') renderTimeline(true); }, 120); });
+  window.addEventListener('hashchange', route);
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === 'compare') { if (state.view !== 'compare') { state.view = 'compare'; render(false); } }
+    else if (byId[h] && state.openId !== h) openPeriod(h);
+  }
+
+  /* ---------- start ---------- */
+  setLevel(state.level);
+  updateFull();
+  render(false);
+  route();
+})();

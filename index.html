@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HistoryHub Timeline</title>
+  <meta name="description" content="An interactive world history timeline with knowledge organisers for primary schools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <h1 class="brand">HistoryHub <span>Timeline</span></h1>
+      <nav class="seg views" id="views" aria-label="Choose a view">
+        <button data-view="overview" aria-pressed="true">Overview</button>
+        <button data-view="true" aria-pressed="false">True scale</button>
+        <button data-view="compare" aria-pressed="false">Compare</button>
+      </nav>
+      <div class="top-right">
+        <span class="level-label">Reading level</span>
+        <div class="seg top-level" id="topLevel" role="group" aria-label="Reading level"></div>
+        <button class="btn" id="fullBtn" aria-pressed="false">Full screen</button>
+      </div>
+    </header>
+    <section class="bar" id="bar" aria-label="Timeline controls"></section>
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <dialog id="org" class="org" aria-labelledby="orgTitle"></dialog>
+
+  <script src="js/data/core.js"></script>
+  <script src="js/data/periods.js"></script>
+  <script src="js/data/organisers-britain.js"></script>
+  <script src="js/data/organisers-world.js"></script>
+  <script src="js/data/organisers-cyprus.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
