@@ -4,10 +4,19 @@ An interactive world history timeline for primary classrooms (Years 1–6), with
 
 ## What's in it
 
+When HistoryHub opens, pupils or teachers choose a timeline:
+
+- **Lower primary (Years 1–3)**: a simple timeline with two rows, *Our topics* and *Famous people*. It uses big picture cards that say how many years ago things happened, and Year 1, Year 2 and Year 3 buttons that light up each year's topics.
+- **Upper primary (Years 4–6)**: the full world timeline described below, with Year 4, Year 5 and Year 6 buttons and small year badges on the cards.
+
+The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
+
+The full timeline includes:
+
 - **Overview timeline**: eight world lanes (Cyprus, Britain, Europe, Middle East & North Africa, Africa, Asia, the Americas, Oceania), from the Stone Age to today. It is not to scale, so every period has room for its name.
 - **True scale**: the same periods drawn to real time scale, so pupils can see how long things lasted. You can choose how far back to show and zoom in.
 - **Colour-coded eras**: Prehistory, Ancient, Medieval, Early modern and Modern. Each era also has its own stripe pattern, so the colours aren't the only clue (helpful for colour-blind pupils).
-- **Knowledge organisers** (22 so far), each with an illustrated header scene and a map: big ideas, key moments, key words, key people, where in the world, daily life, how do we know?, legacy, "at the same time…", discussion questions and teacher notes (misconceptions and curriculum links).
+- **Knowledge organisers** (28 so far, plus 5 famous-people cards), each with an illustrated header scene and a map: big ideas, key moments, key words, key people, where in the world, daily life, how do we know?, legacy, "at the same time…", discussion questions and teacher notes (misconceptions and curriculum links).
 - **Summary cards** for every other period, each with a map, ready to be turned into full organisers later.
 - **Maps** in every "Where in the world?" section, with labelled places and a small world map showing where the area is. Map outlines come from Natural Earth (public domain).
 - **Reading level toggle**: *Years 1–3* (shorter, simpler text) or *Years 4–6* (fuller text and historian-style questions).
@@ -30,14 +39,19 @@ All the content lives in `js/data/`, separate from the code:
 
 | File | What it holds |
 | --- | --- |
+| `curriculum.js` | **Your school's year groups**: what appears on the Lower primary timeline, and which topics each year's button lights up |
 | `core.js` | Eras (and their colours), world regions, theme tags |
 | `periods.js` | Every period on the timeline: name, region, era, start and end years, icon, themes, one-line summary |
 | `organisers-britain.js` | Full organisers for Britain up to 1066 |
 | `organisers-britain-1066.js` | Full organisers for Britain after 1066 |
 | `organisers-world.js` | Full organisers for the wider world |
 | `organisers-cyprus.js` | Full organisers for Cyprus |
+| `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
+| `organisers-people.js` | Famous people: Florence Nightingale, Mary Seacole, Yuri Gagarin, Valentina Tereshkova, Neil Armstrong |
 | `places.js` | Map areas and labelled places for each period |
 
+- **Changing year-group topics**: edit `curriculum.js`. Add or remove a period id in a year's list, or in the Lower primary list. You can give a period a simpler name for younger pupils there.
+- **Hiding a period from Upper primary**: add `lowerOnly: true` to it in `periods.js` (used for "Past and present" and the famous-people cards).
 - **Years**: negative numbers are BC and positive numbers are AD. For example, `-3100` is 3100 BC. Use `'today'` for periods that continue now.
 - **Adding a period**: add a line to `periods.js`. It appears on the timeline straight away as a summary card.
 - **Changing a map**: edit the period's entry in `places.js`. The box is the area shown, as west, south, east and north in degrees. Each pin is longitude, latitude and a label; add `'l'` to put the label on the left, or `'t'` for text only, such as a river or sea.
@@ -49,4 +63,6 @@ All the content lives in `js/data/`, separate from the code:
 
 - **Britain**: Stone Age, Bronze Age, Iron Age, Roman Britain, Anglo-Saxons & Scots, Vikings, Normans, Tudors, Victorians, First World War, Second World War
 - **Wider world**: Ancient Sumer, Ancient Egypt, Indus Valley, Shang Dynasty, Ancient Greece, Early Islamic civilisation (Baghdad c. AD 900), Maya, Kingdom of Benin
-- **Cyprus**: Stone Age Cyprus, Bronze Age Cyprus (the Copper Island), Roman Cyprus
+- **Cyprus**: Stone Age Cyprus, Bronze Age Cyprus (the Copper Island), Roman Cyprus, Castles & Crusaders (Lusignan Cyprus)
+- **School topics**: Pompeii and Vesuvius, Pirates, Past and present, Journey into space, History of Australia
+- **Famous people**: Florence Nightingale, Mary Seacole, Yuri Gagarin, Valentina Tereshkova, Neil Armstrong

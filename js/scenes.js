@@ -178,6 +178,45 @@
         <g transform="translate(400 120)"><path d="M0 60A110 52 0 0 1 220 60Z" fill="#e8dcc0"/>${[10, 22, 34, 46].map(r => `<path d="M${r * 1.6} 60A${110 - r * 1.6} ${52 - r} 0 0 1 ${220 - r * 1.6} 60" fill="none" stroke="#c6b48f" stroke-width="2"/>`).join('')}
         <rect x="80" y="50" width="60" height="10" fill="#d9caa6"/></g><g fill="#f4eee0" stroke="#cfc4ad" stroke-width="1.5"><rect x="360" y="110" width="9" height="66"/><rect x="376" y="110" width="9" height="66"/><rect x="354" y="104" width="38" height="7"/><rect x="620" y="118" width="9" height="56"/></g>` +
         sun(120, 48, 18, '#ffd45c') + cloud(250, 40, .8)
+    },
+    'pompeii': {
+      sky: 'dusk', draw: () => `<path d="M330 186L470 58H520L640 170V200H330Z" fill="#7d6a5c"/><path d="M470 58H520L506 76L494 68L482 78Z" fill="#c0392b"/><path d="M482 78c-6 30-14 50-30 90" stroke="#e25c1f" stroke-width="5" fill="none"/>
+        <g fill="#5c5249" opacity=".9"><circle cx="495" cy="40" r="22"/><circle cx="470" cy="24" r="18"/><circle cx="520" cy="20" r="20"/><circle cx="545" cy="0" r="26"/><circle cx="490" cy="2" r="24"/><circle cx="455" cy="-6" r="20"/></g>
+        <g fill="#f08a24"><circle cx="476" cy="52" r="3"/><circle cx="512" cy="46" r="3"/><circle cx="530" cy="60" r="2.5"/></g>` + hill(196, 3, 0, '#c9b27f') +
+        `<g fill="#e8d9b8" stroke="#bda57a" stroke-width="1.5"><rect x="300" y="168" width="40" height="28"/><rect x="346" y="160" width="54" height="36"/><rect x="560" y="166" width="46" height="30"/></g>
+        <g fill="#b3533a"><path d="M296 168l24-12 24 12z"/><path d="M342 160l31-14 31 14z"/><path d="M556 166l27-12 27 12z"/></g><g fill="#f4eee0" stroke="#cfc4ad"><rect x="414" y="166" width="7" height="30"/><rect x="428" y="166" width="7" height="30"/><rect x="442" y="166" width="7" height="30"/><rect x="410" y="160" width="43" height="7"/></g>`
+    },
+    'lusignan-cyprus': {
+      sky: 'day', draw: () => `<path d="M260 190L360 90L420 120L500 52L640 150V220H260Z" fill="#9aa57d"/><path d="M500 52L560 100L520 96Z" fill="#87926b"/>
+        <g transform="translate(470 30)"><rect x="18" y="8" width="26" height="34" fill="#cbb48c" stroke="#a48c62" stroke-width="2"/><path d="M18 8V2h6v6h7V2h6v6h7V2" fill="#cbb48c" stroke="#a48c62" stroke-width="2"/><rect x="-6" y="26" width="26" height="22" fill="#cbb48c" stroke="#a48c62" stroke-width="2"/><rect x="28" y="20" width="5" height="9" fill="#5b4a37"/></g>` +
+        hill(192, 6, 1.5, '#a9bf86') +
+        `<g transform="translate(360 92)"><rect x="0" y="0" width="70" height="98" fill="#d9c49b" stroke="#ae9667" stroke-width="2"/><path d="M0 0v-10h10v10h10v-10h10v10h10v-10h10v10h10v-10h10v10" fill="#d9c49b" stroke="#ae9667" stroke-width="2"/>
+        <rect x="14" y="20" width="5" height="14" fill="#5b4a37"/><rect x="51" y="20" width="5" height="14" fill="#5b4a37"/><rect x="30" y="44" width="10" height="16" fill="#5b4a37"/><path d="M26 98V80a9 9 0 0 1 18 0v18z" fill="#4e3a28"/><rect x="22" y="62" width="26" height="10" fill="#c0392b"/><path d="M35 63l-3 4h6z" fill="#f2c04c"/></g>
+        <g fill="#c99a46">${[600, 620].map(x => `<path d="M${x} 196v-26M${x} 178l-6-6M${x} 182l6-6" stroke="#5c8a3e" stroke-width="2"/>`).join('')}</g>` + birds(250, 60)
+    },
+    'pirates': {
+      sky: 'day', draw: () => water(150, '#2f7fa8', '#7fb6d8') + `<path d="M560 150c10-30 40-30 60-30 10 0 20 20 20 30z" fill="#e6d59b"/>` + palm(600, 140, 40) +
+        `<g transform="translate(330 70)"><path d="M0 86C30 112 190 112 210 86L222 66H-8Z" fill="#6b4226"/><path d="M-8 66h230" stroke="#4e2f1a" stroke-width="4"/><path d="M20 84h170" stroke="#4e2f1a" stroke-width="2"/>${[40, 80, 120, 160].map(x => `<circle cx="${x}" cy="76" r="4" fill="#222"/>`).join('')}
+        <path d="M70 66V-20M140 66V-30" stroke="#4e321d" stroke-width="5"/><path d="M40 -10h60l-6 30H46zM44 26h52l-4 30H48z" fill="#f2ead6"/><path d="M108 -20h64l-6 32h-52zM112 18h56l-4 34h-48z" fill="#f2ead6"/>
+        <path d="M140 -30v-14h34l-6 8 6 8h-34" fill="#1c1c1c"/><circle cx="155" cy="-37" r="3.4" fill="#fff"/><path d="M149 -32l12 2M161 -32l-12 2" stroke="#fff" stroke-width="1.5"/></g>` + cloud(220, 44) + birds(560, 60)
+    },
+    'living-memory': {
+      sky: 'day', draw: () => hill(190, 2, 0, '#9cc58a') +
+        `<g transform="translate(330 86)"><rect x="0" y="30" width="120" height="74" fill="#e9c9a1"/><path d="M-8 32L60 -6L128 32Z" fill="#b5533a"/><rect x="14" y="48" width="26" height="24" fill="#bfe3f5" stroke="#fff" stroke-width="3"/><rect x="80" y="48" width="26" height="24" fill="#bfe3f5" stroke="#fff" stroke-width="3"/><path d="M48 104V74h24v30z" fill="#2f6da6"/><path d="M90 -2V-18M82 -18h16M86 -12h8" stroke="#555" stroke-width="2"/></g>
+        <g transform="translate(470 150)"><path d="M0 26v-12c4-12 14-16 30-16h30c14 0 22 6 26 16v12z" fill="#3e8e7e"/><rect x="34" y="2" width="22" height="12" rx="3" fill="#bfe3f5"/><circle cx="18" cy="28" r="9" fill="#222"/><circle cx="70" cy="28" r="9" fill="#222"/><circle cx="18" cy="28" r="3" fill="#ccc"/><circle cx="70" cy="28" r="3" fill="#ccc"/></g>
+        <g transform="translate(590 160)"><path d="M0 0l12 26L24 0z" fill="#e25c1f"/><ellipse cx="12" cy="0" rx="12" ry="4" fill="#f2c04c"/><path d="M12 -4v-8" stroke="#6d4c2f" stroke-width="3"/></g>` + cloud(200, 50) + sun(250, 46, 14, '#ffd45c')
+    },
+    'space-race': {
+      sky: 'night', draw: () => `<g fill="#f7f3da">${Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 97) % 640}" cy="${(i * 53) % 150}" r="${i % 3 ? 1.2 : 2}"/>`).join('')}</g>
+        <circle cx="590" cy="50" r="26" fill="#e9e6d8"/><circle cx="582" cy="44" r="5" fill="#cfcbb9"/><circle cx="598" cy="60" r="4" fill="#cfcbb9"/>
+        <path d="M0 230C150 150 490 150 640 230Z" fill="#2f7fa8"/><path d="M180 200c40-14 80-10 110 2M420 196c30-8 60-6 90 4" stroke="#4f9b5a" stroke-width="12" stroke-linecap="round"/>
+        <g transform="translate(420 40) rotate(20)"><path d="M0 -40c14 12 20 30 20 54v30H-20V14C-20 -10 -14 -28 0 -40z" fill="#f1f1f1"/><circle cx="0" cy="0" r="7" fill="#2f6da6" stroke="#bbb" stroke-width="2"/><path d="M-20 22l-12 18v12l12-8M20 22l12 18v12l-12-8" fill="#c0392b"/><path d="M-12 44c4 20 20 20 24 0z" fill="#f08a24"/><path d="M-6 44c2 12 10 12 12 0z" fill="#ffd45c"/></g>`
+    },
+    'first-australians': {
+      sky: 'dusk', draw: () => hill(190, 3, 0, '#c96f3b') +
+        `<path d="M330 186C340 140 360 128 470 124C580 122 600 140 612 186Z" fill="#b8502c"/><path d="M360 186c6-30 20-44 50-50M440 186c2-34 8-50 20-58M520 186c0-32 4-50 14-60" stroke="#94401f" stroke-width="3" fill="none"/>
+        <g fill="#fff3e0" opacity=".85">${[[250, 170], [270, 160], [630, 172]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5"/>`).join('')}</g>` +
+        `<g fill="#4d7a3d">${[290, 630].map(x => `<path d="M${x} 196c-10-20 0-40 10-40s20 20 10 40z"/>`).join('')}</g>`
     }
   };
 
@@ -190,6 +229,6 @@
       `<circle cx="400" cy="150" r="44" fill="#fff" opacity=".85"/><g transform="translate(370 120) scale(2.5)" style="color:var(--era)">${HH.icon(iconName).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/^/, '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">') + '</g>'}</g>`;
     return `<svg class="scene" viewBox="0 0 640 220" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs><linearGradient id="${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs>
-      <rect width="640" height="220" fill="url(#${n})"/>${spec && !/sun\(|night|ww1/.test(spec.sky) && !['ancient-greece', 'stone-age-cyprus', 'bronze-age-cyprus', 'roman-cyprus', 'ww2', 'ww1', 'victorians'].includes(id) ? sun(230, 52, 16, sky[2]) : ''}${spec && spec.sky === 'night' ? '<circle cx="200" cy="44" r="14" fill="#f3eed2"/>' : ''}${art}</svg>`;
+      <rect width="640" height="220" fill="url(#${n})"/>${spec && !/sun\(|night|ww1/.test(spec.sky) && !['ancient-greece', 'stone-age-cyprus', 'bronze-age-cyprus', 'roman-cyprus', 'ww2', 'ww1', 'victorians', 'living-memory', 'pompeii', 'space-race'].includes(id) ? sun(230, 52, 16, sky[2]) : ''}${spec && spec.sky === 'night' ? '<circle cx="200" cy="44" r="14" fill="#f3eed2"/>' : ''}${art}</svg>`;
   };
 })();

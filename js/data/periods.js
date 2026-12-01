@@ -26,9 +26,9 @@ HH.periods = [
   { id: 'byzantine-cyprus', name: 'Byzantine Cyprus', region: 'cyprus', era: 'medieval', start: 330, end: 1191,
     dates: 'AD 330 to 1191', icon: 'church', tags: ['beliefs', 'empire', 'art', 'conflict'],
     summary: 'Cyprus was part of the Byzantine (Eastern Roman) Empire. Christianity was very important and many painted churches were built, especially in the Troodos mountains. From the 600s there were raids by Arab fleets.' },
-  { id: 'lusignan-cyprus', name: 'Lusignan Cyprus', region: 'cyprus', era: 'medieval', start: 1192, end: 1489,
-    dates: '1192 to 1489', icon: 'castle', tags: ['towns', 'beliefs', 'art', 'trade'],
-    summary: 'King Richard I of England captured Cyprus in 1191 and sold it on. The French Lusignan family then ruled for 300 years and built Gothic cathedrals and Bellapais Abbey.' },
+  { id: 'lusignan-cyprus', name: 'Lusignan Cyprus', region: 'cyprus', era: 'medieval', start: 1191, end: 1489,
+    dates: '1191 to 1489', icon: 'castle', tags: ['towns', 'beliefs', 'art', 'trade', 'conflict'],
+    summary: 'King Richard I of England captured Cyprus in 1191 on his way to the Crusades. The French Lusignan family then ruled for 300 years and built castles, Gothic cathedrals and Bellapais Abbey.' },
   { id: 'venetian-cyprus', name: 'Venetian Cyprus', region: 'cyprus', era: 'earlymodern', start: 1489, end: 1571,
     dates: '1489 to 1571', icon: 'shield', tags: ['trade', 'conflict', 'art'],
     summary: 'The Republic of Venice ruled Cyprus and built the huge star-shaped walls around Nicosia and strong walls at Famagusta.' },
@@ -291,5 +291,32 @@ HH.periods = [
     summary: 'Britain set up colonies in Australia from 1788 and in New Zealand from 1840. Aboriginal and Māori people lost much of their land.' },
   { id: 'modern-oceania', name: 'Modern Oceania', region: 'oceania', era: 'modern', start: 1901, end: 'today',
     dates: '1901 to today', icon: 'globe', tags: ['towns'],
-    summary: 'Australia became one country in 1901. Pacific nations such as Fiji and Samoa later became independent.' }
+    summary: 'Australia became one country in 1901. Pacific nations such as Fiji and Samoa later became independent.' },
+
+  /* ---------------- TOPICS ADDED FOR YEARS 1–3 ---------------- */
+  { id: 'pompeii', name: 'Pompeii and Vesuvius', region: 'europe', era: 'ancient', start: 79, end: 80,
+    dates: 'AD 79', icon: 'volcano', tags: ['towns', 'art'],
+    summary: 'The volcano Vesuvius erupted and buried the Roman town of Pompeii in ash.' },
+  { id: 'pirates', name: 'Golden Age of Piracy', region: 'americas', era: 'earlymodern', start: 1650, end: 1730,
+    dates: 'c. 1650 to 1730', icon: 'pirate', tags: ['trade', 'conflict'],
+    summary: 'Pirates such as Blackbeard attacked ships in the Caribbean and the Atlantic.' },
+  { id: 'space-race', name: 'Journey into space', region: 'europe', era: 'modern', start: 1957, end: 'today',
+    dates: '1957 to today', icon: 'rocket', tags: ['inventions'],
+    summary: 'People first travelled into space and walked on the Moon.' },
+  { id: 'living-memory', name: 'Past and present', region: 'britain', era: 'modern', start: 1950, end: 'today', lowerOnly: true,
+    dates: '1950s to today', icon: 'toy', tags: ['inventions'],
+    summary: 'How have toys, homes and schools changed since our grandparents were young?' },
+
+  /* ---------------- FAMOUS PEOPLE (Lower primary) ----------------
+     start / end mark the moment they are best known for. */
+  { id: 'florence-nightingale', name: 'Florence Nightingale', region: 'people', era: 'modern', start: 1854, end: 1856, lowerOnly: true,
+    dates: '1820 to 1910', icon: 'lamp', tags: [], summary: 'A nurse who made hospitals cleaner and safer.' },
+  { id: 'mary-seacole', name: 'Mary Seacole', region: 'people', era: 'modern', start: 1854, end: 1856, lowerOnly: true,
+    dates: '1805 to 1881', icon: 'heart', tags: [], summary: 'A nurse from Jamaica who cared for soldiers in the Crimean War.' },
+  { id: 'yuri-gagarin', name: 'Yuri Gagarin', region: 'people', era: 'modern', start: 1961, end: 1962, lowerOnly: true,
+    dates: '1934 to 1968', icon: 'rocket', tags: [], summary: 'The first person to travel into space, in 1961.' },
+  { id: 'valentina-tereshkova', name: 'Valentina Tereshkova', region: 'people', era: 'modern', start: 1963, end: 1964, lowerOnly: true,
+    dates: 'born 1937', icon: 'rocket', tags: [], summary: 'The first woman to travel into space, in 1963.' },
+  { id: 'neil-armstrong', name: 'Neil Armstrong', region: 'people', era: 'modern', start: 1969, end: 1970, lowerOnly: true,
+    dates: '1930 to 2012', icon: 'moon', tags: [], summary: 'The first person to walk on the Moon, in 1969.' }
 ];

@@ -57,7 +57,14 @@ HH.icons = {
   boomerang: '<path d="M3.5 18c4.5-1 7.5-5 8.5-13 1 8 4 12 8.5 13-3.5 1.5-6.5-.5-8.5-4-2 3.5-5 5.5-8.5 4z"/>',
   wave: '<path d="M2 9c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1M2 14c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1M2 19c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/>',
   pueblo: '<path d="M2 21h20M3 21v-7h7v7M10 21V9h7v12M17 21v-9h4v9M6 14V9h4"/><path d="M12.5 13h2M5.5 17h2"/>',
-  head: '<path d="M7 20v-9a5 5 0 0 1 10 0v9z"/><path d="M9.5 11h2M12.5 11h2M12 12.5v2.5M10.5 17h3M6 20h12"/>'
+  head: '<path d="M7 20v-9a5 5 0 0 1 10 0v9z"/><path d="M9.5 11h2M12.5 11h2M12 12.5v2.5M10.5 17h3M6 20h12"/>',
+  volcano: '<path d="M2 21 9 9h6l7 12z"/><path d="M9 9l1.5 3 1.5-2 1.5 2L15 9"/><path d="M10 6c0-2 1-3 2-3s2 1 2 3M8 4.5c-1-1-1-2.5 0-3M16 4.5c1-1 1-2.5 0-3"/>',
+  pirate: '<path d="M3 15c3 4 15 4 18 0z"/><path d="M12 15V3"/><path d="M12 4h7l-1.5 3L19 10h-7"/><circle cx="15" cy="7" r="1" fill="currentColor"/><path d="M7 15V8l-3 5h3"/>',
+  rocket: '<path d="M12 2c3 2.5 4.5 6 4.5 10v4h-9v-4C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 13 5 16v3l2.5-1.5M16.5 13l2.5 3v3l-2.5-1.5"/><path d="M10 16.5 9.5 21M14 16.5l.5 4.5M12 16.5V22"/>',
+  moon: '<path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/><circle cx="10" cy="13" r="1.2"/><circle cx="14" cy="17" r="1"/>',
+  lamp: '<path d="M4 13c0-2.5 3.5-4 8-4s8 1.5 8 4c0 1-1 2-3 2.5H7C5 15 4 14 4 13z"/><path d="M12 9V6M10 6h4M20 12c1.5 0 2-1 2-2M8 15.5l-1 3h10l-1-3"/><path d="M12 11.5c-.6 1-.6 1.5 0 2 .6-.5.6-1 0-2z" fill="currentColor"/>',
+  heart: '<path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/><path d="M12 10.5v5M9.5 13h5"/>',
+  toy: '<path d="M12 3v4"/><path d="M5 11a7 4 0 0 0 14 0c0-2.2-3.1-4-7-4s-7 1.8-7 4z"/><path d="M5 11c0 3 3 7 7 10 4-3 7-7 7-10"/><path d="M8 13h8"/>'
 };
 HH.iconAlias = { rice: 'wheat', boat: 'ship', canoe: 'ship', lion: 'crown', horse: 'bow', dragon: 'pagoda' };
 

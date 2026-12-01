@@ -24,6 +24,13 @@ HH.places = {
   'ww1': { box: [-5, 46, 15, 55.5], pins: [[-0.12, 51.5, 'London', 'l'], [2.88, 50.85, 'Ypres'], [2.7, 50.0, 'The Somme', 'l'], [5.38, 49.16, 'Verdun'], [2.35, 48.86, 'Paris', 'l'], [13.4, 52.52, 'Berlin']] },
   'ww2': { box: [-10, 42, 22, 60], pins: [[-0.12, 51.5, 'London', 'l'], [2.38, 51.03, 'Dunkirk'], [-0.6, 49.35, 'D-Day beaches', 'l'], [13.4, 52.52, 'Berlin']] },
 
+  /* ---- School topics ---- */
+  'pompeii': { box: [11.5, 39.6, 17, 42.4], pins: [[14.49, 40.75, 'Pompeii'], [14.43, 41.05, 'Mount Vesuvius', 't'], [12.5, 41.9, 'Rome'], [15.6, 40.2, 'Bay of Naples', 't']] },
+  'lusignan-cyprus': { box: [31.9, 34.4, 34.7, 35.75], inset: 'br', pins: [[32.93, 34.67, 'Kolossi Castle', 'l'], [33.32, 35.34, 'Kyrenia Castle'], [33.28, 35.31, 'St Hilarion', 'l'], [33.94, 35.12, 'Famagusta'], [33.36, 35.17, 'Nicosia'], [33.04, 34.67, 'Limassol']] },
+  'pirates': { box: [-90, 8, -58, 30], pins: [[-77.35, 25.06, 'Nassau'], [-76.84, 17.94, 'Port Royal'], [-72.79, 20.05, 'Tortuga'], [-75, 14, 'Caribbean Sea', 't'], [-64, 26, 'Atlantic Ocean', 't']] },
+  'space-race': { box: [-125, 5, 95, 65], pins: [[63.3, 45.6, 'Baikonur', 'l'], [-80.6, 28.4, 'Cape Canaveral'], [37.6, 55.75, 'Moscow'], [-95.1, 29.55, 'Houston', 'l']] },
+  'first-australians': { box: [110, -45, 157, -9], pins: [[131.04, -25.34, 'Uluru'], [132.4, -12.8, 'Kakadu'], [116.8, -20.6, 'Murujuga', 'l'], [151.2, -34.0, 'Botany Bay', 'l'], [141.95, -38.1, 'Budj Bim', 'l'], [142.5, -9.6, 'Torres Strait', 't']] },
+
   /* ---- Wider world ---- */
   'ancient-sumer': { box: [39, 28, 51, 37], pins: [[46.1, 30.96, 'Ur'], [45.64, 31.32, 'Uruk', 'l'], [46.4, 31.45, 'Lagash'], [44.6, 32.55, 'Kish', 'l'], [43.6, 35.2, 'River Tigris', 't'], [41.3, 33.9, 'River Euphrates', 't'], [49.5, 29.3, 'Persian Gulf', 't']] },
   'ancient-egypt': { box: [24, 21, 38, 36.2], inset: 'br', pins: [[31.13, 29.98, 'Giza'], [32.6, 25.72, 'Thebes & Valley of the Kings', 'l'], [31.63, 22.34, 'Abu Simbel', 'l'], [29.92, 31.2, 'Alexandria', 'l'], [32.0, 27.5, 'River Nile', 't'], [33.2, 35.1, 'Cyprus', 't'], [27, 33.6, 'Mediterranean Sea', 't']] },

@@ -171,6 +171,55 @@ select { border: 1px solid var(--line); background: var(--surface); border-radiu
 .card.dim { opacity: .2; filter: grayscale(.7); }
 .card.hit { box-shadow: 0 0 0 3px var(--era); }
 
+
+/* ---------- start screen ---------- */
+.start { position: fixed; inset: 0; z-index: 50; overflow: auto; background: var(--bg); display: grid; place-items: center;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(5vw, 16px) 32px; }
+.start[hidden] { display: none; }
+.start-inner { width: min(1100px, 100%); display: grid; gap: 14px; }
+.start-brand { margin: 0; font: 600 clamp(32px, 5vw, 52px)/1.05 var(--display); letter-spacing: -.02em; }
+.start-brand span { color: var(--muted); font-weight: 500; }
+.start-lead { margin: 0 0 8px; font-size: clamp(17px, 2vw, 21px); color: var(--muted); }
+.start-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
+.start-card { --c: var(--e-ancient); display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--surface); border: 3px solid var(--c);
+  border-radius: 26px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 60%, transparent); }
+.start-card.upper { --c: var(--e-medieval); }
+.start-card:hover { transform: translateY(-4px); box-shadow: 0 10px 0 color-mix(in srgb, var(--c) 60%, transparent); }
+.start-card:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 60%, transparent); }
+.start-card.last .start-name::after { content: 'Last used'; margin-left: 10px; vertical-align: middle; font: 600 12.5px/1 var(--text); padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.start-art { display: block; height: clamp(150px, 24vw, 250px); background: var(--surface-2); }
+.start-art .scene { width: 100%; height: 100%; display: block; }
+.start-text { display: grid; gap: 4px; padding: 16px 22px 22px; }
+.start-name { font: 600 clamp(28px, 3.6vw, 40px)/1.05 var(--display); }
+.start-years { font-weight: 600; font-size: 18px; color: color-mix(in srgb, var(--c) 75%, var(--ink)); }
+.start-topics { color: var(--muted); font-size: 15px; margin-top: 4px; }
+@media (max-width: 700px) { .start-cards { grid-template-columns: minmax(0, 1fr); } .start { place-items: start center; } }
+
+/* ---------- mode pill and year buttons ---------- */
+.mode-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 4px 4px 4px 14px; min-height: 40px; font-weight: 600; }
+.mode-years { font-weight: 500; color: var(--muted); }
+.mode-change { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; }
+body[data-mode="lower"] #views { display: none; }
+.years button { font-weight: 600; }
+.year-line { margin: 0; flex-basis: 100%; font-size: 14.5px; }
+
+/* ---------- year badges ---------- */
+.yb { position: absolute; z-index: 3; top: 6px; left: 6px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; line-height: 1.4; white-space: nowrap; }
+.card:not(.big) .yb { top: 10px; left: auto; right: 5px; font-size: 11px; padding: 0 6px; }
+.card.has-yb:not(.big) .card-body { padding-right: 34px; }
+
+/* ---------- big picture cards (Lower primary) ---------- */
+.card.big { height: 150px; border-width: 2px; border-radius: 16px; }
+.card-art { display: block; flex: none; height: 74px; overflow: hidden; border-bottom: 2px solid color-mix(in srgb, var(--era) 60%, transparent); }
+.card-art .scene { width: 100%; height: 100%; display: block; }
+.card.big .card-body { padding: 8px 10px 0; }
+.card.big .ico { width: 24px; height: 24px; }
+.card.big .card-name { font: 600 17px/1.15 var(--display); }
+.card.big .card-dates { font-size: 13px; margin-top: 3px; }
+.card.big.sz-mid .card-dates { display: block; }
+.lane-people .lane-track { background: color-mix(in srgb, var(--e-modern) 5%, var(--surface)); }
+body[data-mode="lower"] .lane-name { font-size: 19px; }
+
 /* ---------- organiser dialog ---------- */
 dialog.org { width: min(1140px, 96vw); max-height: 94vh; max-height: 94dvh; padding: 0; border: 0; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); overflow: hidden; }
 dialog.org::backdrop { background: rgba(17, 20, 32, .6); }
@@ -305,7 +354,7 @@ dialog.org::backdrop { background: rgba(17, 20, 32, .6); }
 /* ---------- full screen / presenting ---------- */
 body.presenting .top { padding-top: 8px; padding-bottom: 6px; }
 body.presenting .brand { font-size: 22px; }
-body.presenting .filters, body.presenting .level-label { display: none; }
+body.presenting .filters { display: none; }
 :fullscreen .filters { display: none; }
 
 /* ---------- narrow screens ---------- */
@@ -315,8 +364,7 @@ body.presenting .filters, body.presenting .level-label { display: none; }
   .views { order: 3; width: 100%; }
   .views button { flex: 1; font-size: 15px; padding: 7px 8px; }
   .top-right { margin-left: auto; }
-  .level-label { display: none; }
-  .top-level button { padding: 6px 10px; font-size: 13.5px; }
+  .mode-years { display: none; }
   #fullBtn { display: none; }
   .legend { display: none; }
   .note { font-size: 13px; flex-basis: 100%; }
