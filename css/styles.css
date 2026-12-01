@@ -199,25 +199,7 @@ select { border: 1px solid var(--line); background: var(--surface); border-radiu
 .mode-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 4px 4px 4px 14px; min-height: 40px; font-weight: 600; }
 .mode-years { font-weight: 500; color: var(--muted); }
 .mode-change { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; }
-body[data-mode="lower"] #views { display: none; }
-.years button { font-weight: 600; }
-.year-line { margin: 0; flex-basis: 100%; font-size: 14.5px; }
 
-/* ---------- year badges ---------- */
-.yb { position: absolute; z-index: 3; top: 6px; left: 6px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; line-height: 1.4; white-space: nowrap; }
-.card:not(.big) .yb { top: 10px; left: auto; right: 5px; font-size: 11px; padding: 0 6px; }
-.card.has-yb:not(.big) .card-body { padding-right: 34px; }
-
-/* ---------- big picture cards (Lower primary) ---------- */
-.card.big { height: 150px; border-width: 2px; border-radius: 16px; }
-.card-art { display: block; flex: none; height: 74px; overflow: hidden; border-bottom: 2px solid color-mix(in srgb, var(--era) 60%, transparent); }
-.card-art .scene { width: 100%; height: 100%; display: block; }
-.card.big .card-body { padding: 8px 10px 0; }
-.card.big .ico { width: 24px; height: 24px; }
-.card.big .card-name { font: 600 17px/1.15 var(--display); }
-.card.big .card-dates { font-size: 13px; margin-top: 3px; }
-.card.big.sz-mid .card-dates { display: block; }
-body[data-mode="lower"] .lane-name { font-size: 19px; }
 
 /* ---------- organiser dialog ---------- */
 dialog.org { width: min(1140px, 96vw); max-height: 94vh; max-height: 94dvh; padding: 0; border: 0; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); overflow: hidden; }

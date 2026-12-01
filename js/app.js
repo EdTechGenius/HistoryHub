@@ -5,7 +5,7 @@
   const TODAY = new Date().getFullYear();
   const OV_START = -12000;           // overview starts here; older periods are shown "torn" at the left
   const LANE_PAD = 8;
-  const dims = () => (state.mode === 'lower' ? { row: 162, card: 150, minw: 190 } : { row: 74, card: 66, minw: 128 });
+  const dims = () => ({ row: 74, card: 66, minw: 128 });
 
   /* ---------- helpers ---------- */
   const $ = (s, el) => (el || document).querySelector(s);
@@ -50,17 +50,12 @@
   // Lower primary timeline: chosen topics plus famous people
   const lowerIds = new Set();
   (HH.lowerTimeline || []).forEach(([id, nm]) => { if (!byId[id]) return; lowerIds.add(id); if (nm) byId[id].lowerName = nm; });
-  // which year groups study each period
-  const yearsOf = {};
-  Object.entries(HH.years || {}).forEach(([y, v]) => v.periods.forEach(id => (yearsOf[id] = yearsOf[id] || []).push(Number(y))));
-  const modeYears = () => (state.mode === 'lower' ? [1, 2, 3] : [4, 5, 6]);
   const nameOf = p => (state.mode === 'lower' && p.lowerName) || p.name;
   const inMode = p => (state.mode === 'lower' ? lowerIds.has(p.id) : !p.lowerOnly);
 
   /* ---------- state ---------- */
   const state = {
     mode: null,
-    year: null,
     view: 'overview',
     level: 'lower',
     hidden: new Set(store.get('hidden', [])),
@@ -144,11 +139,11 @@
     // axis ticks
     const ticks = [];
     if (sc.kind === 'overview') {
-      let last = -1e9;
+      let last = -1e9, lastY = -1e9;
       sc.pts.forEach(y => {
         const x = sc.x(y);
         if (y >= TODAY) return;
-        if (x - last >= 78) { ticks.push([x, y === 1 ? 'AD 1' : fmtShort(y)]); last = x; }
+        if (x - last >= 78 && y - lastY >= 5) { ticks.push([x, y === 1 ? 'AD 1' : fmtShort(y)]); last = x; lastY = y; }
       });
     } else {
       const raw = 88 / sc.ppy;
@@ -194,43 +189,27 @@
   }
 
   function currentLanes() {
-    if (state.mode === 'lower') {
-      return [
-        { id: 'topics', name: 'Our topics', note: 'Years 1–3', periods: HH.periods.filter(p => lowerIds.has(p.id)) }
-      ];
-    }
     return HH.regions.filter(r => !state.hidden.has(r.id))
-      .map(r => ({ id: r.id, name: r.name, note: r.note, periods: HH.periods.filter(p => p.region === r.id && !p.lowerOnly) }));
+      .map(r => ({ id: r.id, name: r.name, note: r.note, periods: HH.periods.filter(p => p.region === r.id && inMode(p)) }))
+      .filter(l => l.periods.length);
   }
   function highlightSet() {
-    if (state.year && HH.years[state.year]) return new Set(HH.years[state.year].periods);
     if (state.tag) return new Set(HH.periods.filter(p => p.tags.includes(state.tag)).map(p => p.id));
     return null;
   }
-  function yearBadge(p) {
-    const ys = (yearsOf[p.id] || []).filter(y => modeYears().includes(y));
-    if (!ys.length) return '';
-    return `<span class="yb">${state.mode === 'lower' ? 'Year ' + ys.join(' & ') : ys.map(y => 'Y' + y).join(' ')}</span>`;
-  }
   function cardHTML(p, x0, x1, row, alt, clipped, hs) {
-    const D = dims(), big = state.mode === 'lower';
+    const D = dims();
     const w = Math.max(x1 - x0 - 3, 4);
     const size = w >= 92 ? 'full' : w >= 46 ? 'mid' : w >= 24 ? 'icon' : 'thin';
-    const badge = yearBadge(p);
     const cls = ['card', 'era-' + p.era, 'sz-' + size, p.hasOrg ? 'has-org' : 'no-org'];
-    if (big) cls.push('big');
-    if (badge) cls.push('has-yb');
     if (alt) cls.push('alt');
     if (clipped) cls.push('clip');
     if (hs) cls.push(hs.has(p.id) ? 'hit' : 'dim');
     const name = nameOf(p);
-    let dates = clipped ? '← began ' + fmtShort(p.start) : fmtShort(p.start) + ' – ' + (p.ongoing ? 'today' : fmtShort(p.end));
-    if (big) dates = p.region === 'people'
-      ? (/^\d/.test(p.dates) ? 'Lived ' + p.dates : p.dates.charAt(0).toUpperCase() + p.dates.slice(1))
-      : 'About ' + num(roundNice(TODAY - p.start)) + ' years ago';
+    const dates = clipped ? '← began ' + fmtShort(p.start) : fmtShort(p.start) + ' – ' + (p.ongoing ? 'today' : fmtShort(p.end));
     return `<button class="${cls.join(' ')}" style="left:${x0}px;top:${LANE_PAD + row * D.row}px;width:${w}px" data-id="${p.id}"
       title="${esc(name)}: ${esc(p.dates)}" aria-label="${esc(name)}, ${esc(p.dates)}${p.hasOrg ? ', knowledge organiser' : ''}">
-      ${big ? `<span class="card-art">${HH.scene(p.id, p.icon)}</span>` : '<span class="card-band"></span>'}${badge}
+      <span class="card-band"></span>
       <span class="card-body">${HH.icon(p.icon)}<span class="card-text"><span class="card-name">${esc(name)}</span><span class="card-dates">${esc(dates)}</span></span></span>
     </button>`;
   }
@@ -239,16 +218,6 @@
   const bar = $('#bar');
   function renderBar(sc) {
     let note = '', controls = '';
-    const yearBtns = `<div class="seg years" role="group" aria-label="Highlight a year group">
-      <button data-year="" aria-pressed="${!state.year}">All</button>
-      ${modeYears().map(y => `<button data-year="${y}" aria-pressed="${state.year === y}">Year ${y}</button>`).join('')}</div>`;
-    const yearLine = state.year && HH.years[state.year] ? `<p class="year-line"><b>Year ${state.year}:</b> ${HH.years[state.year].topics.map(esc).join(' · ')}</p>` : '';
-    if (state.mode === 'lower') {
-      bar.innerHTML = `<div class="bar-row"><p class="note"><b>Tap a picture</b> to find out more. Scroll sideways to travel through time.</p>
-        <div class="controls"><div class="zoom" role="group" aria-label="Zoom"><button class="btn icon-btn" data-zoom="out" aria-label="Zoom out">−</button><button class="btn" data-zoom="fit">Reset</button><button class="btn icon-btn" data-zoom="in" aria-label="Zoom in">+</button></div></div></div>
-        <div class="bar-row filters">${yearBtns}${yearLine}</div>`;
-      return;
-    }
     if (state.view === 'overview') {
       note = `<b>Not to scale.</b> Long stretches of time are squashed so every period fits. Try <button class="linkbtn" data-view="true">True scale</button> to see how long things really lasted.`;
     } else if (state.view === 'true') {
@@ -269,19 +238,20 @@
     } else {
       note = '<b>Compare.</b> Pick two periods to see them side by side. What is the same? What is different?';
     }
-    const filters = state.view === 'compare' ? '' : `${yearBtns}
+    const regionList = HH.regions.filter(r => HH.periods.some(p => p.region === r.id && inMode(p)));
+    const filters = state.view === 'compare' ? '' : `
       <details class="dd"><summary>${state.tag ? 'Theme: ' + esc(tagsById[state.tag].name) : 'Spot a theme'}</summary>
         <div class="dd-panel"><p class="dd-help">Light up every period linked to a theme.</p><div class="chips">
         ${HH.tags.map(t => `<button class="chip${state.tag === t.id ? ' on' : ''}" data-tag="${t.id}" aria-pressed="${state.tag === t.id}">${esc(t.name)}</button>`).join('')}
         ${state.tag ? '<button class="chip clear" data-tag="">Clear</button>' : ''}</div></div></details>
-      <details class="dd"><summary>Regions${state.hidden.size ? ' (' + (HH.regions.length - state.hidden.size) + ')' : ''}</summary>
+      <details class="dd"><summary>Regions${regionList.some(r => state.hidden.has(r.id)) ? ' (' + regionList.filter(r => !state.hidden.has(r.id)).length + ')' : ''}</summary>
         <div class="dd-panel"><p class="dd-help">Choose which parts of the world to show.</p><div class="chips">
-        ${HH.regions.map(r => `<button class="chip${state.hidden.has(r.id) ? '' : ' on'}" data-region="${r.id}" aria-pressed="${!state.hidden.has(r.id)}">${esc(r.name)}</button>`).join('')}
+        ${regionList.map(r => `<button class="chip${state.hidden.has(r.id) ? '' : ' on'}" data-region="${r.id}" aria-pressed="${!state.hidden.has(r.id)}">${esc(r.name)}</button>`).join('')}
         </div></div></details>
       <div class="legend" aria-label="Key">
         ${HH.eras.map(e => `<span class="lg era-${e.id}" title="${esc(e.span)}"><i class="sw"></i>${esc(e.name)}</span>`).join('')}
         <span class="lg lg-org"><i class="box solid"></i>Knowledge organiser</span><span class="lg lg-org"><i class="box dashed"></i>Summary</span>
-      </div>${yearLine}`;
+      </div>`;
     const wasOpen = $$('details.dd', bar).map(d => d.open);
     bar.innerHTML = `<div class="bar-row"><p class="note">${note}</p><div class="controls">${controls}</div></div>
       <div class="bar-row filters">${filters}</div>`;
@@ -373,7 +343,7 @@
     s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o || placeFor(p) ? '' : 'span']);
     if (o) {
       if (o.think) s.push(['think', L === 'lower' ? 'Talk about it' : 'Think like a historian', 'bull', ul(pick(o.think))]);
-      s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}${(yearsOf[p.id] || []).length ? `<h4>Taught in</h4><p>${yearsOf[p.id].map(y => 'Year ' + y).join(', ')}</p>` : ''}`, 'span']);
+      s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}`, 'span']);
     }
     return s;
   }
@@ -395,7 +365,7 @@
           ${o ? `<p class="org-q"><span>Enquiry question</span>${esc(pick(o.question))}</p>` : ''}
           <div class="org-actions">
             ${levelToggleHTML('org-level')}
-            ${o && state.mode === 'upper' && !p.lowerOnly ? `<button class="btn" data-act="compare">${HH.icon('bow')}Compare</button><button class="btn" data-act="print">${HH.icon('scroll')}Print</button>` : ''}
+            ${o && !p.lowerOnly ? `<button class="btn" data-act="compare">${HH.icon('bow')}Compare</button><button class="btn" data-act="print">${HH.icon('scroll')}Print</button>` : ''}
           </div>
         </div>
         <button class="btn icon-btn close" data-act="close" aria-label="Close">✕</button>
@@ -470,8 +440,8 @@
   /* ---------- compare ---------- */
   function optionsHTML(sel) {
     return HH.regions.map(r => {
-      const ps = orgPeriods.filter(p => p.region === r.id);
-      return ps.length ? `<optgroup label="${esc(r.name)}">${ps.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</optgroup>` : '';
+      const ps = orgPeriods.filter(p => p.region === r.id && inMode(p));
+      return ps.length ? `<optgroup label="${esc(r.name)}">${ps.map(p => `<option value="${p.id}"${p.id === sel ? ' selected' : ''}>${esc(nameOf(p))}</option>`).join('')}</optgroup>` : '';
     }).join('');
   }
   function compareSentence(a, b) {
@@ -562,7 +532,8 @@
   function setMode(m) {
     if (dlg.open) { stopSpeaking(); dlg.close(); }
     state.mode = m;
-    state.year = null; state.tag = null; state.view = 'overview'; state.zoomOv = 1;
+    state.tag = null; state.view = 'overview'; state.zoomOv = 1; state.hidden = new Set();
+    state.cmpA = 'roman-britain'; state.cmpB = m === 'lower' ? 'ancient-egypt' : 'roman-cyprus';
     state.level = m;
     store.set('mode', m);
     document.body.dataset.mode = m;
@@ -599,21 +570,6 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.view) return setView(b.dataset.view);
-    if (b.dataset.year !== undefined) {
-      const y = Number(b.dataset.year) || null;
-      state.year = state.year === y ? null : y;
-      renderTimeline(true);
-      // bring the highlighted topics into view: earliest one sideways, highest row up and down
-      const hits = $$('.card.hit', stage), tl = $('.tl', stage);
-      if (hits.length && tl) {
-        const t = tl.getBoundingClientRect();
-        const left = Math.min(...hits.map(c => c.offsetLeft));
-        const top = Math.min(...hits.map(c => c.getBoundingClientRect().top)) - t.top + tl.scrollTop;
-        tl.scrollLeft = Math.max(0, left - 40);
-        tl.scrollTop = Math.max(0, top - 70);
-      }
-      return;
-    }
     if (b.dataset.zoom) {
       const key = state.view === 'true' ? 'zoomTrue' : 'zoomOv';
       const [min, max] = state.view === 'true' ? [1, 256] : [0.5, 3];
@@ -623,7 +579,6 @@
     }
     if (b.dataset.tag !== undefined) {
       state.tag = b.dataset.tag && state.tag !== b.dataset.tag ? b.dataset.tag : null;
-      state.year = null;
       return renderTimeline(true);
     }
     if (b.dataset.region) {
