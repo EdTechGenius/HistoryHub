@@ -29,7 +29,7 @@ The full timeline includes:
 
 No installation is needed. Open `index.html` in a web browser (Chrome, Edge, Safari or Firefox). Fonts load from Google Fonts when online; everything else works offline.
 
-To share it with staff, you can host the folder for free with GitHub Pages.
+It is published with GitHub Pages at **https://edtechgenius.github.io/HistoryHub/** (it updates a minute or two after changes are merged into `main`).
 
 A link that ends in a period's id opens its organiser directly, for example `index.html#roman-cyprus`.
 
