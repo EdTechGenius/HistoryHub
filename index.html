@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HistoryHub Timeline</title>
+  <meta name="description" content="An interactive world history timeline with knowledge organisers for primary schools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <h1 class="brand">HistoryHub <span>Timeline</span></h1>
+      <nav class="seg views" id="views" aria-label="Choose a view">
+        <button data-view="overview" aria-pressed="true">Overview</button>
+        <button data-view="true" aria-pressed="false">True scale</button>
+        <button data-view="compare" aria-pressed="false">Compare</button>
+      </nav>
+      <div class="top-right">
+        <button class="mode-pill" id="modeBtn" title="Choose a different timeline"><span id="modeName">Lower Primary</span><span class="mode-years" id="modeYears">Years 1–3</span><span class="mode-change">Change</span></button>
+        <button class="btn" id="fullBtn" aria-pressed="false">Full screen</button>
+      </div>
+    </header>
+    <section class="bar" id="bar" aria-label="Timeline controls"></section>
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <section class="start" id="start" aria-labelledby="startTitle">
+    <div class="start-inner">
+      <h1 class="start-brand" id="startTitle">HistoryHub <span>Timeline</span></h1>
+      <p class="start-lead">Which timeline would you like to explore?</p>
+      <div class="start-cards">
+        <button class="start-card lower" data-mode="lower">
+          <span class="start-art"><img src="images/start-pyramids.jpg" alt="The pyramids of Giza in Egypt" style="object-position: 50% 62%"></span>
+          <span class="start-text">
+            <span class="start-name">Lower Primary</span>
+            <span class="start-years">Years 1, 2 and 3</span>
+            <span class="start-topics">Stone Age · Bronze Age · Iron Age · Ancient Egypt · Romans · Vikings · Castles · Pirates · Victorians · Space</span>
+          </span>
+        </button>
+        <button class="start-card upper" data-mode="upper">
+          <span class="start-art"><img src="images/start-cave-art.jpg" alt="A Stone Age cave painting of horses at Lascaux, France" style="object-position: 50% 45%"></span>
+          <span class="start-text">
+            <span class="start-name">Upper Primary</span>
+            <span class="start-years">Years 4, 5 and 6</span>
+            <span class="start-topics">Stone Age · Bronze Age · Iron Age · Shang Dynasty · Cyprus · Ancient Greece · Victorians · Australia · Tudors · the whole world</span>
+          </span>
+        </button>
+      </div>
+      <p class="start-credits">Photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg">Pyramids of Giza</a> by Ricardo Liberato (CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg">Lascaux II cave painting replica</a> by Jack Versloot (CC BY 2.0).</p>
+    </div>
+  </section>
+
+  <dialog id="org" class="org" aria-labelledby="orgTitle"></dialog>
+
+  <script src="js/data/core.js"></script>
+  <script src="js/data/periods.js"></script>
+  <script src="js/data/organisers-britain.js"></script>
+  <script src="js/data/organisers-britain-1066.js"></script>
+  <script src="js/data/organisers-world.js"></script>
+  <script src="js/data/organisers-cyprus.js"></script>
+  <script src="js/data/organisers-topics.js"></script>
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/data/places.js"></script>
+  <script src="js/mapdata.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
