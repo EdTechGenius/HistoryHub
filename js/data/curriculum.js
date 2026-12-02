@@ -4,6 +4,20 @@
   Upper Primary (Years 4–6) shows every period on the timeline.
 */
 HH.lowerTimeline = [
+  // Cyprus: the whole row, exactly as on Upper Primary
+  ['stone-age-cyprus'],
+  ['bronze-age-cyprus'],
+  ['cyprus-kingdoms'],
+  ['hellenistic-cyprus'],
+  ['roman-cyprus'],
+  ['byzantine-cyprus'],
+  ['lusignan-cyprus'],
+  ['venetian-cyprus'],
+  ['ottoman-cyprus'],
+  ['british-cyprus'],
+  ['republic-cyprus'],
+
+  // Other topics
   ['stone-age-britain', 'Stone Age'],
   ['bronze-age-britain', 'Bronze Age'],
   ['iron-age-britain', 'Iron Age'],
@@ -12,7 +26,6 @@ HH.lowerTimeline = [
   ['pompeii', 'Pompeii'],
   ['vikings'],
   ['normans', 'Normans and their castles'],
-  ['lusignan-cyprus', 'Castles & Crusaders'],
   ['pirates', 'Pirates'],
   ['living-memory'],
   ['victorians'],
