@@ -6,7 +6,7 @@ An interactive world history timeline for primary classrooms (Years 1–6), with
 
 When HistoryHub opens, pupils or teachers choose a timeline:
 
-- **Lower Primary (Years 1–3)**: the same timeline, simplified to the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Castles & Crusaders, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
+- **Lower Primary (Years 1–3)**: the same timeline, simplified to the whole Cyprus row (the same as Upper Primary) plus the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
 - **Upper Primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
