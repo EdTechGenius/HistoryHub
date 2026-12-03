@@ -11,6 +11,8 @@ When HistoryHub opens, pupils or teachers choose a timeline:
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
+- **Explore the Map (all year groups)**: a world map you can drag and zoom with a time slider along the bottom. Drag the slider (or press ▶ Play) to travel through time. Icons pop up where each period happened, and clicking one opens its knowledge organiser. A Lower Primary / Upper Primary switch chooses which topics show.
+
 The full timeline includes:
 
 - **Overview timeline**: eight world lanes (Cyprus, Britain, Europe, Middle East & North Africa, Africa, Asia, the Americas, Oceania), from the Stone Age to today. It is not to scale, so every period has room for its name.
@@ -49,7 +51,7 @@ All the content lives in `js/data/`, separate from the code:
 | `organisers-world.js` | Full organisers for the wider world |
 | `organisers-cyprus.js` | Full organisers for Cyprus |
 | `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
-| `places.js` | Map areas and labelled places for each period |
+| `places.js` | Map areas and labelled places for each period. The first place listed is where the period's icon appears on Explore the Map. |
 
 - **Changing the Lower Primary topics**: edit `curriculum.js`. Add or remove a period id, and optionally give it a simpler name.
 - **Hiding a period from Upper Primary**: add `lowerOnly: true` to it in `periods.js` (used for "Past and present").
@@ -75,5 +77,6 @@ The start screen photos come from Wikimedia Commons:
 
 - [Pyramids of Giza](https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg) by Ricardo Liberato, licensed under CC BY-SA 2.0.
 - [Lascaux II cave painting replica](https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg) by Jack Versloot, licensed under CC BY 2.0.
+- [World map, 1570](https://commons.wikimedia.org/wiki/File:OrteliusWorldMap1570.jpg) by Abraham Ortelius, public domain.
 
 The credits are also shown on the start screen. Please keep them there if the photos are used.
