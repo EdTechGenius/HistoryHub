@@ -36,8 +36,9 @@
   let api, root, svg, pinsEl, sliderEl, handleEl, playBtn;
   let W = 0, H = 0;
   const view = { cx: 250, cy: mercY(32), s: 1 };
-  let year = -3000, playing = false, raf = 0, moved = false;
+  let year = -3000, playing = false, raf = 0, moved = false, showAreas = true;
   const pinEls = new Map();
+  let areas = [];   // { a, p, el (svg path), lab (html label), on, labXY }
 
   /* ---------- view helpers ---------- */
   function minScale() { return Math.max(W / (B.x1 - B.x0), H / (B.y1 - B.y0)); }
@@ -94,6 +95,7 @@
     // pins from the other reading level are hidden
     pinEls.forEach(rec => { if (!api.inMode(rec.p) && rec.on) { rec.on = false; rec.el.classList.remove('on'); } });
     root.querySelector('.mx-count').textContent = count === 1 ? '1 place on the map at this time' : count + ' places on the map at this time';
+    updateAreas();
     placePins();
   }
 
@@ -122,6 +124,62 @@
       const clash = boxes.some(o => hit(box, o)) || dots.some(d => d.rec !== rec && hit(box, d));
       lab.classList.toggle('hidden-lab', clash);
       if (!clash) boxes.push(box);
+    });
+    areas.forEach(r => {
+      if (!r.lab || !r.on) return;
+      const [x0, y0] = toScreen(r.labXY);
+      const w = r.labW || (r.labW = r.lab.offsetWidth || 80);
+      // try the label's own spot first, then a little above or below it
+      let placed = null;
+      for (const dy of [0, -32, 32, -60, 60]) {
+        const x = x0, y = y0 + dy;
+        const box = { l: x - w / 2 - 4, r: x + w / 2 + 4, t: y - 10, b: y + 10 };
+        if (x < -w || x > W + w || y < 0 || y > H) continue;
+        if (boxes.some(o => hit(box, o)) || dots.some(d => hit(box, d))) continue;
+        placed = { x, y, box }; break;
+      }
+      r.lab.classList.toggle('hidden-lab', !placed);
+      if (placed) {
+        r.lab.style.transform = `translate(${placed.x}px, ${placed.y}px) translate(-50%, -50%)`;
+        boxes.push(placed.box);
+      }
+    });
+  }
+
+  /* ---------- shaded areas ---------- */
+  function buildAreas() {
+    const byId = {};
+    api.periods().forEach(p => { byId[p.id] = p; });
+    const g = svg.querySelector('.mx-areas');
+    areas = (HH.areas || []).map(a => {
+      const p = byId[a.period];
+      if (!p) return null;
+      const d = a.rings.map(r => 'M' + r.map(([lon, lat]) => proj(lon, lat).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join('');
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      el.setAttribute('d', d);
+      el.setAttribute('class', 'mx-area era-' + p.era);
+      el.dataset.id = p.id;
+      g.appendChild(el);
+      let lab = null, labXY = null;
+      if (!a.quiet) {
+        let pt = a.label;
+        if (!pt) { const r = a.rings[0]; pt = [r.reduce((t, q) => t + q[0], 0) / r.length, r.reduce((t, q) => t + q[1], 0) / r.length]; }
+        labXY = proj(pt[0], pt[1]);
+        lab = document.createElement('span');
+        lab.className = 'mx-alab era-' + p.era;
+        lab.textContent = a.name || p.name;
+        pinsEl.appendChild(lab);
+      }
+      return { a, p, el, lab, labXY, on: false, from: a.from != null ? a.from : p.start, to: a.to != null ? a.to : p.end };
+    }).filter(Boolean);
+  }
+  function updateAreas() {
+    areas.forEach(r => {
+      const on = !!(showAreas && api.inMode(r.p) && r.from <= year && (year < r.to || (r.p.ongoing && year >= TODAY - 1)));
+      if (on === r.on) return;
+      r.on = on;
+      r.el.classList.toggle('on', on);
+      if (r.lab) r.lab.classList.toggle('on', on);
     });
   }
 
@@ -181,9 +239,11 @@
     stage.innerHTML = `<div class="mx">
       <div class="mx-map" aria-label="World map. Drag to move, scroll or pinch to zoom.">
         <svg class="mx-svg" preserveAspectRatio="none" aria-hidden="true">
+          <defs><clipPath id="mxLandClip"><path d="${HH.mercatorData.land}"/><path d="${HH.mercatorData.cyprus}" transform="scale(.1)"/></clipPath></defs>
           <path class="mx-grat" d="${graticule()}"/>
           <path class="mx-land" d="${HH.mercatorData.land}"/>
           <path class="mx-land" d="${HH.mercatorData.cyprus}" transform="scale(.1)"/>
+          <g class="mx-areas" clip-path="url(#mxLandClip)"></g>
         </svg>
         <div class="mx-pins"></div>
       </div>
@@ -192,6 +252,7 @@
           <button data-mxlevel="lower">Lower Primary</button><button data-mxlevel="upper">Upper Primary</button>
         </div>
         <p class="mx-count"></p>
+        <label class="mx-toggle"><input type="checkbox" class="mx-areas-on" checked> Show shaded areas <span>(approximate)</span></label>
         <p class="mx-help">Drag the map to move around. Drag the time bar to travel through time.</p>
       </div>
       <div class="mx-ctrl" role="group" aria-label="Map zoom">
@@ -217,6 +278,7 @@
     sliderEl = root.querySelector('.mx-slider');
     handleEl = root.querySelector('.mx-handle');
     playBtn = root.querySelector('.mx-play');
+    buildAreas();
     wire();
     syncLevel();
     measure();
@@ -287,11 +349,12 @@
       zoomAt(Math.pow(1.0018, -e.deltaY), e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
     map.addEventListener('click', e => {
-      const pin = e.target.closest('.mx-pin');
+      const pin = e.target.closest('.mx-pin') || e.target.closest('.mx-area.on');
       if (!pin || moved) return;
       stopPlay();
       api.open(pin.dataset.id);
     });
+    root.querySelector('.mx-areas-on').addEventListener('change', e => { showAreas = e.target.checked; updatePins(); });
 
     root.querySelector('.mx-ctrl').addEventListener('click', e => {
       const b = e.target.closest('[data-mx]');
@@ -306,6 +369,7 @@
       if (!b) return;
       api.setLevel(b.dataset.mxlevel);
       pinEls.forEach(rec => { rec.labW = 0; rec.el.querySelector('.mx-lab b').textContent = api.nameOf(rec.p); });
+      areas.forEach(r => { r.labW = 0; });
       syncLevel();
       updatePins();
     });

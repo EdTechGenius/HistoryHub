@@ -11,7 +11,7 @@ When HistoryHub opens, pupils or teachers choose a timeline:
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
-- **Explore the Map (all year groups)**: a world map you can drag and zoom with a time slider along the bottom. Drag the slider (or press ▶ Play) to travel through time. Icons pop up where each period happened, and clicking one opens its knowledge organiser. A Lower Primary / Upper Primary switch chooses which topics show.
+- **Explore the Map (all year groups)**: a world map you can drag and zoom with a time slider along the bottom. Drag the slider (or press ▶ Play) to travel through time. Icons pop up where each period happened, and clicking one opens its knowledge organiser. A Lower Primary / Upper Primary switch chooses which topics show. **Shaded areas** show how far empires and kingdoms stretched at the chosen date (for example the Roman Empire growing and shrinking), with a switch to turn them off. These outlines are simplified and approximate.
 
 The full timeline includes:
 
@@ -51,6 +51,7 @@ All the content lives in `js/data/`, separate from the code:
 | `organisers-world.js` | Full organisers for the wider world |
 | `organisers-cyprus.js` | Full organisers for Cyprus |
 | `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
+| `areas.js` | Simplified shaded areas for Explore the Map: which period, the years shown, and the outline points |
 | `places.js` | Map areas and labelled places for each period. The first place listed is where the period's icon appears on Explore the Map. |
 
 - **Changing the Lower Primary topics**: edit `curriculum.js`. Add or remove a period id, and optionally give it a simpler name.
