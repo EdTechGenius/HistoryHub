@@ -5,6 +5,8 @@
   const TODAY = new Date().getFullYear();
   const OV_START = -12000;           // overview starts here; older periods are shown "torn" at the left
   const LANE_PAD = 8;
+  // Lower Primary ruler: [years ago, label]
+  const AGO_MARKS = [[100, '100 years ago'], [1000, '1,000 years ago'], [5000, '5,000 years ago'], [10000, '10,000 years ago']];
   const dims = () => ({ row: 74, card: 66, minw: 128 });
 
   /* ---------- helpers ---------- */
@@ -25,8 +27,8 @@
   function fmtYear(y) {
     if (y >= TODAY) return 'today';
     if (y <= -20000) return 'about ' + num(roundNice(TODAY - y)) + ' years ago';
-    if (y <= 0) return num(Math.abs(y) || 1) + ' BC';
-    if (y < 1000) return 'AD ' + y;
+    if (y <= 0) return num(Math.abs(y) || 1) + ' BCE';
+    if (y < 1000) return y + ' CE';
     return String(y);
   }
   function fmtShort(y) {
@@ -69,9 +71,9 @@
   };
 
   /* ---------- scales ---------- */
-  function overviewScale(periods, zoom, MINW) {
+  function overviewScale(periods, zoom, MINW, extra) {
     const s = p => Math.max(p.start, OV_START);
-    const set = new Set([OV_START, TODAY, -3200, 1]);
+    const set = new Set([OV_START, TODAY, -3200, 1].concat(extra || []));
     periods.forEach(p => { set.add(s(p)); set.add(p.end); });
     const pts = Array.from(set).sort((a, b) => a - b);
     const index = new Map(pts.map((y, i) => [y, i]));
@@ -112,7 +114,7 @@
     const lanes = currentLanes();
     const periods = lanes.flatMap(l => l.periods);
     const avail = Math.max(300, stage.clientWidth - lw - 28);
-    const sc = state.view === 'true' ? trueScale(state.range, avail, state.zoomTrue) : overviewScale(periods, state.zoomOv, D.minw);
+    const sc = state.view === 'true' ? trueScale(state.range, avail, state.zoomTrue) : overviewScale(periods, state.zoomOv, D.minw, state.mode === 'lower' ? AGO_MARKS.map(([n]) => TODAY - n) : []);
     const W = Math.ceil(sc.width) + 24;
     const hs = highlightSet();
 
@@ -138,12 +140,19 @@
 
     // axis ticks
     const ticks = [];
-    if (sc.kind === 'overview') {
+    const lower = state.mode === 'lower';
+    if (lower) {
+      if (sc.start <= -12000) ticks.push([0, 'Long, long ago…']);
+      AGO_MARKS.slice().reverse().forEach(([n, t]) => { const y = TODAY - n; if (y > sc.start) ticks.push([sc.x(y), t]); });
+      // keep the labels from bumping into each other
+      let lastX = -1e9;
+      for (let i = 0; i < ticks.length; i++) { if (ticks[i][0] - lastX < 140) { ticks.splice(i--, 1); continue; } lastX = ticks[i][0]; }
+    } else if (sc.kind === 'overview') {
       let last = -1e9, lastY = -1e9;
       sc.pts.forEach(y => {
         const x = sc.x(y);
         if (y >= TODAY) return;
-        if (x - last >= 78 && y - lastY >= 5) { ticks.push([x, y === 1 ? 'AD 1' : fmtShort(y)]); last = x; lastY = y; }
+        if (x - last >= 78 && y - lastY >= 5) { ticks.push([x, y === 1 ? '1 CE' : fmtShort(y)]); last = x; lastY = y; }
       });
     } else {
       const raw = 88 / sc.ppy;
@@ -154,24 +163,29 @@
       }
     }
     const writeX = sc.x(-3200), adX = sc.x(1), todayX = sc.x(TODAY);
-    const tickHTML = ticks.filter(t => t[1]).map(([x, t]) => `<span class="tick" style="left:${x}px">${esc(t)}</span>`).join('');
+    const tickHTML = ticks.filter(t => t[1]).map(([x, t]) => `<span class="tick${lower ? ' tick-ago' : ''}" style="left:${x}px">${esc(t)}</span>`).join('');
+    const showY1 = adX > 0 && adX < sc.width;
+    const y1HTML = lower
+      ? `<span class="y1 y1-lower" style="left:${adX}px"><span class="y1-dir">← Counting back (BCE)</span><b>Year 1</b><span class="y1-dir">Counting forward (CE) →</span></span>
+         <span class="y1-sub" style="left:${adX}px">about 2,000 years ago <button class="why1" data-why="1">Why Year 1?</button></span>`
+      : `<span class="y1" style="left:${adX}px"><span class="y1-dir">← BCE</span><b>Year 1</b><span class="y1-dir">CE →</span><button class="why1" data-why="1" aria-label="Why Year 1?">?</button></span>`;
     const gridHTML = ticks.map(([x]) => `<span class="gl" style="left:${x}px"></span>`).join('');
 
     stage.innerHTML = `<div class="tl" tabindex="0" aria-label="Timeline. Scroll sideways to move through time.">
-      <div class="tl-canvas" style="width:${lw + W}px;--lw:${lw}px">
+      <div class="tl-canvas" style="width:${lw + W}px;--lw:${lw}px;--axh:${lower ? 96 : 62}px">
         <div class="axis">
-          <div class="axis-corner">Years</div>
+          <div class="axis-corner">${lower ? 'How long ago?' : 'Years'}</div>
           <div class="axis-track" style="width:${W}px">
             ${writeX > 170 ? `<span class="zone-label" style="width:${writeX}px"><span>Prehistory: before writing</span></span>` : ''}
-            ${adX > 0 && adX < sc.width ? `<span class="adbc" style="left:${adX}px">BC <b>|</b> AD</span>` : ''}
+            ${showY1 ? y1HTML : ''}
             ${tickHTML}
-            <span class="tick tick-today" style="left:${todayX}px">Today</span>
+            <span class="tick tick-today${lower ? ' tick-ago' : ''}" style="left:${todayX}px">Today</span>
           </div>
         </div>
         <div class="overlay" style="left:${lw}px;width:${W}px">
           ${writeX > 4 ? `<span class="zone" style="width:${writeX}px"></span>` : ''}
           ${gridHTML}
-          ${adX > 0 && adX < sc.width ? `<span class="adline" style="left:${adX}px"></span>` : ''}
+          ${showY1 ? `<span class="adline" style="left:${adX}px"></span>` : ''}
           <span class="todayline" style="left:${todayX}px"></span>
         </div>
         ${lanesHTML}
@@ -553,7 +567,34 @@
   startEl.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
   $('#modeBtn').addEventListener('click', showStart);
 
+  const whyDlg = $('#why1');
+  function openWhy() {
+    const L = state.level === 'lower';
+    const ps = L ? [
+      'Lots of countries count the years from <b>Year 1</b>. That was about 2,000 years ago.',
+      'This way of counting was started by Christians, who believe Jesus was born around that time.',
+      'Today, people of all religions, and people with no religion, use it. That way the whole world can share the same dates.',
+      'Years <b>before</b> Year 1 count backwards. We write them with <b>BCE</b>, which means "Before the Common Era".',
+      'Years <b>after</b> Year 1 count forwards. We write them with <b>CE</b>, which means "Common Era".',
+      'Some books say <b>BC</b> and <b>AD</b> instead. They mean the same years.',
+      'Other calendars are used too, such as the Islamic, Hebrew and Chinese calendars.'
+    ] : [
+      'Most of the world counts years from <b>Year 1</b>, about 2,000 years ago. Sharing one calendar lets people everywhere use the same dates.',
+      'The system was worked out by a Christian monk, Dionysius Exiguus, in 525 CE. He started counting from the year he calculated for the birth of Jesus. Historians now think Jesus was probably born a few years earlier, around 6 to 4 BCE.',
+      'Today it is used by people of all religions and none, so we use the neutral labels <b>BCE</b> (Before the Common Era) and <b>CE</b> (Common Era). Older books often say <b>BC</b> (Before Christ) and <b>AD</b> (Anno Domini, Latin for "in the year of the Lord"). They mean exactly the same years.',
+      'There is no Year 0: 1 BCE is followed straight by 1 CE.',
+      'BCE years count backwards, so 3000 BCE is <i>earlier</i> than 2000 BCE.',
+      'Many other calendars are still used, including the Islamic (Hijri), Hebrew, Chinese, Hindu and Persian calendars.'
+    ];
+    whyDlg.innerHTML = `<div class="why-inner"><button class="btn icon-btn close" data-why-close aria-label="Close">✕</button>
+      <h2>Why Year 1?</h2>${ps.map(p => `<p>${p}</p>`).join('')}
+      <div class="why-line" aria-hidden="true"><span>← BCE</span><b>Year 1</b><span>CE →</span></div></div>`;
+    try { whyDlg.showModal(); } catch (e) { whyDlg.setAttribute('open', ''); }
+  }
+  whyDlg.addEventListener('click', e => { if (e.target === whyDlg || e.target.closest('[data-why-close]')) whyDlg.close(); });
+
   stage.addEventListener('click', e => {
+    if (e.target.closest('[data-why]')) return openWhy();
     const c = e.target.closest('[data-id], [data-open]');
     if (c) openPeriod(c.dataset.id || c.dataset.open);
     if (e.target.id === 'cmpSwap') { [state.cmpA, state.cmpB] = [state.cmpB, state.cmpA]; renderCompare(); }

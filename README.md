@@ -15,6 +15,8 @@ The full timeline includes:
 
 - **Overview timeline**: eight world lanes (Cyprus, Britain, Europe, Middle East & North Africa, Africa, Asia, the Americas, Oceania), from the Stone Age to today. It is not to scale, so every period has room for its name.
 - **True scale**: the same periods drawn to real time scale, so pupils can see how long things lasted. You can choose how far back to show and zoom in.
+- **Dates use BCE / CE** (Before the Common Era / Common Era), which are neutral for an international school. A bold **Year 1** line marks where the count changes, and a **Why Year 1?** button explains it simply, for all beliefs.
+- **Lower Primary ruler**: the top of the Lower Primary timeline counts back in "years ago" (100, 1,000, 5,000, 10,000 years ago) instead of dates, while the cards keep their real dates.
 - **Colour-coded eras**: Prehistory, Ancient, Medieval, Early modern and Modern. Each era also has its own stripe pattern, so the colours aren't the only clue (helpful for colour-blind pupils).
 - **Knowledge organisers** (28 so far), each with an illustrated header scene and a map: big ideas, key moments, key words, famous people, where in the world, daily life, how do we know?, legacy, "at the same time…", discussion questions and teacher notes (misconceptions and curriculum links).
 - **Summary cards** for every other period, each with a map, ready to be turned into full organisers later.

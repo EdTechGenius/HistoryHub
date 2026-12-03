@@ -17,19 +17,19 @@ Object.assign(HH.organisers, {
       u: [
         'Sumer was in southern Mesopotamia, between the rivers Tigris and Euphrates. Farmers dug canals to water their fields (irrigation), which produced extra food and allowed cities to grow.',
         'Sumer was not one country but a group of city-states, such as Uruk, Ur, Lagash and Kish, each with its own ruler and god.',
-        'Around 3400 to 3200 BC, the Sumerians developed cuneiform, one of the world’s first writing systems. It began as a way of recording goods.',
+        'Around 3400 to 3200 BCE, the Sumerians developed cuneiform, one of the world’s first writing systems. It began as a way of recording goods.',
         'Sumerians made early wheels, used a counting system based on 60 (which is why we have 60 minutes in an hour) and wrote some of the first laws and stories.',
-        'Sumer was conquered by Sargon of Akkad around 2334 BC, and later by other empires. By about 1900 BC, Sumerian was no longer spoken.'
+        'Sumer was conquered by Sargon of Akkad around 2334 BCE, and later by other empires. By about 1900 BCE, Sumerian was no longer spoken.'
       ]
     },
     moments: [
-      ['about 4500 BC', 'Farming villages grow in southern Mesopotamia.', 1],
-      ['about 3500 BC', 'Uruk grows into one of the world’s first cities. Early wheels are used.', 1],
-      ['about 3400 to 3200 BC', 'Cuneiform writing is invented.', 1],
-      ['about 2600 BC', 'Royal tombs at Ur are filled with treasures.', 0],
-      ['about 2334 BC', 'Sargon of Akkad conquers Sumer and creates an empire.', 0],
-      ['about 2100 BC', 'King Ur-Nammu builds the Great Ziggurat of Ur and writes down laws.', 1],
-      ['2004 BC', 'Ur is captured by the Elamites.', 0]
+      ['about 4500 BCE', 'Farming villages grow in southern Mesopotamia.', 1],
+      ['about 3500 BCE', 'Uruk grows into one of the world’s first cities. Early wheels are used.', 1],
+      ['about 3400 to 3200 BCE', 'Cuneiform writing is invented.', 1],
+      ['about 2600 BCE', 'Royal tombs at Ur are filled with treasures.', 0],
+      ['about 2334 BCE', 'Sargon of Akkad conquers Sumer and creates an empire.', 0],
+      ['about 2100 BCE', 'King Ur-Nammu builds the Great Ziggurat of Ur and writes down laws.', 1],
+      ['2004 BCE', 'Ur is captured by the Elamites.', 0]
     ],
     words: [
       ['Mesopotamia', 'A Greek word meaning "land between the rivers".', 1],
@@ -45,7 +45,7 @@ Object.assign(HH.organisers, {
     ],
     people: [
       ['Gilgamesh', 'A king of Uruk who became the hero of the Epic of Gilgamesh, one of the oldest stories in the world.', 1],
-      ['Puabi', 'A queen or priestess of Ur, buried around 2600 BC with a beautiful gold headdress.', 1],
+      ['Puabi', 'A queen or priestess of Ur, buried around 2600 BCE with a beautiful gold headdress.', 1],
       ['Sargon of Akkad', 'A ruler who conquered the Sumerian city-states and created one of the first empires.', 0],
       ['Enheduanna', 'Sargon’s daughter and high priestess at Ur. She wrote hymns and is the first author in history known by name.', 0],
       ['Ur-Nammu', 'A king of Ur who built the Great Ziggurat and wrote one of the earliest law codes.', 0]
@@ -126,20 +126,20 @@ Object.assign(HH.organisers, {
       ],
       u: [
         'Every year the Nile flooded, leaving rich black soil. This let farmers grow plenty of food in the middle of a desert.',
-        'Around 3100 BC, a king usually called Narmer joined Upper and Lower Egypt into one kingdom. Egypt lasted, with ups and downs, for 3,000 years.',
+        'Around 3100 BCE, a king usually called Narmer joined Upper and Lower Egypt into one kingdom. Egypt lasted, with ups and downs, for 3,000 years.',
         'Historians divide Egyptian history into the Old Kingdom (the great pyramids), the Middle Kingdom and the New Kingdom (Tutankhamun and Ramesses II).',
         'Egyptians believed in many gods and an afterlife, which is why they preserved bodies as mummies and filled tombs with belongings.',
-        'After Cleopatra VII died in 30 BC, Egypt became part of the Roman Empire.'
+        'After Cleopatra VII died in 30 BCE, Egypt became part of the Roman Empire.'
       ]
     },
     moments: [
-      ['about 3100 BC', 'Upper and Lower Egypt are united. Hieroglyphs are in use.', 1],
-      ['about 2650 BC', 'Imhotep designs the Step Pyramid for King Djoser.', 0],
-      ['about 2560 BC', 'The Great Pyramid of Giza is built for King Khufu.', 1],
-      ['about 1479 BC', 'Hatshepsut becomes pharaoh and rules for about 20 years.', 1],
-      ['about 1332 BC', 'Tutankhamun becomes pharaoh, aged about nine.', 1],
-      ['1279 BC', 'Ramesses II begins his 66-year reign.', 0],
-      ['30 BC', 'Cleopatra VII dies. Egypt becomes part of the Roman Empire.', 1],
+      ['about 3100 BCE', 'Upper and Lower Egypt are united. Hieroglyphs are in use.', 1],
+      ['about 2650 BCE', 'Imhotep designs the Step Pyramid for King Djoser.', 0],
+      ['about 2560 BCE', 'The Great Pyramid of Giza is built for King Khufu.', 1],
+      ['about 1479 BCE', 'Hatshepsut becomes pharaoh and rules for about 20 years.', 1],
+      ['about 1332 BCE', 'Tutankhamun becomes pharaoh, aged about nine.', 1],
+      ['1279 BCE', 'Ramesses II begins his 66-year reign.', 0],
+      ['30 BCE', 'Cleopatra VII dies. Egypt becomes part of the Roman Empire.', 1],
       ['1922', 'Howard Carter finds Tutankhamun’s tomb.', 1]
     ],
     words: [
@@ -155,7 +155,7 @@ Object.assign(HH.organisers, {
       ['dynasty', 'A family of rulers, one after another.', 0]
     ],
     people: [
-      ['Narmer', 'The king usually said to have united Egypt around 3100 BC.', 0],
+      ['Narmer', 'The king usually said to have united Egypt around 3100 BCE.', 0],
       ['Imhotep', 'An architect and doctor who designed the first pyramid.', 0],
       ['Hatshepsut', 'A powerful female pharaoh who sent trading expeditions and built great temples.', 1],
       ['Tutankhamun', 'A boy king whose tomb was found almost untouched in 1922.', 1],
@@ -189,7 +189,7 @@ Object.assign(HH.organisers, {
       ],
       u: [
         'The dry desert preserved papyrus, wood, food and bodies very well.',
-        'The Rosetta Stone (196 BC) had the same text in hieroglyphs, another Egyptian script and Greek. In 1822, Jean-François Champollion used it to read hieroglyphs.',
+        'The Rosetta Stone (196 BCE) had the same text in hieroglyphs, another Egyptian script and Greek. In 1822, Jean-François Champollion used it to read hieroglyphs.',
         'Tomb paintings show an ideal version of life, so they may not show everyday reality.',
         'Scientists use CT scans to study mummies without unwrapping them.'
       ]
@@ -241,16 +241,16 @@ Object.assign(HH.organisers, {
         'Its biggest cities, Harappa and Mohenjo-daro, were carefully planned in a grid, with standard-sized bricks, covered drains, wells and private bathrooms.',
         'Traders used standard weights and stamped goods with carved seals. They traded with Mesopotamia, which called the region Meluhha.',
         'There is little sign of palaces, great royal tombs or big armies, which makes the Indus Valley unusual among early civilisations.',
-        'From about 1900 BC, the cities were slowly abandoned, probably because rivers changed course and the climate became drier.'
+        'From about 1900 BCE, the cities were slowly abandoned, probably because rivers changed course and the climate became drier.'
       ]
     },
     moments: [
-      ['about 3300 BC', 'Villages along the Indus grow into towns.', 1],
-      ['about 2600 BC', 'The great cities of Harappa and Mohenjo-daro are built.', 1],
-      ['about 2500 BC', 'The Great Bath is built at Mohenjo-daro.', 1],
-      ['about 2300 BC', 'Mesopotamian records mention trade with "Meluhha", probably the Indus Valley.', 0],
-      ['about 1900 BC', 'The cities begin to empty.', 0],
-      ['about 1300 BC', 'The Indus civilisation has faded into smaller villages.', 0],
+      ['about 3300 BCE', 'Villages along the Indus grow into towns.', 1],
+      ['about 2600 BCE', 'The great cities of Harappa and Mohenjo-daro are built.', 1],
+      ['about 2500 BCE', 'The Great Bath is built at Mohenjo-daro.', 1],
+      ['about 2300 BCE', 'Mesopotamian records mention trade with "Meluhha", probably the Indus Valley.', 0],
+      ['about 1900 BCE', 'The cities begin to empty.', 0],
+      ['about 1300 BCE', 'The Indus civilisation has faded into smaller villages.', 0],
       ['1921 to 1922', 'Archaeologists begin excavating Harappa and Mohenjo-daro.', 1]
     ],
     words: [
@@ -344,20 +344,20 @@ Object.assign(HH.organisers, {
         'They wrote questions on bones to ask their ancestors for help. This is the oldest Chinese writing we have.'
       ],
       u: [
-        'The Shang Dynasty ruled part of northern China, around the Yellow River valley, from about 1600 BC to 1046 BC.',
+        'The Shang Dynasty ruled part of northern China, around the Yellow River valley, from about 1600 BCE to 1046 BCE.',
         'Shang kings were religious leaders as well as rulers. They asked questions of their ancestors using oracle bones.',
         'Oracle bones are the earliest Chinese writing found so far. Many modern Chinese characters developed from these signs.',
         'Shang craftspeople were expert bronze casters, making vessels for ceremonies, weapons and chariot fittings.',
-        'The Shang were defeated by the Zhou at the Battle of Muye in 1046 BC.'
+        'The Shang were defeated by the Zhou at the Battle of Muye in 1046 BCE.'
       ]
     },
     moments: [
-      ['about 1600 BC', 'The Shang Dynasty begins, founded by King Tang.', 1],
-      ['about 1300 BC', 'The capital moves to Yin, near modern Anyang.', 0],
-      ['about 1250 BC', 'King Wu Ding begins his long reign. Oracle-bone writing is in use.', 1],
-      ['about 1200 BC', 'Lady Fu Hao, a general and queen, is buried with treasures.', 1],
-      ['about 1200 BC', 'Horse-drawn chariots appear in China.', 0],
-      ['1046 BC', 'The Zhou defeat the last Shang king.', 1],
+      ['about 1600 BCE', 'The Shang Dynasty begins, founded by King Tang.', 1],
+      ['about 1300 BCE', 'The capital moves to Yin, near modern Anyang.', 0],
+      ['about 1250 BCE', 'King Wu Ding begins his long reign. Oracle-bone writing is in use.', 1],
+      ['about 1200 BCE', 'Lady Fu Hao, a general and queen, is buried with treasures.', 1],
+      ['about 1200 BCE', 'Horse-drawn chariots appear in China.', 0],
+      ['1046 BCE', 'The Zhou defeat the last Shang king.', 1],
       ['1899', 'A scholar realises "dragon bones" sold as medicine have ancient writing on them.', 0]
     ],
     words: [
@@ -452,21 +452,21 @@ Object.assign(HH.organisers, {
       u: [
         'Ancient Greece was not one country but hundreds of city-states (poleis), often rivals, linked by a shared language, religion and the Olympic Games.',
         'Greeks set up colonies across the Mediterranean and Black Sea, from Spain to Ukraine. Greek city-kingdoms already existed in Cyprus.',
-        'Around 508 BC, Athens set up a democracy in which male citizens voted on laws. Women, enslaved people and foreigners could not vote.',
-        'The Greeks beat the Persian Empire at Marathon (490 BC) and Salamis (480 BC). Athens then built the Parthenon.',
-        'Greek thinkers, scientists, writers and architects shaped later ideas about maths, medicine, philosophy, theatre and government. Rome conquered Greece in 146 BC.'
+        'Around 508 BCE, Athens set up a democracy in which male citizens voted on laws. Women, enslaved people and foreigners could not vote.',
+        'The Greeks beat the Persian Empire at Marathon (490 BCE) and Salamis (480 BCE). Athens then built the Parthenon.',
+        'Greek thinkers, scientists, writers and architects shaped later ideas about maths, medicine, philosophy, theatre and government. Rome conquered Greece in 146 BCE.'
       ]
     },
     moments: [
-      ['about 800 BC', 'The Greeks begin using an alphabet borrowed from the Phoenicians.', 0],
-      ['776 BC', 'The first recorded Olympic Games at Olympia.', 1],
-      ['about 508 BC', 'Democracy begins in Athens.', 1],
-      ['490 BC', 'The Athenians defeat the Persians at the Battle of Marathon.', 1],
-      ['480 BC', 'Spartans fight at Thermopylae, and the Greek navy wins the Battle of Salamis.', 0],
-      ['447 to 432 BC', 'The Parthenon is built in Athens.', 1],
-      ['431 to 404 BC', 'Athens and Sparta fight the Peloponnesian War.', 0],
-      ['336 to 323 BC', 'Alexander the Great builds a huge empire, which includes Cyprus.', 1],
-      ['146 BC', 'Rome conquers Greece.', 0]
+      ['about 800 BCE', 'The Greeks begin using an alphabet borrowed from the Phoenicians.', 0],
+      ['776 BCE', 'The first recorded Olympic Games at Olympia.', 1],
+      ['about 508 BCE', 'Democracy begins in Athens.', 1],
+      ['490 BCE', 'The Athenians defeat the Persians at the Battle of Marathon.', 1],
+      ['480 BCE', 'Spartans fight at Thermopylae, and the Greek navy wins the Battle of Salamis.', 0],
+      ['447 to 432 BCE', 'The Parthenon is built in Athens.', 1],
+      ['431 to 404 BCE', 'Athens and Sparta fight the Peloponnesian War.', 0],
+      ['336 to 323 BCE', 'Alexander the Great builds a huge empire, which includes Cyprus.', 1],
+      ['146 BCE', 'Rome conquers Greece.', 0]
     ],
     words: [
       ['city-state', 'A city that rules itself and the land around it.', 1],
@@ -554,12 +554,12 @@ Object.assign(HH.organisers, {
   },
 
   'early-islamic': {
-    question: { l: 'Why was Baghdad an amazing city in AD 900?', u: 'Why was Baghdad a centre of learning around AD 900?' },
+    question: { l: 'Why was Baghdad an amazing city in 900 CE?', u: 'Why was Baghdad a centre of learning around 900 CE?' },
     big: {
       l: [
-        'Islam began in Arabia in the AD 600s with the Prophet Muhammad.',
+        'Islam began in Arabia in the 600s CE with the Prophet Muhammad.',
         'Muslim rulers called caliphs built a huge empire.',
-        'Around AD 900, Baghdad was one of the biggest and richest cities in the world.',
+        'Around 900 CE, Baghdad was one of the biggest and richest cities in the world.',
         'Scholars in Baghdad studied maths, science, medicine and stars.',
         'They kept old books safe and wrote new ones.'
       ],
@@ -572,14 +572,14 @@ Object.assign(HH.organisers, {
       ]
     },
     moments: [
-      ['AD 622', 'The Prophet Muhammad moves from Mecca to Medina. The Islamic calendar begins.', 1],
-      ['AD 649', 'Arab fleets reach Cyprus. Umm Haram, who is remembered at the Hala Sultan Tekke in Larnaca, is said to have died there at this time.', 1],
-      ['AD 691', 'The Dome of the Rock is completed in Jerusalem.', 0],
-      ['AD 762', 'Caliph al-Mansur founds Baghdad, the "Round City".', 1],
-      ['AD 786 to 809', 'Harun al-Rashid rules. Baghdad becomes rich and famous.', 1],
-      ['about AD 820', 'Al-Khwarizmi writes a book that gives us the word "algebra".', 1],
-      ['AD 859', 'Fatima al-Fihri founds al-Qarawiyyin in Fez, Morocco, still a university today.', 0],
-      ['about AD 900', 'Baghdad is one of the largest cities in the world.', 1],
+      ['622 CE', 'The Prophet Muhammad moves from Mecca to Medina. The Islamic calendar begins.', 1],
+      ['649 CE', 'Arab fleets reach Cyprus. Umm Haram, who is remembered at the Hala Sultan Tekke in Larnaca, is said to have died there at this time.', 1],
+      ['691 CE', 'The Dome of the Rock is completed in Jerusalem.', 0],
+      ['762 CE', 'Caliph al-Mansur founds Baghdad, the "Round City".', 1],
+      ['786 CE to 809', 'Harun al-Rashid rules. Baghdad becomes rich and famous.', 1],
+      ['about 820 CE', 'Al-Khwarizmi writes a book that gives us the word "algebra".', 1],
+      ['859 CE', 'Fatima al-Fihri founds al-Qarawiyyin in Fez, Morocco, still a university today.', 0],
+      ['about 900 CE', 'Baghdad is one of the largest cities in the world.', 1],
       ['1258', 'The Mongols destroy Baghdad.', 0]
     ],
     words: [
@@ -655,7 +655,7 @@ Object.assign(HH.organisers, {
       ],
       u: [
         'Why did Baghdad become a centre of learning? Think about trade, paper and rulers. (cause and consequence)',
-        'Compare Baghdad in AD 900 with Anglo-Saxon or Viking towns in Britain at the same time. (similarity and difference)',
+        'Compare Baghdad in 900 CE with Anglo-Saxon or Viking towns in Britain at the same time. (similarity and difference)',
         'Why do some older history books ignore this period? (interpretations)'
       ]
     },
@@ -664,7 +664,7 @@ Object.assign(HH.organisers, {
       'This was not the story of one people. Arabs, Persians, Turks and others, including Muslims, Christians and Jews, all contributed.',
       'Out of respect, avoid asking pupils to draw the Prophet Muhammad.'
     ],
-    curriculum: 'A non-European society that provides contrasts with British history: early Islamic civilisation, including a study of Baghdad c. AD 900.'
+    curriculum: 'A non-European society that provides contrasts with British history: early Islamic civilisation, including a study of Baghdad c. 900 CE.'
   },
 
   'maya': {
@@ -678,20 +678,20 @@ Object.assign(HH.organisers, {
         'Maya people still live there today.'
       ],
       u: [
-        'Maya civilisation began with farming villages around 2000 BC and grew into many city-states such as Tikal, Calakmul, Palenque and Copán.',
-        'The "Classic" period (about AD 250 to 900) was the height of Maya city building, art and writing.',
+        'Maya civilisation began with farming villages around 2000 BCE and grew into many city-states such as Tikal, Calakmul, Palenque and Copán.',
+        'The "Classic" period (about 250 CE to 900) was the height of Maya city building, art and writing.',
         'The Maya developed a full writing system, accurate calendars and a number system with a symbol for zero.',
-        'Around AD 800 to 900, many southern cities were abandoned, probably due to drought, war and overuse of land. Northern cities such as Chichén Itzá grew.',
+        'Around 800 CE to 900, many southern cities were abandoned, probably due to drought, war and overuse of land. Northern cities such as Chichén Itzá grew.',
         'Spanish invaders arrived in the 1500s. The last independent Maya kingdom fell in 1697, but millions of Maya people still live in the region and speak Mayan languages.'
       ]
     },
     moments: [
-      ['about 2000 BC', 'Maya farming villages grow maize.', 1],
-      ['about 300 BC', 'El Mirador becomes a huge city with giant pyramids.', 0],
-      ['about AD 250', 'The Classic period begins. Cities and kings flourish.', 1],
-      ['AD 615', 'Pakal becomes king of Palenque, aged 12.', 1],
-      ['about AD 800 to 900', 'Many southern cities are abandoned.', 1],
-      ['about AD 900 to 1200', 'Chichén Itzá is a powerful city in the north.', 0],
+      ['about 2000 BCE', 'Maya farming villages grow maize.', 1],
+      ['about 300 BCE', 'El Mirador becomes a huge city with giant pyramids.', 0],
+      ['about 250 CE', 'The Classic period begins. Cities and kings flourish.', 1],
+      ['615 CE', 'Pakal becomes king of Palenque, aged 12.', 1],
+      ['about 800 CE to 900', 'Many southern cities are abandoned.', 1],
+      ['about 900 CE to 1200', 'Chichén Itzá is a powerful city in the north.', 0],
       ['1520s', 'Spanish invaders arrive in Maya lands.', 0],
       ['1697', 'The last Maya kingdom, Nojpetén, is conquered.', 1]
     ],
@@ -710,7 +710,7 @@ Object.assign(HH.organisers, {
     people: [
       ['Pakal the Great', 'King of Palenque for 68 years. His tomb, inside the Temple of the Inscriptions, was found in 1952.', 1],
       ['Lady K’abel', 'A warrior queen of the city of Waka’ in the 600s.', 0],
-      ['Lady Six Sky', 'A powerful queen who ruled the city of Naranjo from AD 682.', 0],
+      ['Lady Six Sky', 'A powerful queen who ruled the city of Naranjo from 682 CE.', 0],
       ['Yuri Knorozov and Tatiana Proskouriakoff', 'Researchers in the 1900s who helped crack Maya writing.', 0],
       ['Rigoberta Menchú', 'A Maya woman from Guatemala who won the Nobel Peace Prize in 1992 for standing up for Indigenous people’s rights.', 1]
     ],
@@ -764,8 +764,8 @@ Object.assign(HH.organisers, {
         'What would you write about yourself on a Maya stela?'
       ],
       u: [
-        'Why were many Maya cities abandoned around AD 900? (cause and consequence)',
-        'Compare a Maya city in AD 900 with Baghdad at the same time. (similarity and difference)',
+        'Why were many Maya cities abandoned around 900 CE? (cause and consequence)',
+        'Compare a Maya city in 900 CE with Baghdad at the same time. (similarity and difference)',
         'How has new technology such as LiDAR changed what we know? (evidence)'
       ]
     },
@@ -775,7 +775,7 @@ Object.assign(HH.organisers, {
       'The Maya were not one empire. They were many city-states, often rivals.',
       'The Maya, Aztecs and Inca were different peoples who lived at different times and places.'
     ],
-    curriculum: 'A non-European society that provides contrasts with British history: Mayan civilisation c. AD 900.'
+    curriculum: 'A non-European society that provides contrasts with British history: Mayan civilisation c. 900 CE.'
   },
 
   'benin': {
@@ -790,14 +790,14 @@ Object.assign(HH.organisers, {
       ],
       u: [
         'The Kingdom of Benin grew up in the rainforest of what is now southern Nigeria (not the modern country called Benin). Its people are the Edo.',
-        'Early rulers, the Ogiso ("rulers of the sky"), led a kingdom called Igodomigodo from around AD 900. Around 1200, a new line of kings, the Obas, began.',
+        'Early rulers, the Ogiso ("rulers of the sky"), led a kingdom called Igodomigodo from around 900 CE. Around 1200, a new line of kings, the Obas, began.',
         'Huge earth walls and moats, built over centuries, surrounded Benin City and its villages. Oba Ewuare the Great rebuilt the city in the 1400s.',
         'Guilds of craftspeople made brass heads, plaques and ivory carvings for the Oba’s palace. These are often called the Benin Bronzes.',
         'Benin traded with the Portuguese from 1485. In 1897 British forces attacked Benin City, exiled the Oba and took thousands of artworks, many still in museums today.'
       ]
     },
     moments: [
-      ['about AD 900', 'The Ogiso kings rule the kingdom of Igodomigodo.', 1],
+      ['about 900 CE', 'The Ogiso kings rule the kingdom of Igodomigodo.', 1],
       ['about 1200', 'Eweka I becomes the first Oba of Benin.', 1],
       ['about 1440', 'Oba Ewuare the Great rebuilds Benin City and expands the kingdom.', 1],
       ['1485', 'Portuguese traders arrive in Benin.', 0],
@@ -886,6 +886,6 @@ Object.assign(HH.organisers, {
       'Africa had powerful kingdoms, cities and artists long before Europeans arrived.',
       'The "Benin Bronzes" are mostly made of brass, and some are carved from ivory and wood.'
     ],
-    curriculum: 'A non-European society that provides contrasts with British history: Benin (West Africa) c. AD 900 to 1300.'
+    curriculum: 'A non-European society that provides contrasts with British history: Benin (West Africa) c. 900 CE to 1300.'
   }
 });

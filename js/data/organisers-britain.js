@@ -17,20 +17,20 @@ Object.assign(HH.organisers, {
       u: [
         'The Stone Age is split into three parts: the Old Stone Age (Palaeolithic), the Middle Stone Age (Mesolithic) and the New Stone Age (Neolithic).',
         'Early humans visited Britain from about 900,000 years ago, when it was joined to Europe by land. Ice ages came and went, and at times Britain was too cold for anyone to live in.',
-        'After the last Ice Age, Mesolithic hunter-gatherers lived in Britain. Around 6500 BC rising seas flooded the land bridge, and Britain became an island.',
-        'Around 4000 BC, farming arrived from Europe. Neolithic people cleared forests, grew wheat and barley, kept cattle and sheep, made pottery and built huge monuments.',
+        'After the last Ice Age, Mesolithic hunter-gatherers lived in Britain. Around 6500 BCE rising seas flooded the land bridge, and Britain became an island.',
+        'Around 4000 BCE, farming arrived from Europe. Neolithic people cleared forests, grew wheat and barley, kept cattle and sheep, made pottery and built huge monuments.',
         'Britain stayed "prehistoric" (without writing) until the Romans arrived, so archaeologists rely on objects, bones and sites.'
       ]
     },
     moments: [
       ['about 900,000 years ago', 'Early humans leave footprints on a beach at Happisburgh in Norfolk. They are the oldest human footprints found outside Africa.', 1],
       ['about 500,000 years ago', 'Early humans cut up animals at Boxgrove in Sussex using flint hand axes.', 0],
-      ['about 9000 BC', 'Hunter-gatherers live by a lake at Star Carr in Yorkshire after the last Ice Age.', 0],
-      ['about 7100 BC', 'Cheddar Man lives in Somerset. His skeleton is the oldest almost-complete one found in Britain.', 1],
-      ['about 6500 BC', 'Rising seas flood the land bridge to Europe. Britain becomes an island.', 1],
-      ['about 4000 BC', 'Farming arrives in Britain.', 1],
-      ['about 3200 BC', 'The stone village of Skara Brae is built in Orkney.', 1],
-      ['about 3000 BC', 'Work begins on Stonehenge, starting with a round ditch and bank.', 1]
+      ['about 9000 BCE', 'Hunter-gatherers live by a lake at Star Carr in Yorkshire after the last Ice Age.', 0],
+      ['about 7100 BCE', 'Cheddar Man lives in Somerset. His skeleton is the oldest almost-complete one found in Britain.', 1],
+      ['about 6500 BCE', 'Rising seas flood the land bridge to Europe. Britain becomes an island.', 1],
+      ['about 4000 BCE', 'Farming arrives in Britain.', 1],
+      ['about 3200 BCE', 'The stone village of Skara Brae is built in Orkney.', 1],
+      ['about 3000 BCE', 'Work begins on Stonehenge, starting with a round ditch and bank.', 1]
     ],
     words: [
       ['flint', 'A hard stone that can be chipped to make sharp edges for tools.', 1],
@@ -122,21 +122,21 @@ Object.assign(HH.organisers, {
         'People built round houses, farmed the land and buried important people in mounds called barrows.'
       ],
       u: [
-        'Metalworking reached Britain from Europe around 2500 BC, along with a new style of pottery shaped like an upside-down bell (the "Beaker" style).',
+        'Metalworking reached Britain from Europe around 2500 BCE, along with a new style of pottery shaped like an upside-down bell (the "Beaker" style).',
         'Bronze is an alloy: about nine parts copper to one part tin. Britain was lucky to have both. There was copper in Wales and tin in Cornwall.',
         'Metal made trade more important. Ingots, tools and gold jewellery travelled across Britain and Europe.',
-        'The giant stones of Stonehenge were put up around 2500 BC, and the monument was used for centuries afterwards.',
+        'The giant stones of Stonehenge were put up around 2500 BCE, and the monument was used for centuries afterwards.',
         'Farming spread, fields were marked out with banks and ditches, and the round house became the usual home.'
       ]
     },
     moments: [
-      ['about 2500 BC', 'Metalworking arrives in Britain. The huge stones of Stonehenge are put in place.', 1],
-      ['about 2300 BC', 'The Amesbury Archer is buried near Stonehenge with gold and copper objects.', 1],
-      ['about 2000 BC', 'Miners begin digging for copper at the Great Orme in North Wales.', 0],
-      ['about 1900 to 1600 BC', 'The Mold Cape, a cape made from a single sheet of gold, is made in Wales.', 0],
-      ['about 1550 BC', 'The Dover Boat, a large wooden sea-going boat, is built.', 1],
-      ['about 850 BC', 'A village on stilts at Must Farm in Cambridgeshire burns down, preserving its contents.', 1],
-      ['about 800 BC', 'People in Britain begin to work iron. The Bronze Age ends.', 0]
+      ['about 2500 BCE', 'Metalworking arrives in Britain. The huge stones of Stonehenge are put in place.', 1],
+      ['about 2300 BCE', 'The Amesbury Archer is buried near Stonehenge with gold and copper objects.', 1],
+      ['about 2000 BCE', 'Miners begin digging for copper at the Great Orme in North Wales.', 0],
+      ['about 1900 to 1600 BCE', 'The Mold Cape, a cape made from a single sheet of gold, is made in Wales.', 0],
+      ['about 1550 BCE', 'The Dover Boat, a large wooden sea-going boat, is built.', 1],
+      ['about 850 BCE', 'A village on stilts at Must Farm in Cambridgeshire burns down, preserving its contents.', 1],
+      ['about 800 BCE', 'People in Britain begin to work iron. The Bronze Age ends.', 0]
     ],
     words: [
       ['bronze', 'A strong, golden-brown metal made by mixing copper and tin.', 1],
@@ -151,7 +151,7 @@ Object.assign(HH.organisers, {
       ['trade', 'Swapping or selling goods with other people.', 0]
     ],
     people: [
-      ['The Amesbury Archer', 'A man buried near Stonehenge around 2300 BC with arrowheads, copper knives and gold hair ornaments. Tests on his teeth show he grew up in central Europe, probably near the Alps.', 1],
+      ['The Amesbury Archer', 'A man buried near Stonehenge around 2300 BCE with arrowheads, copper knives and gold hair ornaments. Tests on his teeth show he grew up in central Europe, probably near the Alps.', 1],
       ['The miners of the Great Orme', 'People, including children, who dug tunnels deep underground to reach copper, using bone and stone tools.', 1],
       ['The villagers of Must Farm', 'A community whose stilt houses fell into a river when they burned down. Their pots, food and even clothes were preserved in the mud.', 0]
     ],
@@ -226,7 +226,7 @@ Object.assign(HH.organisers, {
         'Iron Age people were skilful farmers and amazing metalworkers.'
       ],
       u: [
-        'Ironworking reached Britain around 800 BC. Iron ore was easier to find than copper and tin, so iron tools, especially for farming, became common.',
+        'Ironworking reached Britain around 800 BCE. Iron ore was easier to find than copper and tin, so iron tools, especially for farming, became common.',
         'Britain was divided into tribes such as the Iceni, Catuvellauni and Brigantes, ruled by chieftains, kings and queens.',
         'More than 3,000 hillforts were built. They were protected by ramparts and ditches, and were probably used as homes, trading centres, stores and safe places in times of trouble.',
         'Iron Age art, now often called "Celtic" art, used swirling patterns on shields, mirrors and neck rings called torcs.',
@@ -234,12 +234,12 @@ Object.assign(HH.organisers, {
       ]
     },
     moments: [
-      ['about 800 BC', 'People in Britain begin to make iron.', 1],
-      ['about 600 BC', 'Many hillforts are built, including Maiden Castle in Dorset.', 1],
-      ['about 150 BC', 'The first coins are made in Britain.', 0],
-      ['about 75 BC', 'Gold torcs are buried at Snettisham in Norfolk.', 0],
-      ['55 and 54 BC', 'The Roman general Julius Caesar lands in Britain twice, then leaves.', 1],
-      ['AD 43', 'The Romans invade. The Iron Age in the south of Britain ends.', 1]
+      ['about 800 BCE', 'People in Britain begin to make iron.', 1],
+      ['about 600 BCE', 'Many hillforts are built, including Maiden Castle in Dorset.', 1],
+      ['about 150 BCE', 'The first coins are made in Britain.', 0],
+      ['about 75 BCE', 'Gold torcs are buried at Snettisham in Norfolk.', 0],
+      ['55 and 54 BCE', 'The Roman general Julius Caesar lands in Britain twice, then leaves.', 1],
+      ['43 CE', 'The Romans invade. The Iron Age in the south of Britain ends.', 1]
     ],
     words: [
       ['iron', 'A strong metal made by heating rock called iron ore.', 1],
@@ -254,7 +254,7 @@ Object.assign(HH.organisers, {
       ['Celtic', 'A modern name for the languages and art style of many Iron Age peoples.', 0]
     ],
     people: [
-      ['Cassivellaunus', 'A British leader who fought against Julius Caesar in 54 BC.', 0],
+      ['Cassivellaunus', 'A British leader who fought against Julius Caesar in 54 BCE.', 0],
       ['Cunobelinus', 'A powerful king of the Catuvellauni tribe who ruled from Camulodunum (Colchester). His name appears on his coins.', 1],
       ['Druids', 'Religious leaders who, Roman writers said, studied for up to 20 years and passed on knowledge by memory, not writing.', 1],
       ['Lindow Man', 'A man whose body was preserved in a peat bog in Cheshire. He died around 2,000 years ago.', 0]
@@ -325,28 +325,28 @@ Object.assign(HH.organisers, {
     big: {
       l: [
         'The Romans came from Rome in Italy. They ruled a huge empire.',
-        'In AD 43, the Roman army invaded Britain.',
+        'In 43 CE, the Roman army invaded Britain.',
         'Some Britons fought back, such as Queen Boudica.',
         'The Romans built roads, towns, baths and a great wall.',
         'They ruled much of Britain for nearly 400 years.'
       ],
       u: [
         'The Roman Empire stretched from Britain to the Middle East and North Africa, and Britain became one of its provinces.',
-        'Julius Caesar visited with an army in 55 and 54 BC but did not stay. Emperor Claudius ordered the real invasion in AD 43.',
-        'Many tribes resisted. Caratacus led attacks for years, and in AD 60 to 61 Boudica of the Iceni led a revolt that burned three Roman towns.',
+        'Julius Caesar visited with an army in 55 and 54 BCE but did not stay. Emperor Claudius ordered the real invasion in 43 CE.',
+        'Many tribes resisted. Caratacus led attacks for years, and in 60 CE to 61 Boudica of the Iceni led a revolt that burned three Roman towns.',
         'The Romans built towns, straight roads, forts, villas, bath houses and Hadrian’s Wall, and brought the Latin language, new foods and, later, Christianity.',
-        'By around AD 410, Roman soldiers had left, and Britons were told to defend themselves.'
+        'By around 410 CE, Roman soldiers had left, and Britons were told to defend themselves.'
       ]
     },
     moments: [
-      ['55 and 54 BC', 'Julius Caesar lands in Britain but leaves again.', 1],
-      ['AD 43', 'Emperor Claudius’s army invades Britain.', 1],
-      ['AD 51', 'Caratacus, a British leader, is captured and taken to Rome.', 0],
-      ['AD 60 to 61', 'Boudica leads a revolt and burns Colchester, London and St Albans.', 1],
-      ['about AD 75', 'A huge palace is built at Fishbourne in Sussex.', 0],
-      ['AD 122', 'Emperor Hadrian orders a wall to be built across northern Britain.', 1],
-      ['AD 306', 'Constantine is made emperor in York. He later becomes the first Christian emperor.', 0],
-      ['about AD 410', 'Roman rule in Britain ends.', 1]
+      ['55 and 54 BCE', 'Julius Caesar lands in Britain but leaves again.', 1],
+      ['43 CE', 'Emperor Claudius’s army invades Britain.', 1],
+      ['51 CE', 'Caratacus, a British leader, is captured and taken to Rome.', 0],
+      ['60 CE to 61', 'Boudica leads a revolt and burns Colchester, London and St Albans.', 1],
+      ['about 75 CE', 'A huge palace is built at Fishbourne in Sussex.', 0],
+      ['122 CE', 'Emperor Hadrian orders a wall to be built across northern Britain.', 1],
+      ['306 CE', 'Constantine is made emperor in York. He later becomes the first Christian emperor.', 0],
+      ['about 410 CE', 'Roman rule in Britain ends.', 1]
     ],
     words: [
       ['empire', 'A group of lands and peoples ruled by one leader or country.', 1],
@@ -362,8 +362,8 @@ Object.assign(HH.organisers, {
     ],
     people: [
       ['Julius Caesar', 'A Roman general who came to Britain twice but did not conquer it.', 0],
-      ['Claudius', 'The emperor who ordered the invasion of Britain in AD 43.', 1],
-      ['Boudica', 'Queen of the Iceni tribe who led a huge revolt against the Romans in AD 60 to 61.', 1],
+      ['Claudius', 'The emperor who ordered the invasion of Britain in 43 CE.', 1],
+      ['Boudica', 'Queen of the Iceni tribe who led a huge revolt against the Romans in 60 CE to 61.', 1],
       ['Caratacus', 'A British leader who fought the Romans for about eight years.', 0],
       ['Hadrian', 'The emperor who ordered a wall to be built across northern Britain.', 1],
       ['Constantine', 'Made emperor in York, he later became the first Roman emperor to be a Christian.', 0]
@@ -394,7 +394,7 @@ Object.assign(HH.organisers, {
         'Romans wrote things down, so we have their writing.'
       ],
       u: [
-        'The Vindolanda tablets are letters written on thin wood near Hadrian’s Wall, including a birthday party invitation from around AD 100.',
+        'The Vindolanda tablets are letters written on thin wood near Hadrian’s Wall, including a birthday party invitation from around 100 CE.',
         'The Roman writer Tacitus described Boudica’s revolt, but he was not there, and his father-in-law was a Roman governor of Britain. Is that a reliable source?',
         'Gravestones tell us about people’s lives, such as Regina, a British woman, and her husband Barates from Palmyra in Syria.',
         'Coins, inscriptions and buildings help us date events.'
@@ -452,15 +452,15 @@ Object.assign(HH.organisers, {
       ]
     },
     moments: [
-      ['about AD 410', 'Roman rule ends in Britain.', 1],
-      ['about AD 450', 'Anglo-Saxon settlers arrive in larger numbers.', 1],
-      ['AD 563', 'St Columba, an Irish monk, sets up a monastery on the island of Iona in Scotland.', 0],
-      ['AD 597', 'Augustine arrives in Kent to spread Christianity.', 1],
-      ['about AD 625', 'A king, probably Raedwald of East Anglia, is buried in a ship at Sutton Hoo.', 1],
-      ['AD 731', 'Bede finishes his history of the English people.', 0],
-      ['AD 793', 'Vikings attack the monastery on Lindisfarne.', 1],
-      ['AD 871', 'Alfred becomes king of Wessex.', 0],
-      ['AD 927', 'Athelstan becomes the first king of all England.', 0],
+      ['about 410 CE', 'Roman rule ends in Britain.', 1],
+      ['about 450 CE', 'Anglo-Saxon settlers arrive in larger numbers.', 1],
+      ['563 CE', 'St Columba, an Irish monk, sets up a monastery on the island of Iona in Scotland.', 0],
+      ['597 CE', 'Augustine arrives in Kent to spread Christianity.', 1],
+      ['about 625 CE', 'A king, probably Raedwald of East Anglia, is buried in a ship at Sutton Hoo.', 1],
+      ['731 CE', 'Bede finishes his history of the English people.', 0],
+      ['793 CE', 'Vikings attack the monastery on Lindisfarne.', 1],
+      ['871 CE', 'Alfred becomes king of Wessex.', 0],
+      ['927 CE', 'Athelstan becomes the first king of all England.', 0],
       ['1066', 'The Normans win the Battle of Hastings. Anglo-Saxon England ends.', 1]
     ],
     words: [
@@ -567,12 +567,12 @@ Object.assign(HH.organisers, {
       ]
     },
     moments: [
-      ['AD 793', 'Vikings raid the monastery at Lindisfarne.', 1],
-      ['AD 865', 'The Great Heathen Army lands in England.', 0],
-      ['AD 866', 'Vikings capture York and call it Jorvik.', 1],
-      ['AD 878', 'Alfred the Great defeats the Vikings at the Battle of Edington.', 1],
-      ['about AD 886', 'Alfred and Guthrum agree a border. The Danelaw is in the north and east.', 0],
-      ['AD 954', 'Erik Bloodaxe, the last Viking king of York, is driven out.', 0],
+      ['793 CE', 'Vikings raid the monastery at Lindisfarne.', 1],
+      ['865 CE', 'The Great Heathen Army lands in England.', 0],
+      ['866 CE', 'Vikings capture York and call it Jorvik.', 1],
+      ['878 CE', 'Alfred the Great defeats the Vikings at the Battle of Edington.', 1],
+      ['about 886 CE', 'Alfred and Guthrum agree a border. The Danelaw is in the north and east.', 0],
+      ['954 CE', 'Erik Bloodaxe, the last Viking king of York, is driven out.', 0],
       ['1016', 'Cnut becomes king of England.', 1],
       ['1066', 'King Harold defeats the Viking Harald Hardrada at Stamford Bridge.', 1]
     ],

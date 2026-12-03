@@ -17,20 +17,20 @@ Object.assign(HH.organisers, {
       ],
       u: [
         'Cyprus was never joined to the mainland, so the first people, and the farm animals they brought, crossed the sea in boats. That shows great sailing skill.',
-        'Around 10,500 BC, hunters visited Akrotiri, where they may have helped to wipe out the island’s pygmy hippos and dwarf elephants.',
-        'From about 9000 BC, farming villages appeared, some of the earliest outside the mainland Middle East. People brought cattle, sheep, goats, pigs, deer, dogs and cats.',
-        'Choirokoitia (about 7000 BC) was a walled village of round houses. It is a UNESCO World Heritage Site.',
-        'In the Chalcolithic ("Copper Stone") Age, from about 3900 BC, people began to use copper and carved cross-shaped figures from picrolite.'
+        'Around 10,500 BCE, hunters visited Akrotiri, where they may have helped to wipe out the island’s pygmy hippos and dwarf elephants.',
+        'From about 9000 BCE, farming villages appeared, some of the earliest outside the mainland Middle East. People brought cattle, sheep, goats, pigs, deer, dogs and cats.',
+        'Choirokoitia (about 7000 BCE) was a walled village of round houses. It is a UNESCO World Heritage Site.',
+        'In the Chalcolithic ("Copper Stone") Age, from about 3900 BCE, people began to use copper and carved cross-shaped figures from picrolite.'
       ]
     },
     moments: [
-      ['about 10,500 BC', 'Hunters visit Akrotiri, on the south coast.', 1],
-      ['about 9000 BC', 'The first farming villages are built in Cyprus.', 0],
-      ['about 7500 BC', 'A person is buried with a cat at Shillourokambos, near Limassol. It is one of the oldest signs of people keeping cats.', 1],
-      ['about 7000 BC', 'The village of Choirokoitia is built.', 1],
-      ['about 5000 BC', 'People in Cyprus start making pottery.', 0],
-      ['about 3900 BC', 'The Chalcolithic (Copper Stone) Age begins.', 0],
-      ['about 3000 BC', 'Cross-shaped figures such as the Pomos idol are carved.', 1],
+      ['about 10,500 BCE', 'Hunters visit Akrotiri, on the south coast.', 1],
+      ['about 9000 BCE', 'The first farming villages are built in Cyprus.', 0],
+      ['about 7500 BCE', 'A person is buried with a cat at Shillourokambos, near Limassol. It is one of the oldest signs of people keeping cats.', 1],
+      ['about 7000 BCE', 'The village of Choirokoitia is built.', 1],
+      ['about 5000 BCE', 'People in Cyprus start making pottery.', 0],
+      ['about 3900 BCE', 'The Chalcolithic (Copper Stone) Age begins.', 0],
+      ['about 3000 BCE', 'Cross-shaped figures such as the Pomos idol are carved.', 1],
       ['1934', 'Porphyrios Dikaios begins digging at Choirokoitia.', 0]
     ],
     words: [
@@ -126,20 +126,20 @@ Object.assign(HH.organisers, {
       u: [
         'The Troodos mountains are rich in copper ore. Cypriots mined and smelted it on a huge scale.',
         'Copper was cast into heavy "oxhide" ingots, shaped a bit like a stretched animal skin, and shipped around the Mediterranean.',
-        'Letters from about 1350 BC show a king of "Alashiya", probably Cyprus, writing to the pharaoh of Egypt and sending him copper.',
+        'Letters from about 1350 BCE show a king of "Alashiya", probably Cyprus, writing to the pharaoh of Egypt and sending him copper.',
         'Coastal towns such as Enkomi, Kition and Hala Sultan Tekke grew rich from trade. Cypriots developed their own script, Cypro-Minoan, which has not been fully deciphered.',
-        'Around 1200 BC, trouble swept the eastern Mediterranean. Greek-speaking settlers arrived from the Aegean, bringing the Greek language to Cyprus.'
+        'Around 1200 BCE, trouble swept the eastern Mediterranean. Greek-speaking settlers arrived from the Aegean, bringing the Greek language to Cyprus.'
       ]
     },
     moments: [
-      ['about 2500 BC', 'The Bronze Age begins in Cyprus.', 1],
-      ['about 2000 BC', 'Villagers make flat "plank" figures and red polished pottery.', 0],
-      ['about 1650 BC', 'Trading towns grow on the coast.', 1],
-      ['about 1500 BC', 'Cypriots begin writing in the Cypro-Minoan script.', 0],
-      ['about 1350 BC', 'The king of Alashiya writes letters to the pharaoh of Egypt.', 1],
-      ['about 1300 BC', 'A ship carrying about 10 tonnes of copper, much of it Cypriot, sinks off Uluburun, Turkey.', 1],
-      ['about 1200 BC', 'Greek-speaking settlers arrive. Times are troubled across the Mediterranean.', 0],
-      ['about 1050 BC', 'The Bronze Age ends and new city-kingdoms begin.', 0]
+      ['about 2500 BCE', 'The Bronze Age begins in Cyprus.', 1],
+      ['about 2000 BCE', 'Villagers make flat "plank" figures and red polished pottery.', 0],
+      ['about 1650 BCE', 'Trading towns grow on the coast.', 1],
+      ['about 1500 BCE', 'Cypriots begin writing in the Cypro-Minoan script.', 0],
+      ['about 1350 BCE', 'The king of Alashiya writes letters to the pharaoh of Egypt.', 1],
+      ['about 1300 BCE', 'A ship carrying about 10 tonnes of copper, much of it Cypriot, sinks off Uluburun, Turkey.', 1],
+      ['about 1200 BCE', 'Greek-speaking settlers arrive. Times are troubled across the Mediterranean.', 0],
+      ['about 1050 BCE', 'The Bronze Age ends and new city-kingdoms begin.', 0]
     ],
     words: [
       ['copper', 'A reddish-brown metal found in rocks.', 1],
@@ -224,29 +224,29 @@ Object.assign(HH.organisers, {
     question: { l: 'What was life like in Roman Cyprus?', u: 'How similar was Roman Cyprus to Roman Britain?' },
     big: {
       l: [
-        'In 58 BC, Cyprus became part of the Roman Empire.',
+        'In 58 BCE, Cyprus became part of the Roman Empire.',
         'Its capital was Paphos.',
         'Rich families had floors covered in mosaics, pictures made from tiny stones.',
         'People in Cyprus mostly spoke Greek, even under the Romans.',
         'Christianity came to Cyprus early. Saint Barnabas was a Cypriot.'
       ],
       u: [
-        'Rome took Cyprus from the Ptolemies of Egypt in 58 BC. After a short time back under Cleopatra, it became a peaceful Roman province, governed from Nea Paphos.',
+        'Rome took Cyprus from the Ptolemies of Egypt in 58 BCE. After a short time back under Cleopatra, it became a peaceful Roman province, governed from Nea Paphos.',
         'Unlike Britain, Cyprus already had old Greek-speaking cities, so Roman rule built on existing city life. Greek stayed the main language.',
         'Cities such as Salamis, Kourion and Paphos had theatres, baths, gymnasiums and fine houses with mosaics.',
-        'In AD 45, Paul and Barnabas travelled across Cyprus. The governor Sergius Paulus is said to have become a Christian, and the Church of Cyprus traces its origins to Barnabas.',
+        'In 45 CE, Paul and Barnabas travelled across Cyprus. The governor Sergius Paulus is said to have become a Christian, and the Church of Cyprus traces its origins to Barnabas.',
         'Strong earthquakes in the 300s damaged many cities. After 330, Cyprus belonged to the Eastern Roman (Byzantine) Empire.'
       ]
     },
     moments: [
-      ['58 BC', 'Rome takes control of Cyprus.', 1],
-      ['about 47 BC', 'Julius Caesar gives Cyprus to Cleopatra of Egypt.', 0],
-      ['30 BC', 'After Cleopatra’s death, Cyprus is firmly Roman.', 0],
-      ['AD 45', 'Paul and Barnabas travel from Salamis to Paphos.', 1],
-      ['AD 116 to 117', 'A revolt breaks out in Salamis.', 0],
-      ['late 100s AD', 'The House of Dionysus in Paphos is decorated with mosaics.', 1],
-      ['AD 330s to 340s', 'Earthquakes damage Salamis, Paphos and Kourion.', 1],
-      ['AD 330', 'Constantinople becomes the new capital. Byzantine Cyprus begins.', 0]
+      ['58 BCE', 'Rome takes control of Cyprus.', 1],
+      ['about 47 BCE', 'Julius Caesar gives Cyprus to Cleopatra of Egypt.', 0],
+      ['30 BCE', 'After Cleopatra’s death, Cyprus is firmly Roman.', 0],
+      ['45 CE', 'Paul and Barnabas travel from Salamis to Paphos.', 1],
+      ['116 CE to 117', 'A revolt breaks out in Salamis.', 0],
+      ['late 100s CE', 'The House of Dionysus in Paphos is decorated with mosaics.', 1],
+      ['330s CE to 340s', 'Earthquakes damage Salamis, Paphos and Kourion.', 1],
+      ['330 CE', 'Constantinople becomes the new capital. Byzantine Cyprus begins.', 0]
     ],
     words: [
       ['empire', 'A group of lands ruled by one leader or country.', 1],
@@ -261,7 +261,7 @@ Object.assign(HH.organisers, {
       ['earthquake', 'A sudden shaking of the ground.', 0]
     ],
     people: [
-      ['Cato the Younger', 'A Roman sent to take control of Cyprus in 58 BC.', 0],
+      ['Cato the Younger', 'A Roman sent to take control of Cyprus in 58 BCE.', 0],
       ['Cleopatra VII', 'Queen of Egypt, who ruled Cyprus for a short time.', 1],
       ['Saint Barnabas', 'A Christian teacher born in Salamis. He is the patron saint of Cyprus.', 1],
       ['Saint Paul', 'A Christian teacher who travelled through Cyprus with Barnabas.', 0],
