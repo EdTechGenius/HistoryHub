@@ -248,9 +248,6 @@
         <div class="mx-pins"></div>
       </div>
       <div class="mx-panel">
-        <div class="seg mx-level" role="group" aria-label="Which topics to show">
-          <button data-mxlevel="lower">Lower Primary</button><button data-mxlevel="upper">Upper Primary</button>
-        </div>
         <p class="mx-count"></p>
         <label class="mx-toggle"><input type="checkbox" class="mx-areas-on" checked> Show shaded areas <span>(approximate)</span></label>
         <p class="mx-help">Drag the map to move around. Drag the time bar to travel through time.</p>
@@ -280,7 +277,6 @@
     playBtn = root.querySelector('.mx-play');
     buildAreas();
     wire();
-    syncLevel();
     measure();
     goHome(false);
     setYear(year);
@@ -300,9 +296,6 @@
     view.cx = wx - (sx - W / 2) / view.s;
     view.cy = wy - (sy - H / 2) / view.s;
     drawView();
-  }
-  function syncLevel() {
-    root.querySelectorAll('[data-mxlevel]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mxlevel === api.level())));
   }
 
   function wire() {
@@ -363,15 +356,6 @@
       if (b.dataset.mx === 'out') zoomAt(1 / 1.6, W / 2, H / 2);
       if (b.dataset.mx === 'world') goWorld();
       if (b.dataset.mx === 'home') goHome();
-    });
-    root.querySelector('.mx-level').addEventListener('click', e => {
-      const b = e.target.closest('[data-mxlevel]');
-      if (!b) return;
-      api.setLevel(b.dataset.mxlevel);
-      pinEls.forEach(rec => { rec.labW = 0; rec.el.querySelector('.mx-lab b').textContent = api.nameOf(rec.p); });
-      areas.forEach(r => { r.labW = 0; });
-      syncLevel();
-      updatePins();
     });
 
     // time slider

@@ -11,7 +11,7 @@ When HistoryHub opens, pupils or teachers choose a timeline:
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
-- **Explore the Map (all year groups)**: a world map you can drag and zoom with a time slider along the bottom. Drag the slider (or press ▶ Play) to travel through time. Icons pop up where each period happened, and clicking one opens its knowledge organiser. A Lower Primary / Upper Primary switch chooses which topics show. **Shaded areas** show how far empires and kingdoms stretched at the chosen date (for example the Roman Empire growing and shrinking), with a switch to turn them off. These outlines are simplified and approximate.
+- **Explore the Map**: a world map you can drag and zoom with a time slider along the bottom. Drag the slider (or press ▶ Play) to travel through time. Icons pop up where each period happened, and clicking one opens its knowledge organiser. It shows every period and area, as on Upper Primary. **Shaded areas** show how far empires and kingdoms stretched at the chosen date (for example the Roman Empire growing and shrinking), with a switch to turn them off. These outlines are simplified and approximate.
 
 The full timeline includes:
 
