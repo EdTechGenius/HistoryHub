@@ -223,10 +223,26 @@ dialog.why-dlg::backdrop { background: rgba(17, 20, 32, .55); }
 
 
 
+/* ---------- start screen: This day in history ---------- */
+.start-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 18px 28px; align-items: end; margin-bottom: 6px; }
+.today { --era: var(--e-modern); background: color-mix(in srgb, var(--era) 9%, var(--surface)); border: 2px solid color-mix(in srgb, var(--era) 45%, transparent);
+  border-radius: 20px; padding: 14px 18px 16px; }
+.today:empty { display: none; }
+.today-k { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--era) 70%, var(--ink)); }
+.today-k .ico { width: 16px; height: 16px; }
+.today-head { margin: 4px 0 0; font-weight: 600; font-size: 14.5px; }
+.today-head span { color: var(--muted); font-weight: 500; }
+.today h2 { margin: 2px 0 4px; font: 600 23px/1.15 var(--display); }
+.today-text { margin: 0 0 10px; font-size: 15px; color: var(--ink); }
+.today-go { border-color: color-mix(in srgb, var(--era) 45%, var(--line)); }
+.today-go .ico { color: var(--era); }
+@media (max-width: 860px) { .start-head { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- start screen: third box ---------- */
 .start-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .start-card.explore { --c: var(--e-earlymodern); }
 @media (max-width: 980px) { .start-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .start-card.explore { grid-column: 1 / -1; } .start-card.explore .start-art { height: clamp(150px, 22vw, 220px); } }
+@media (max-width: 640px) { .start-cards { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Explore the Map ---------- */
 body[data-mode="map"] #views, body[data-mode="map"] #bar { display: none; }
@@ -251,6 +267,21 @@ body[data-mode="map"] .app { grid-template-rows: auto minmax(0, 1fr); }
 .mx-alab.on { opacity: .85; }
 .mx-alab.hidden-lab { opacity: 0; }
 .mx-toggle { display: flex; align-items: center; gap: 6px; margin: 8px 2px 0; font-size: 13.5px; font-weight: 500; cursor: pointer; }
+.mx-star { color: #e0a100; }
+.mx-ev .mx-dot { left: -14px; top: -14px; width: 28px; height: 28px; border-width: 2px; background: #fff7d6; color: #d49400; border-color: #d49400; }
+.mx-ev .mx-dot svg { width: 17px; height: 17px; }
+.mx-ev .mx-lab { top: 16px; border: 1.5px solid #e8c25a; }
+.mx-pin.focus { z-index: 5; }
+.mx-pin.focus .mx-dot { box-shadow: 0 0 0 5px rgba(224, 161, 0, .35), 0 3px 10px rgba(0, 0, 0, .25); }
+.mx-card { position: absolute; z-index: 4; left: max(14px, env(safe-area-inset-left, 0px)); bottom: 108px; width: min(360px, calc(100% - 28px));
+  background: var(--surface); border-radius: 16px; border-top: 6px solid var(--era); padding: 14px 16px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.mx-card h3 { margin: 2px 32px 6px 0; font: 600 21px/1.15 var(--display); }
+.mx-card p { margin: 0 0 8px; font-size: 15px; }
+.mx-card-date { font-weight: 600; color: color-mix(in srgb, var(--era) 70%, var(--ink)); font-size: 14px !important; }
+.mx-card-place { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px !important; }
+.mx-card-place .ico { width: 16px; height: 16px; }
+.mx-card-x { position: absolute; top: 10px; right: 10px; width: 32px; min-height: 32px; font-size: 14px; }
+.mx-card-open .ico { color: var(--era); }
 .mx-toggle input { width: 18px; height: 18px; accent-color: var(--ink); }
 .mx-toggle span { color: var(--muted); font-weight: 400; }
 .mx-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }

@@ -4,7 +4,7 @@ An interactive world history timeline for primary classrooms (Years 1–6), with
 
 ## What's in it
 
-When HistoryHub opens, pupils or teachers choose a timeline:
+When HistoryHub opens, a **This day in history** card (top right) shows an event from today's date, or the next one coming up, with a button to see it on the map. Pupils or teachers then choose a timeline:
 
 - **Lower Primary (Years 1–3)**: the same timeline, simplified to the whole Cyprus row (the same as Upper Primary) plus the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
 - **Upper Primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
@@ -51,6 +51,7 @@ All the content lives in `js/data/`, separate from the code:
 | `organisers-world.js` | Full organisers for the wider world |
 | `organisers-cyprus.js` | Full organisers for Cyprus |
 | `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
+| `events.js` | Curriculum events (for example the Battle of Hastings or Cyprus's independence): title, year, optional month and day, place on the map, linked period and a short description. Events with a month and day can appear in This day in history. |
 | `areas.js` | Simplified shaded areas for Explore the Map: which period, the years shown, and the outline points |
 | `places.js` | Map areas and labelled places for each period. The first place listed is where the period's icon appears on Explore the Map. |
 
