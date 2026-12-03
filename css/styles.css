@@ -270,8 +270,7 @@ body[data-mode="map"] .app { grid-template-rows: auto minmax(0, 1fr); }
 
 .mx-panel { position: absolute; top: 14px; left: max(14px, env(safe-area-inset-left, 0px)); z-index: 3; max-width: min(330px, calc(100% - 90px));
   background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
-.mx-level button { font-size: 13.5px; padding: 5px 11px; min-height: 32px; }
-.mx-count { margin: 8px 2px 0; font-weight: 600; font-size: 14px; }
+.mx-count { margin: 0 2px; font-weight: 600; font-size: 14px; }
 .mx-help { margin: 2px 2px 0; font-size: 13px; color: var(--muted); }
 .mx-ctrl { position: absolute; top: 14px; right: max(14px, env(safe-area-inset-right, 0px)); z-index: 3; display: grid; gap: 6px; }
 .mx-ctrl .btn { box-shadow: 0 3px 10px rgba(0, 0, 0, .15); font-size: 20px; }

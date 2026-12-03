@@ -53,14 +53,13 @@
   const lowerIds = new Set();
   (HH.lowerTimeline || []).forEach(([id, nm]) => { if (!byId[id]) return; lowerIds.add(id); if (nm) byId[id].lowerName = nm; });
   // On "Explore the Map", the Lower/Upper Primary switch decides which topics show
-  const effMode = () => (state.mode === 'map' ? state.mapLevel : state.mode);
+  const effMode = () => (state.mode === 'map' ? 'upper' : state.mode);
   const nameOf = p => (effMode() === 'lower' && p.lowerName) || p.name;
   const inMode = p => (effMode() === 'lower' ? lowerIds.has(p.id) : !p.lowerOnly);
 
   /* ---------- state ---------- */
   const state = {
     mode: null,
-    mapLevel: store.get('mapLevel', 'upper'),
     view: 'overview',
     level: 'lower',
     hidden: new Set(store.get('hidden', [])),
@@ -553,12 +552,12 @@
     state.mode = m;
     state.tag = null; state.view = 'overview'; state.zoomOv = 1; state.hidden = new Set();
     state.cmpA = 'roman-britain'; state.cmpB = m === 'lower' ? 'ancient-egypt' : 'roman-cyprus';
-    state.level = m === 'map' ? state.mapLevel : m;
+    state.level = m === 'map' ? 'upper' : m;
     store.set('mode', m);
     document.body.dataset.mode = m;
     startEl.hidden = true;
     $('#modeName').textContent = { lower: 'Lower Primary', upper: 'Upper Primary', map: 'Explore the Map' }[m];
-    $('#modeYears').textContent = { lower: 'Years 1–3', upper: 'Years 4–6', map: 'All year groups' }[m];
+    $('#modeYears').textContent = { lower: 'Years 1–3', upper: 'Years 4–6', map: 'World history' }[m];
     if (HH.explore) HH.explore.stop();
     stage.innerHTML = '';
     render(false);
@@ -582,8 +581,6 @@
     periods: () => HH.periods,
     open: id => openPeriod(id),
     nameOf, inMode, esc, num, roundNice, fmtYear, placeFor,
-    level: () => state.mapLevel,
-    setLevel: l => { state.mapLevel = l; state.level = l; store.set('mapLevel', l); }
   };
 
   const whyDlg = $('#why1');
