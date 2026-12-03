@@ -12,23 +12,23 @@ Object.assign(HH.organisers, {
       l: [
         'Pompeii was a busy Roman town in Italy, near a mountain called Vesuvius.',
         'Vesuvius was a volcano, but people did not know it could erupt.',
-        'In AD 79 it erupted. Hot ash and stones fell on the town and covered it.',
+        'In 79 CE it erupted. Hot ash and stones fell on the town and covered it.',
         'Many people escaped, but sadly some did not.',
         'Pompeii stayed buried for over 1,500 years. Now we can walk its streets.'
       ],
       u: [
         'Pompeii was a Roman town of around 11,000 people on the Bay of Naples. Mount Vesuvius had been quiet for centuries, and its slopes were covered in vineyards.',
-        'In AD 79 (probably in October), Vesuvius erupted. A huge column of ash and pumice rose into the sky and fell on Pompeii, burying it several metres deep.',
+        'In 79 CE (probably in October), Vesuvius erupted. A huge column of ash and pumice rose into the sky and fell on Pompeii, burying it several metres deep.',
         'The next morning, avalanches of scorching gas and ash called pyroclastic flows swept down the mountain and destroyed nearby Herculaneum and Pompeii.',
         'A young Roman called Pliny the Younger saw the eruption and later described it in letters. These are the first detailed eyewitness accounts of a volcanic eruption.',
         'The ash preserved buildings, paintings, food and even graffiti, so Pompeii shows us everyday Roman life frozen in time.'
       ]
     },
     moments: [
-      ['about 600 BC', 'A town grows up at Pompeii.', 0],
-      ['80 BC', 'Pompeii becomes a Roman town.', 0],
-      ['AD 62', 'A big earthquake damages Pompeii. People rebuild.', 1],
-      ['AD 79', 'Vesuvius erupts and buries Pompeii and Herculaneum.', 1],
+      ['about 600 BCE', 'A town grows up at Pompeii.', 0],
+      ['80 BCE', 'Pompeii becomes a Roman town.', 0],
+      ['62 CE', 'A big earthquake damages Pompeii. People rebuild.', 1],
+      ['79 CE', 'Vesuvius erupts and buries Pompeii and Herculaneum.', 1],
       ['1748', 'People begin digging to uncover Pompeii.', 1],
       ['1863', 'Giuseppe Fiorelli fills hollow spaces in the ash with plaster to make casts of the victims.', 0],
       ['1944', 'Vesuvius erupts again. It is still an active volcano.', 1]
