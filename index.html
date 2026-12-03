@@ -30,8 +30,13 @@
 
   <section class="start" id="start" aria-labelledby="startTitle">
     <div class="start-inner">
-      <h1 class="start-brand" id="startTitle">HistoryHub <span>Timeline</span></h1>
-      <p class="start-lead">Which timeline would you like to explore?</p>
+      <div class="start-head">
+        <div>
+          <h1 class="start-brand" id="startTitle">HistoryHub <span>Timeline</span></h1>
+          <p class="start-lead">Which timeline would you like to explore?</p>
+        </div>
+        <aside class="today" id="today" aria-label="This day in history"></aside>
+      </div>
       <div class="start-cards">
         <button class="start-card lower" data-mode="lower">
           <span class="start-art"><img src="images/start-pyramids.jpg" alt="The pyramids of Giza in Egypt" style="object-position: 50% 62%"></span>
@@ -75,6 +80,7 @@
   <script src="js/data/curriculum.js"></script>
   <script src="js/data/places.js"></script>
   <script src="js/data/areas.js"></script>
+  <script src="js/data/events.js"></script>
   <script src="js/mapdata.js"></script>
   <script src="js/mapdata-mercator.js"></script>
   <script src="js/scenes.js"></script>

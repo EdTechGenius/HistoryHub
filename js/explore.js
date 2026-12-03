@@ -36,7 +36,7 @@
   let api, root, svg, pinsEl, sliderEl, handleEl, playBtn;
   let W = 0, H = 0;
   const view = { cx: 250, cy: mercY(32), s: 1 };
-  let year = -3000, playing = false, raf = 0, moved = false, showAreas = true;
+  let year = -3000, playing = false, raf = 0, moved = false, showAreas = true, showEvents = true, focusId = null;
   const pinEls = new Map();
   let areas = [];   // { a, p, el (svg path), lab (html label), on, labXY }
 
@@ -83,8 +83,31 @@
     return rec;
   }
 
+  // events show for a short window around their date (wider for long ago)
+  const evWindow = y => Math.min(150, Math.max(3, (TODAY - y) * 0.03));
+  function eventPin(ev) {
+    const key = 'ev:' + ev.id;
+    if (pinEls.has(key)) return pinEls.get(key);
+    const p = api.byId(ev.period);
+    const el = document.createElement('button');
+    el.className = 'mx-pin mx-ev era-' + (p ? p.era : 'modern');
+    el.dataset.ev = ev.id;
+    el.setAttribute('aria-label', ev.title + ', ' + api.eventDate(ev) + ', ' + ev.place);
+    el.innerHTML = `<span class="mx-dot">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg>'}</span><span class="mx-lab"><b>${api.esc(ev.title)}</b><small>${api.esc(api.eventDate(ev))}</small></span>`;
+    const rec = { el, p, ev, xy: proj(ev.at[0], ev.at[1]), on: false };
+    pinEls.set(key, rec);
+    pinsEl.appendChild(el);
+    return rec;
+  }
+
   function updatePins() {
-    let count = 0;
+    let count = 0, evCount = 0;
+    (HH.events || []).forEach(ev => {
+      const rec = eventPin(ev);
+      const on = showEvents && Math.abs(year - ev.year) <= evWindow(ev.year);
+      if (on) evCount++;
+      if (on !== rec.on) { rec.on = on; rec.el.classList.toggle('on', on); rec.el.tabIndex = on ? 0 : -1; }
+    });
     api.periods().forEach(p => {
       const rec = pinFor(p);
       if (!rec) return;
@@ -93,15 +116,17 @@
       if (on !== rec.on) { rec.on = on; rec.el.classList.toggle('on', on); rec.el.tabIndex = on ? 0 : -1; }
     });
     // pins from the other reading level are hidden
-    pinEls.forEach(rec => { if (!api.inMode(rec.p) && rec.on) { rec.on = false; rec.el.classList.remove('on'); } });
-    root.querySelector('.mx-count').textContent = count === 1 ? '1 place on the map at this time' : count + ' places on the map at this time';
+    pinEls.forEach(rec => { if (!rec.ev && !api.inMode(rec.p) && rec.on) { rec.on = false; rec.el.classList.remove('on'); } });
+    root.querySelector('.mx-count').textContent = (count === 1 ? '1 place' : count + ' places') + ' and ' + (evCount === 1 ? '1 event' : evCount + ' events') + ' at this time';
     updateAreas();
     placePins();
   }
 
   function placePins() {
     const shown = [];
-    pinEls.forEach(rec => {
+    const rank = r => (r.ev ? (r.ev.id === focusId ? 2 : 1) : 0);
+    const order = [...pinEls.values()].sort((a, b) => rank(b) - rank(a));
+    order.forEach(rec => {
       if (!rec.on) return;
       let [x, y] = toScreen(rec.xy);
       // nudge pins that would sit on top of each other
@@ -121,7 +146,9 @@
       const lab = rec.el.querySelector('.mx-lab');
       const w = rec.labW || (rec.labW = Math.max(lab.offsetWidth, 60));
       const box = { l: x - w / 2, r: x + w / 2, t: y + 21, b: y + 58 };
-      const clash = boxes.some(o => hit(box, o)) || dots.some(d => d.rec !== rec && hit(box, d));
+      const focused = rec.ev && rec.ev.id === focusId;
+      rec.el.classList.toggle('focus', !!focused);
+      const clash = !focused && (boxes.some(o => hit(box, o)) || dots.some(d => d.rec !== rec && hit(box, d)));
       lab.classList.toggle('hidden-lab', clash);
       if (!clash) boxes.push(box);
     });
@@ -184,8 +211,8 @@
   }
 
   /* ---------- time slider ---------- */
-  function setYear(y, fromPlay) {
-    year = niceYear(Math.max(MIN_YEAR, Math.min(TODAY, y)));
+  function setYear(y, fromPlay, exact) {
+    year = exact ? Math.round(y) : niceYear(Math.max(MIN_YEAR, Math.min(TODAY, y)));
     const f = yearToF(year);
     handleEl.style.left = (f * 100) + '%';
     const label = api.fmtYear(year === TODAY ? TODAY - 1 : year);
@@ -250,8 +277,10 @@
       <div class="mx-panel">
         <p class="mx-count"></p>
         <label class="mx-toggle"><input type="checkbox" class="mx-areas-on" checked> Show shaded areas <span>(approximate)</span></label>
+        <label class="mx-toggle"><input type="checkbox" class="mx-events-on" checked> Show events <span class="mx-star">★</span></label>
         <p class="mx-help">Drag the map to move around. Drag the time bar to travel through time.</p>
       </div>
+      <section class="mx-card" hidden aria-live="polite"></section>
       <div class="mx-ctrl" role="group" aria-label="Map zoom">
         <button class="btn icon-btn" data-mx="in" aria-label="Zoom in">+</button>
         <button class="btn icon-btn" data-mx="out" aria-label="Zoom out">−</button>
@@ -345,7 +374,13 @@
       const pin = e.target.closest('.mx-pin') || e.target.closest('.mx-area.on');
       if (!pin || moved) return;
       stopPlay();
-      api.open(pin.dataset.id);
+      if (pin.dataset.ev) showCard(pin.dataset.ev); else api.open(pin.dataset.id);
+    });
+    root.querySelector('.mx-events-on').addEventListener('change', e => { showEvents = e.target.checked; if (!showEvents) hideCard(); updatePins(); });
+    root.querySelector('.mx-card').addEventListener('click', e => {
+      if (e.target.closest('[data-card-close]')) hideCard();
+      const o = e.target.closest('[data-open]');
+      if (o) api.open(o.dataset.open);
     });
     root.querySelector('.mx-areas-on').addEventListener('change', e => { showAreas = e.target.checked; updatePins(); });
 
@@ -378,11 +413,42 @@
     playBtn.addEventListener('click', () => (playing ? stopPlay() : startPlay()));
   }
 
+  /* ---------- event card ---------- */
+  function showCard(id) {
+    const ev = (HH.events || []).find(e => e.id === id);
+    if (!ev) return;
+    const p = api.byId(ev.period);
+    focusId = id;
+    const card = root.querySelector('.mx-card');
+    card.className = 'mx-card era-' + (p ? p.era : 'modern');
+    card.innerHTML = `<button class="btn icon-btn mx-card-x" data-card-close aria-label="Close">✕</button>
+      <p class="mx-card-date">${api.esc(api.eventDate(ev))}</p>
+      <h3>${api.esc(ev.title)}</h3>
+      <p class="mx-card-place">${HH.icon('globe')}${api.esc(ev.place)}</p>
+      <p>${api.esc(ev.text)}</p>
+      ${p ? `<button class="btn mx-card-open" data-open="${p.id}">${HH.icon(p.icon)}Open: ${api.esc(api.nameOf(p))}</button>` : ''}`;
+    card.hidden = false;
+    placePins();
+  }
+  function hideCard() { const c = root && root.querySelector('.mx-card'); if (c) c.hidden = true; focusId = null; if (root) placePins(); }
+
+  // jump to an event: its year, its place, and open its card
+  function focus(id) {
+    const ev = (HH.events || []).find(e => e.id === id);
+    if (!ev || !root) return;
+    stopPlay();
+    setYear(ev.year, false, true);
+    const [x, y] = proj(ev.at[0], ev.at[1]);
+    view.cx = x; view.cy = y; view.s = W / 260;
+    drawView();
+    showCard(id);
+  }
+
   function resize() {
     if (!root || !document.body.contains(root)) return;
     measure();
     drawView();
   }
 
-  HH.explore = { mount, resize, stop: stopPlayQuiet };
+  HH.explore = { mount, resize, focus, stop: stopPlayQuiet };
 })();

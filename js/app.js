@@ -569,16 +569,55 @@
     state.mode = null;
     document.body.dataset.mode = '';
     startEl.hidden = false;
+    renderToday();
     const last = store.get('mode', null);
     $$('.start-card').forEach(b => b.classList.toggle('last', b.dataset.mode === last));
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
   }
-  startEl.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+  startEl.addEventListener('click', e => {
+    const t = e.target.closest('[data-today]');
+    if (t) { setMode('map'); HH.explore.focus(t.dataset.today); return; }
+    const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode);
+  });
+
+  /* ---------- This day in history ---------- */
+  function renderToday() {
+    const box = $('#today');
+    const dated = (HH.events || []).filter(e => e.month && e.day);
+    if (!box || !dated.length) return;
+    const now = new Date();
+    const dayOfYear = (m, d) => Math.round((Date.UTC(2001, m - 1, d) - Date.UTC(2001, 0, 1)) / 864e5);
+    const today = dayOfYear(now.getMonth() + 1, now.getDate());
+    let best = null, bestGap = 999;
+    dated.forEach(e => {
+      const gap = (dayOfYear(e.month, e.day) - today + 365) % 365;
+      if (gap < bestGap) { best = e; bestGap = gap; }
+    });
+    // several events on the same day: pick one that changes each year
+    const same = dated.filter(e => e.month === best.month && e.day === best.day);
+    const ev = same[now.getFullYear() % same.length];
+    const p = byId[ev.period];
+    const head = bestGap === 0 ? 'On this day' : 'Coming up on ' + ev.day + ' ' + MONTHS[ev.month - 1];
+    const ago = now.getFullYear() - ev.year;
+    box.className = 'today era-' + (p ? p.era : 'modern');
+    box.innerHTML = `<p class="today-k">${HH.icon('star8')}${bestGap === 0 ? 'This day in history' : 'Coming up in history'}</p>
+      <p class="today-head">${esc(head)}, ${esc(fmtYear(ev.year))} <span>(${num(ago)} years ago)</span></p>
+      <h2>${esc(ev.title)}</h2>
+      <p class="today-text">${esc(ev.text)}</p>
+      <button class="btn today-go" data-today="${ev.id}">${HH.icon('globe')}See it on the map</button>`;
+  }
   $('#modeBtn').addEventListener('click', showStart);
 
   // what the map explorer needs from the app
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function eventDate(ev) {
+    if (ev.month && ev.day) return ev.day + ' ' + MONTHS[ev.month - 1] + ' ' + fmtYear(ev.year);
+    return (ev.year < 0 ? 'about ' : '') + fmtYear(ev.year);
+  }
   const mapApi = {
     periods: () => HH.periods,
+    byId: id => byId[id],
+    eventDate,
     open: id => openPeriod(id),
     nameOf, inMode, esc, num, roundNice, fmtYear, placeFor,
   };
