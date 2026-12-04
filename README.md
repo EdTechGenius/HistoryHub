@@ -8,7 +8,7 @@ When HistoryHub opens, a **This day in history** card (top right) shows an event
 
 - **Lower Primary (Years 1–3)**: the same timeline, simplified to the whole Cyprus row (the same as Upper Primary) plus the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
 - **Upper Primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
-- **Secondary (Years 7–9)**: the full Upper Primary timeline, plus five in-depth Cyprus knowledge organisers (Kingdom of Cyprus, Venetian, Ottoman and British Cyprus, and the Republic and the Cyprus Problem). These are based on the secondary History booklet *A History of Cyprus: From the Franks to Independence and Occupation*, and include its sources and interpretations. Cards with a Secondary organiser show a purple "7–9" badge.
+- **Secondary (Years 7–9)**: the full Upper Primary timeline, plus five in-depth Cyprus knowledge organisers (Kingdom of Cyprus, Venetian, Ottoman and British Cyprus, and the Republic and the Cyprus Problem). These are based on the secondary History booklet *A History of Cyprus: From the Franks to Independence and Occupation*, and include pictures from it. Cards with a Secondary organiser show a purple "7–9" badge.
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
@@ -83,5 +83,7 @@ The start screen photos come from Wikimedia Commons:
 - [Lascaux II cave painting replica](https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg) by Jack Versloot, licensed under CC BY 2.0.
 - [Othello Tower, Famagusta](https://commons.wikimedia.org/wiki/File:Famagusta_01-2017_img26_city_walls_Othello_Tower.jpg) by A.Savin, licensed under the Free Art License.
 - [World map, 1570](https://commons.wikimedia.org/wiki/File:OrteliusWorldMap1570.jpg) by Abraham Ortelius, public domain.
+
+The Secondary Cyprus organisers also include pictures from the secondary History booklet (`images/booklet/`). Only the department's own diagrams and historic, public-domain pictures (old maps, portraits, engravings and 19th-century prints) are used. Photos and illustrations from stock-photo or news websites are left out, because they may not be reused online.
 
 The credits are also shown on the start screen. Please keep them there if the photos are used.

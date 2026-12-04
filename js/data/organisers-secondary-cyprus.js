@@ -7,11 +7,13 @@
   the same periods use their primary organisers or summary cards.
 
   Fields are written for one reading level (no l/u versions).
-  sources: [title, question] from the booklet's sources and interpretations.
+  images: [file in images/booklet/, caption] pictures from the booklet that are free to use online.
+  extras: [heading, [points]] extra boxes, such as the Thirteen Points.
 */
 HH.secondary = {
 
   'lusignan-cyprus': {
+    images: [["booklet-map-cyprus.jpg", "An early printed map of Cyprus, from the front of the booklet."], ["booklet-frankish-courts.png", "How the Franks governed Cyprus: the King, the High Court and the Lower Court."], ["booklet-catherine-cornaro.jpg", "Portrait of Catherine Cornaro, the last Queen of Cyprus, c. 1500."]],
     title: 'The Kingdom of Cyprus',
     question: 'How did Frankish rule change Cyprus, and who benefited from it?',
     chapter: 'Chapter 1: The Kingdom of Cyprus (1192–1489)',
@@ -63,10 +65,6 @@ HH.secondary = {
       'The economy grew: grain, olive oil, carobs, wine, salt, metals, cotton and above all sugar were exported, and Cypriot wines and luxury fabrics were famous.',
       'Venice and Genoa won trading privileges, and their rivalry over Cyprus weakened the Lusignan kings’ control.'
     ],
-    sources: [
-      ['Interpretation A: Archimandrite Kyprianos, Chronological History of the Island of Cyprus', 'How does Kyprianos describe the relationship between the Frankish rulers and the Orthodox Cypriots? Why might an Orthodox churchman write in this way?'],
-      ['Interpretation B: N. Giorgka, Frankish Rule in Cyprus (1938)', 'Giorgka calls the period "an era of oppression for the Orthodox Church". How far does the evidence in this chapter support this view?']
-    ],
     legacy: [
       'Gothic buildings such as Bellapais Abbey and the former cathedrals of Nicosia and Famagusta are among the finest in the eastern Mediterranean.',
       'The survival of the Orthodox Church through persecution strengthened its role as the centre of Greek Cypriot identity.',
@@ -76,7 +74,7 @@ HH.secondary = {
       'Who benefited most from Frankish rule, and who suffered most? (significance)',
       'Why did the Lusignans try to impose the Latin Church, and why did it prove so difficult? (cause and consequence)',
       'Why did the kingdom decline in the late 1300s and 1400s? Rank the causes. (cause and consequence)',
-      'How useful are Interpretations A and B for understanding religion under the Franks? (interpretations)'
+      'Why did the Orthodox Church survive almost 300 years of Latin rule? (continuity)'
     ],
     notes: [
       'The Lusignan rulers were known as "Franks" because they came from western Europe, mainly France.',
@@ -85,6 +83,7 @@ HH.secondary = {
   },
 
   'venetian-cyprus': {
+    images: [["booklet-venetian-society.jpg", "Society in Venetian Cyprus: nobles and feudal lords, citizens, and peasants."], ["booklet-nicosia-1597.jpg", "Map showing Nicosia in 1597, inside its star-shaped Venetian walls."]],
     title: 'Venetian Cyprus',
     question: 'Why did Venice want Cyprus, and why could it not keep it?',
     chapter: 'Chapter 2: Venetian Cyprus (1489–1571)',
@@ -119,7 +118,7 @@ HH.secondary = {
       ['Catherine Cornaro', 'The last Queen of Cyprus, who handed the island to Venice in 1489.'],
       ['The Venetian governor', 'The most senior official, ruling with two advisers appointed by the Great Council of Venice.'],
       ['Marcantonio Bragadin', 'Captain of Famagusta, who defended the city for eleven months with about 7,000 men before surrendering.'],
-      ['Baumgarten', 'An Austrian traveller who described the Cypriots in 1508 (Source A).']
+      ['Baumgarten', 'An Austrian traveller who described the Cypriots in 1508.']
     ],
     where: 'Nicosia (the capital and largest city) and Famagusta were the only cities. Venice strengthened Kyrenia Castle, built new walls around Nicosia and turned Famagusta, with its Othello Tower, into one of the most heavily fortified cities in the eastern Mediterranean.',
     life: [
@@ -128,12 +127,6 @@ HH.secondary = {
       'Most people (80–85%) lived in villages, most of which had fewer than 100 inhabitants.',
       'Venice pressed Orthodox Cypriots to become Catholic, punishing some who refused, but Orthodox monasteries stayed open and Orthodox worship continued.',
       'The new defences were designed against cannon: Nicosia’s walls had a shorter perimeter to keep away from nearby hills, and Famagusta’s walls were up to 15 metres high and 8 metres thick.'
-    ],
-    sources: [
-      ['Source A: The Austrian traveller Baumgarten on the Cypriots (1508)', 'What impression does Baumgarten give of life for ordinary Cypriots? How reliable is a visitor’s account?'],
-      ['Source B: A report by Archbishop Constantius (1766)', 'This was written almost 200 years after Venetian rule ended. How does that affect its usefulness?'],
-      ['Source C: Paolo Paruta, The History of Venice (1658)', 'Paruta was a Venetian statesman. How might his background shape his account of the fall of Nicosia?'],
-      ['Source D: Antonio Graziani, The History of the War of Cyprus (1687)', 'Compare Sources C and D. Why might accounts of the siege of Famagusta differ?']
     ],
     legacy: [
       'The Venetian walls of Nicosia, with their eleven bastions, still surround the old city today.',
@@ -144,7 +137,7 @@ HH.secondary = {
       'Rank Venice’s reasons for wanting Cyprus. Which mattered most? (cause and consequence)',
       'Why did the new fortifications fail to stop the Ottoman conquest? (cause and consequence)',
       'Was life for most Cypriots better or worse under Venice than under the Franks? (change and continuity)',
-      'How do Sources C and D help us understand the fall of Cyprus? (evidence)'
+      'How did the age of gunpowder and cannon change the way Cyprus was defended? (change and continuity)'
     ],
     notes: [
       'Accounts of the sieges, including the size of the Ottoman army, vary greatly between sources and should be treated with care.',
@@ -153,6 +146,7 @@ HH.secondary = {
   },
 
   'ottoman-cyprus': {
+    images: [["booklet-population-1571.png", "Population of Cyprus before and after 1571."], ["booklet-orthodox-clothing.jpg", "Traditional clothing of Orthodox Christian Cypriots."], ["booklet-kyprianos.jpg", "Archbishop Kyprianos, executed on 9 July 1821."]],
     title: 'Ottoman Cyprus',
     question: 'How did Ottoman rule change Cypriot society, and why did it end?',
     chapter: 'Chapter 3: Ottoman Cyprus (1571–1878)',
@@ -166,7 +160,7 @@ HH.secondary = {
     moments: [
       ['1571', 'The Ottoman conquest is completed. Latins are expelled and the Orthodox Church becomes the official church.'],
       ['after 1571', 'Muslim settlers are moved to Cyprus and given free homes and land, and two years without taxes.'],
-      ['1670', 'The writer Noel Dominique Hurtel visits Cyprus (Source E).'],
+      ['1670', 'The writer Noel Dominique Hurtel visits Cyprus.'],
       ['1814', 'The Filiki Eteria (Society of Friends) is founded to free Greece from Ottoman rule.'],
       ['1820', 'Archbishop Kyprianos joins the Filiki Eteria.'],
       ['1821', 'The Greek Revolution begins. Cyprus does not revolt, but Cypriots send money, food and fighters.'],
@@ -195,8 +189,8 @@ HH.secondary = {
       ['The Dragoman of Cyprus', 'The most important political figure after the governor, with great political, economic and religious influence.'],
       ['Archbishop Kyprianos', 'Archbishop of Cyprus and a member of the Filiki Eteria, hanged by the Ottoman authorities on 9 July 1821.'],
       ['Küçük Mehmet', 'The Ottoman governor who ordered the executions of 1821.'],
-      ['Alexander Ypsilantis', 'A leader of the Filiki Eteria who wrote to Kyprianos in 1820 (Source F).'],
-      ['Ioannis Kapodistrias', 'The first governor of independent Greece, to whom a Cypriot committee wrote in 1828 (Source H).']
+      ['Alexander Ypsilantis', 'A leader of the Filiki Eteria who wrote to Kyprianos in 1820.'],
+      ['Ioannis Kapodistrias', 'The first governor of independent Greece, to whom a Cypriot committee wrote in 1828.']
     ],
     where: 'Nicosia was the capital and administrative centre. Cyprus was part of the Ottoman Empire, ruled from Constantinople (Istanbul). In the countryside many villages were either Greek or Turkish, while in the towns Christians and Muslims lived around their churches and mosques; over time, some mixed neighbourhoods formed.',
     life: [
@@ -205,13 +199,6 @@ HH.secondary = {
       'Greek and Turkish Cypriots worked side by side in most jobs, but the law favoured Muslims as the ruling group.',
       'Education was separate for Muslims and Christians. Church-funded Greek schools later helped spread Greek nationalist ideas.',
       'The Orthodox Church gained authority and acted as a tax-collecting partner of the government; almost all Catholic churches became Orthodox churches or mosques.'
-    ],
-    sources: [
-      ['Interpretation: Sant-Cassia, "Politics, Ethnicity and Religion in Cyprus during the Turkocratia"', 'Sant-Cassia argues that Orthodoxy was not oppressed as it had been under Venice. Do you agree? Use evidence.'],
-      ['Source E: Noel Dominique Hurtel, a writer who visited Cyprus (1670)', 'What does Hurtel suggest about conditions for Cypriots? What are the strengths and limits of a visitor’s view?'],
-      ['Source F: Letter from Alexander Ypsilantis to Archbishop Kyprianos (1820)', 'What does this letter reveal about links between Cyprus and the Greek Revolution?'],
-      ['Source G: Certificate for a Cypriot fighter of 1821', 'What does this source prove, and what can it not tell us?'],
-      ['Source H: The Cypriot Committee to Ioannis Kapodistrias (1828)', 'Why were some Greek Cypriots disappointed after 1830?']
     ],
     legacy: [
       'The Ottoman period created the Turkish Cypriot community, part of Cyprus ever since.',
@@ -231,6 +218,7 @@ HH.secondary = {
   },
 
   'british-cyprus': {
+    images: [["booklet-flag-1878.jpg", "The British flag raised in Nicosia in 1878, from The Illustrated London News."], ["booklet-carob-workers.jpg", "Cypriot workers with sacks of carobs, one of the island’s main exports."]],
     title: 'British Cyprus',
     question: 'Why did British rule end in a struggle for Enosis and independence?',
     chapter: 'Chapter 4: British Cyprus (1878–1960)',
@@ -290,12 +278,6 @@ HH.secondary = {
       'Towns grew, and a new middle class of teachers, lawyers and journalists appeared.',
       'Christians could worship freely, and the Orthodox Church led Greek Cypriot education and politics.',
       'Greek and Turkish Cypriots ran separate schools, which taught Greek and Turkish nationalism. Until 1955 the communities mostly lived peacefully together, including in mixed villages.'
-    ],
-    sources: [
-      ['Source I: Article in the Italian newspaper Bersagliere, 17 July 1878', 'What does this suggest about how Britain’s arrival was seen from outside Cyprus?'],
-      ['Source J: Memorandum of the Cypriot delegation to the Colonial Office (1889)', 'What were Cypriots’ main complaints about British rule?'],
-      ['Source K: K. Myrianthopoulos, Education in Cyprus during British rule (1946)', 'Why did education become an "arena for conflict"?'],
-      ['Source L: EOKA’s proclamation of armed struggle, 1 April 1955', 'What was the purpose of this proclamation? Who was its intended audience?']
     ],
     legacy: [
       'British law and administration shaped the legal and public services of the later Republic.',
@@ -363,6 +345,23 @@ HH.secondary = {
       ['Kofi Annan', 'UN Secretary-General whose plan for reunification was put to a vote in 2004.'],
       ['Nicos Anastasiades and Mustafa Akıncı', 'The Greek Cypriot and Turkish Cypriot leaders in the 2015–2017 negotiations.']
     ],
+    extras: [
+      ['Some of the Thirteen Points (1963)', [
+        'The right of veto of the President and Vice-President to be abandoned.',
+        'The Greek President of the House of Representatives and the Turkish Vice-President to be elected by the House as a whole.',
+        'The constitutional provisions requiring separate majorities for certain laws to be abolished.',
+        'Unified municipalities to be established.',
+        'The proportions of Greek and Turkish Cypriots in the public service and the forces to be changed to match the population ratio.'
+      ]],
+      ['What the Annan Plan (2004) proposed', [
+        'A federation of two states, a Greek Cypriot State and a Turkish Cypriot State, under a federal government.',
+        'A Presidential Council of six voting members (four Greek Cypriots and two Turkish Cypriots), chosen by parliament.',
+        'A president and vice-president from the Council, one from each community, alternating every 10 months during its five-year term.',
+        'A Senate of 48 members (24 from each community) and a Chamber of Deputies of 48 members, divided according to population.',
+        'A federal constitution, a constitution for each state, and a new flag and national anthem.',
+        'A limited right of return between the territories of the two communities.'
+      ]]
+    ],
     where: 'Nicosia is the capital and is divided by the Green Line. Kyrenia, on the north coast, is where Turkish troops landed in 1974. Britain’s bases are at Akrotiri (near Limassol) and Dhekelia (near Larnaca).',
     life: [
       'The 1960 constitution set quotas: 70% Greek Cypriot and 30% Turkish Cypriot in Parliament, the Council of Ministers, the civil service and the police, and 60:40 in a 2,000-strong army.',
@@ -370,11 +369,6 @@ HH.secondary = {
       'Laws on taxes, municipalities and elections needed separate majorities from both communities, which often led to deadlock.',
       'After 1974, families on both sides lost homes and loved ones; more than 3,000 people died, and around 1,500 Greek Cypriots and 450 Turkish Cypriots were reported missing.',
       'Today people can cross the Green Line at official crossing points, and many still hope for a solution.'
-    ],
-    sources: [
-      ['Source M: CIA Intelligence Report, 20 June 1974', 'What did US intelligence know about tensions before the coup? Why might this source have been written?'],
-      ['Source N: CIA National Intelligence Bulletin, 1 July 1974', 'How useful are these intelligence reports for explaining the events of July 1974?'],
-      ['Comparing perspectives', 'How do Greek Cypriot and Turkish Cypriot accounts describe 1963 and 1974 differently? Why do they differ?']
     ],
     legacy: [
       'Cyprus remains divided, with about 37% of its territory in the north under the control of the self-declared TRNC.',

@@ -322,7 +322,8 @@
   /* ---------- organiser dialog ---------- */
   const dlg = $('#org');
   const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[state.level === 'lower' ? 'l' : 'u'] : v;
-  const sourcesHTML = list => `<ul class="sources">${list.map(([t, q]) => `<li><b>${esc(t)}</b><span>${esc(q)}</span></li>`).join('')}</ul>`;
+  const galleryHTML = list => `<div class="gallery">${list.map(([f, c]) => `<figure><a href="images/booklet/${esc(f)}" target="_blank" rel="noopener"><img src="images/booklet/${esc(f)}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+    <p class="gallery-note">Pictures from the secondary History booklet. Click a picture to see it larger.</p>`;
   const forLevel = arr => (state.level === 'lower' ? arr.filter(a => a[2]) : arr);
   const ul = arr => `<ul class="bul">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
 
@@ -357,7 +358,8 @@
       if (o.people) s.push(['people', 'Famous people', 'head', `<ul class="people">${forLevel(o.people).map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>`]);
       if (o.where) s.push(['where', 'Where in the world?', 'globe', mapSVG(p) + `<p>${esc(pick(o.where))}</p>`]);
       if (o.life) s.push(['life', sec ? 'Government, society and daily life' : 'Daily life', 'roundhouse', ul(pick(o.life))]);
-      if (o.sources) s.push(['sources', 'Sources and interpretations', 'seal', sourcesHTML(o.sources), 'span']);
+      if (o.images) s.push(['pictures', 'Pictures from the booklet', 'brush', galleryHTML(o.images), 'span']);
+      (o.extras || []).forEach(([h, pts], i) => s.push(['extra' + i, h, 'scroll', ul(pts)]));
       if (o.evidence) s.push(['evidence', 'How do we know?', 'seal', ul(pick(o.evidence))]);
       if (o.legacy) s.push(['legacy', p.region === 'people' ? 'Why do we remember them?' : 'What did they leave behind?', 'column', ul(pick(o.legacy))]);
     } else {
@@ -368,7 +370,7 @@
     s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o || placeFor(p) ? '' : 'span']);
     if (o) {
       if (o.think) s.push(['think', L === 'lower' ? 'Talk about it' : 'Think like a historian', 'bull', ul(pick(o.think))]);
-      s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.notes ? `<h4>Teaching notes</h4>${ul(o.notes)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}${o.chapter ? `<h4>Source</h4><p>Secondary History booklet: <i>A History of Cyprus: From the Franks to Independence and Occupation</i>, ${esc(o.chapter)}.</p>` : ''}`, 'span']);
+      if (!isSec()) s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.notes ? `<h4>Teaching notes</h4>${ul(o.notes)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}${o.chapter ? `<h4>Source</h4><p>Secondary History booklet: <i>A History of Cyprus: From the Franks to Independence and Occupation</i>, ${esc(o.chapter)}.</p>` : ''}`, 'span']);
     }
     return s;
   }

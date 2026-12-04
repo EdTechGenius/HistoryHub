@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- HistoryHub icon: a bold H above a timeline in the five era colours -->
+  <rect width="64" height="64" rx="14" fill="#1b1f2e"/>
+  <path d="M17 10h9v14h12V10h9v35h-9V32H26v13h-9z" fill="#ffffff"/>
+  <rect x="8" y="50" width="48" height="6" rx="3" fill="#ffffff" opacity=".15"/>
+  <rect x="8" y="50" width="10" height="6" rx="3" fill="#b5502c"/>
+  <rect x="17.5" y="50" width="9.5" height="6" fill="#c48a12"/>
+  <rect x="27" y="50" width="10" height="6" fill="#2f6da6"/>
+  <rect x="37" y="50" width="9.5" height="6" fill="#2b8659"/>
+  <rect x="46" y="50" width="10" height="6" rx="3" fill="#a63a68"/>
+</svg>
