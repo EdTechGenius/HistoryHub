@@ -370,7 +370,7 @@
     s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o || placeFor(p) ? '' : 'span']);
     if (o) {
       if (o.think) s.push(['think', L === 'lower' ? 'Talk about it' : 'Think like a historian', 'bull', ul(pick(o.think))]);
-      s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.notes ? `<h4>Teaching notes</h4>${ul(o.notes)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}${o.chapter ? `<h4>Source</h4><p>Secondary History booklet: <i>A History of Cyprus: From the Franks to Independence and Occupation</i>, ${esc(o.chapter)}.</p>` : ''}`, 'span']);
+      if (!sec) s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.notes ? `<h4>Teaching notes</h4>${ul(o.notes)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}${o.chapter ? `<h4>Source</h4><p>Secondary History booklet: <i>A History of Cyprus: From the Franks to Independence and Occupation</i>, ${esc(o.chapter)}.</p>` : ''}`, 'span']);
     }
     return s;
   }
