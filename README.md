@@ -84,4 +84,6 @@ The start screen photos come from Wikimedia Commons:
 - [Othello Tower, Famagusta](https://commons.wikimedia.org/wiki/File:Famagusta_01-2017_img26_city_walls_Othello_Tower.jpg) by A.Savin, licensed under the Free Art License.
 - [World map, 1570](https://commons.wikimedia.org/wiki/File:OrteliusWorldMap1570.jpg) by Abraham Ortelius, public domain.
 
+The Secondary Cyprus organisers also include pictures from the secondary History booklet (`images/booklet/`). Only the department's own diagrams and historic, public-domain pictures (old maps, portraits, engravings and 19th-century prints) are used. Photos and illustrations from stock-photo or news websites are left out, because they may not be reused online.
+
 The credits are also shown on the start screen. Please keep them there if the photos are used.
