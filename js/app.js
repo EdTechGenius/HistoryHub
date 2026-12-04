@@ -58,7 +58,7 @@
   const lowerIds = new Set();
   (HH.lowerTimeline || []).forEach(([id, nm]) => { if (!byId[id]) return; lowerIds.add(id); if (nm) byId[id].lowerName = nm; });
   // On "Explore the Map", the Lower/Upper Primary switch decides which topics show
-  const effMode = () => (state.mode === 'map' ? 'upper' : state.mode);
+  const effMode = () => (state.mode === 'map' || state.mode === 'monarchs' ? 'upper' : state.mode);
   const nameOf = p => (effMode() === 'lower' && p.lowerName) || p.name;
   const inMode = p => (effMode() === 'lower' ? lowerIds.has(p.id) : !p.lowerOnly);
 
@@ -532,6 +532,10 @@
   }
   function render(keepScroll) {
     if (!state.mode) return;
+    if (state.mode === 'monarchs') {
+      if (!$('.mk', stage)) HH.monarchsView.mount(stage, {});
+      return;
+    }
     if (state.mode === 'map') {
       if ($('.mx', stage)) HH.explore.resize(); else HH.explore.mount(stage, mapApi);
       return;
@@ -564,12 +568,12 @@
     state.mode = m;
     state.tag = null; state.view = 'overview'; state.zoomOv = 1; state.hidden = new Set();
     state.cmpA = 'roman-britain'; state.cmpB = m === 'lower' ? 'ancient-egypt' : 'roman-cyprus';
-    state.level = m === 'map' || m === 'secondary' ? 'upper' : m;
+    state.level = m === 'map' || m === 'secondary' || m === 'monarchs' ? 'upper' : m;
     store.set('mode', m);
     document.body.dataset.mode = m;
     startEl.hidden = true;
-    $('#modeName').textContent = { lower: 'Lower Primary', upper: 'Upper Primary', secondary: 'Secondary', map: 'Explore the Map' }[m];
-    $('#modeYears').textContent = { lower: 'Years 1–3', upper: 'Years 4–6', secondary: 'Years 7–9', map: 'World history' }[m];
+    $('#modeName').textContent = { lower: 'Lower Primary', upper: 'Upper Primary', secondary: 'Secondary', map: 'Explore the Map', monarchs: 'Kings & Queens' }[m];
+    $('#modeYears').textContent = { lower: 'Years 1–3', upper: 'Years 4–6', secondary: 'Years 7–9', map: 'World history', monarchs: 'From 871 to today' }[m];
     if (HH.explore) HH.explore.stop();
     stage.innerHTML = '';
     render(false);
@@ -721,13 +725,14 @@
   let rt;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
     if (state.mode === 'map') HH.explore.resize();
+    else if (state.mode === 'monarchs') return;
     else if (state.mode && state.view !== 'compare') renderTimeline(true);
   }, 120); });
   window.addEventListener('hashchange', route);
 
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h === 'lower' || h === 'upper' || h === 'secondary' || h === 'map') { if (state.mode !== h) setMode(h); }
+    if (h === 'lower' || h === 'upper' || h === 'secondary' || h === 'map' || h === 'monarchs') { if (state.mode !== h) setMode(h); }
     else if (h === 'compare') { if (state.mode !== 'upper') setMode('upper'); if (state.view !== 'compare') setView('compare'); }
     else if (byId[h]) {
       if (!state.mode || (state.mode === 'lower' && !lowerIds.has(h))) setMode(lowerIds.has(h) ? 'lower' : 'upper');
