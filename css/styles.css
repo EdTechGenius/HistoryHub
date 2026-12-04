@@ -239,9 +239,13 @@ dialog.why-dlg::backdrop { background: rgba(17, 20, 32, .55); }
 @media (max-width: 860px) { .start-head { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- start screen: third box ---------- */
-.start-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.start-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.start-card.secondary { --c: #7a4bb3; }
+.start-inner { width: min(1320px, 100%); }
+.start-card .start-name { font-size: clamp(24px, 2.6vw, 34px); }
+.start-card .start-text { padding: 14px 18px 18px; }
 .start-card.explore { --c: var(--e-earlymodern); }
-@media (max-width: 980px) { .start-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .start-card.explore { grid-column: 1 / -1; } .start-card.explore .start-art { height: clamp(150px, 22vw, 220px); } }
+@media (max-width: 1100px) { .start-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .start-cards { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Explore the Map ---------- */
@@ -268,6 +272,14 @@ body[data-mode="map"] .app { grid-template-rows: auto minmax(0, 1fr); }
 .mx-alab.hidden-lab { opacity: 0; }
 .mx-toggle { display: flex; align-items: center; gap: 6px; margin: 8px 2px 0; font-size: 13.5px; font-weight: 500; cursor: pointer; }
 .mx-star { color: #e0a100; }
+/* ---------- Secondary organisers ---------- */
+.sec-badge { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: #7a4bb3; color: #fff; font-weight: 600; font-size: 13.5px; }
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.sources li { display: grid; gap: 3px; padding: 10px 12px; border-left: 4px solid var(--era); background: var(--surface); border-radius: 8px; }
+.sources b { font-size: 14.5px; }
+.sources span { color: var(--muted); font-size: 14px; }
+.card.sec-org::after { content: '7–9'; position: absolute; top: 10px; right: 5px; z-index: 3; background: #7a4bb3; color: #fff; font-size: 10.5px; font-weight: 600; border-radius: 999px; padding: 0 6px; line-height: 1.6; }
+.card.sec-org .card-body { padding-right: 34px; }
 .mx-ev .mx-dot { left: -14px; top: -14px; width: 28px; height: 28px; border-width: 2px; background: #fff7d6; color: #d49400; border-color: #d49400; }
 .mx-ev .mx-dot svg { width: 17px; height: 17px; }
 .mx-ev .mx-lab { top: 16px; border: 1.5px solid #e8c25a; }

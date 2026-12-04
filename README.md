@@ -8,6 +8,7 @@ When HistoryHub opens, a **This day in history** card (top right) shows an event
 
 - **Lower Primary (Years 1–3)**: the same timeline, simplified to the whole Cyprus row (the same as Upper Primary) plus the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
 - **Upper Primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
+- **Secondary (Years 7–9)**: the full Upper Primary timeline, plus five in-depth Cyprus knowledge organisers (Kingdom of Cyprus, Venetian, Ottoman and British Cyprus, and the Republic and the Cyprus Problem). These are based on the secondary History booklet *A History of Cyprus: From the Franks to Independence and Occupation*, and include its sources and interpretations. Cards with a Secondary organiser show a purple "7–9" badge.
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
@@ -50,6 +51,7 @@ All the content lives in `js/data/`, separate from the code:
 | `organisers-britain-1066.js` | Full organisers for Britain after 1066 |
 | `organisers-world.js` | Full organisers for the wider world |
 | `organisers-cyprus.js` | Full organisers for Cyprus |
+| `organisers-secondary-cyprus.js` | Secondary-only Cyprus organisers (1192 to today), based on the secondary History booklet |
 | `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
 | `events.js` | Curriculum events (for example the Battle of Hastings or Cyprus's independence): title, year, optional month and day, place on the map, linked period and a short description. Events with a month and day can appear in This day in history. |
 | `areas.js` | Simplified shaded areas for Explore the Map: which period, the years shown, and the outline points |
@@ -79,6 +81,7 @@ The start screen photos come from Wikimedia Commons:
 
 - [Pyramids of Giza](https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg) by Ricardo Liberato, licensed under CC BY-SA 2.0.
 - [Lascaux II cave painting replica](https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg) by Jack Versloot, licensed under CC BY 2.0.
+- [Othello Tower, Famagusta](https://commons.wikimedia.org/wiki/File:Famagusta_01-2017_img26_city_walls_Othello_Tower.jpg) by A.Savin, licensed under the Free Art License.
 - [World map, 1570](https://commons.wikimedia.org/wiki/File:OrteliusWorldMap1570.jpg) by Abraham Ortelius, public domain.
 
 The credits are also shown on the start screen. Please keep them there if the photos are used.

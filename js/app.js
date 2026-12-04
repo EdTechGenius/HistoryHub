@@ -44,11 +44,16 @@
   HH.periods.forEach(p => {
     if (p.end === 'today') { p.end = TODAY; p.ongoing = true; }
     p.hasOrg = !!HH.organisers[p.id];
+    p.hasSec = !!(HH.secondary && HH.secondary[p.id]);
     if (!p.dates) p.dates = 'c. ' + fmtYear(p.start) + ' to ' + (p.ongoing ? 'today' : (p.end < 1500 ? 'c. ' : '') + fmtYear(p.end));
     p.tags = p.tags || [];
   });
   const byId = Object.fromEntries(HH.periods.map(p => [p.id, p]));
   const orgPeriods = HH.periods.filter(p => p.hasOrg && !p.lowerOnly);
+  const isSec = () => state.mode === 'secondary';
+  // the organiser to show for a period on the current timeline
+  const orgOf = p => (isSec() && HH.secondary && HH.secondary[p.id]) || HH.organisers[p.id];
+  const hasOrgNow = p => p.hasOrg || (isSec() && p.hasSec);
   // Lower Primary timeline: the chosen topics
   const lowerIds = new Set();
   (HH.lowerTimeline || []).forEach(([id, nm]) => { if (!byId[id]) return; lowerIds.add(id); if (nm) byId[id].lowerName = nm; });
@@ -217,14 +222,15 @@
     const D = dims();
     const w = Math.max(x1 - x0 - 3, 4);
     const size = w >= 92 ? 'full' : w >= 46 ? 'mid' : w >= 24 ? 'icon' : 'thin';
-    const cls = ['card', 'era-' + p.era, 'sz-' + size, p.hasOrg ? 'has-org' : 'no-org'];
+    const cls = ['card', 'era-' + p.era, 'sz-' + size, hasOrgNow(p) ? 'has-org' : 'no-org'];
+    if (isSec() && p.hasSec) cls.push('sec-org');
     if (alt) cls.push('alt');
     if (clipped) cls.push('clip');
     if (hs) cls.push(hs.has(p.id) ? 'hit' : 'dim');
     const name = nameOf(p);
     const dates = clipped ? '← began ' + fmtShort(p.start) : fmtShort(p.start) + ' – ' + (p.ongoing ? 'today' : fmtShort(p.end));
     return `<button class="${cls.join(' ')}" style="left:${x0}px;top:${LANE_PAD + row * D.row}px;width:${w}px" data-id="${p.id}"
-      title="${esc(name)}: ${esc(p.dates)}" aria-label="${esc(name)}, ${esc(p.dates)}${p.hasOrg ? ', knowledge organiser' : ''}">
+      title="${esc(name)}: ${esc(p.dates)}" aria-label="${esc(name)}, ${esc(p.dates)}${hasOrgNow(p) ? ', knowledge organiser' : ''}">
       <span class="card-band"></span>
       <span class="card-body">${HH.icon(p.icon)}<span class="card-text"><span class="card-name">${esc(name)}</span><span class="card-dates">${esc(dates)}</span></span></span>
     </button>`;
@@ -316,6 +322,7 @@
   /* ---------- organiser dialog ---------- */
   const dlg = $('#org');
   const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[state.level === 'lower' ? 'l' : 'u'] : v;
+  const sourcesHTML = list => `<ul class="sources">${list.map(([t, q]) => `<li><b>${esc(t)}</b><span>${esc(q)}</span></li>`).join('')}</ul>`;
   const forLevel = arr => (state.level === 'lower' ? arr.filter(a => a[2]) : arr);
   const ul = arr => `<ul class="bul">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
 
@@ -331,7 +338,7 @@
       : `<p>While <b>${esc(nameOf(p))}</b> was happening (${esc(p.dates)}), these were happening too:</p>`;
     return intro +
       groups.map(([r, ps]) => `<div class="same-group"><h4>${esc(r.name)}</h4><div class="chips">${ps.map(o =>
-        `<button class="chip era-${o.era} chip-period${o.hasOrg ? ' has-org' : ''}" data-open="${o.id}">${HH.icon(o.icon)}${esc(nameOf(o))}</button>`).join('')}</div></div>`).join('');
+        `<button class="chip era-${o.era} chip-period${hasOrgNow(o) ? ' has-org' : ''}" data-open="${o.id}">${HH.icon(o.icon)}${esc(nameOf(o))}</button>`).join('')}</div></div>`).join('');
   }
   function currentLanesAll() {
     const keep = state.hidden; state.hidden = new Set();
@@ -339,7 +346,8 @@
   }
 
   function sectionsFor(p) {
-    const o = HH.organisers[p.id];
+    const o = orgOf(p);
+    const sec = isSec() && p.hasSec;
     const L = state.level;
     const s = [];
     if (o) {
@@ -348,7 +356,8 @@
       if (o.words) s.push(['words', 'Key words', 'book', `<dl class="words">${forLevel(o.words).map(w => `<div><dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd></div>`).join('')}</dl>`]);
       if (o.people) s.push(['people', 'Famous people', 'head', `<ul class="people">${forLevel(o.people).map(w => `<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>`]);
       if (o.where) s.push(['where', 'Where in the world?', 'globe', mapSVG(p) + `<p>${esc(pick(o.where))}</p>`]);
-      if (o.life) s.push(['life', 'Daily life', 'roundhouse', ul(pick(o.life))]);
+      if (o.life) s.push(['life', sec ? 'Government, society and daily life' : 'Daily life', 'roundhouse', ul(pick(o.life))]);
+      if (o.sources) s.push(['sources', 'Sources and interpretations', 'seal', sourcesHTML(o.sources), 'span']);
       if (o.evidence) s.push(['evidence', 'How do we know?', 'seal', ul(pick(o.evidence))]);
       if (o.legacy) s.push(['legacy', p.region === 'people' ? 'Why do we remember them?' : 'What did they leave behind?', 'column', ul(pick(o.legacy))]);
     } else {
@@ -359,13 +368,14 @@
     s.push(['same', 'At the same time…', 'compass', sameTimeHTML(p), o || placeFor(p) ? '' : 'span']);
     if (o) {
       if (o.think) s.push(['think', L === 'lower' ? 'Talk about it' : 'Think like a historian', 'bull', ul(pick(o.think))]);
-      s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}`, 'span']);
+      s.push(['teacher', 'Teacher notes', 'shield', `${o.myths ? `<h4>Common misconceptions</h4>${ul(o.myths)}` : ''}${o.notes ? `<h4>Teaching notes</h4>${ul(o.notes)}` : ''}${o.curriculum ? `<h4>Curriculum link</h4><p>${esc(o.curriculum)}</p>` : ''}${o.chapter ? `<h4>Source</h4><p>Secondary History booklet: <i>A History of Cyprus: From the Franks to Independence and Occupation</i>, ${esc(o.chapter)}.</p>` : ''}`, 'span']);
     }
     return s;
   }
 
   function renderOrganiser(p) {
-    const o = HH.organisers[p.id];
+    const o = orgOf(p);
+    const sec = isSec() && p.hasSec;
     const region = regionsById[p.region], era = erasById[p.era];
     const secs = sectionsFor(p);
     const canRead = 'speechSynthesis' in window;
@@ -375,13 +385,13 @@
         <div class="org-art">${HH.scene(p.id, p.icon)}</div>
         <div class="org-badge">${HH.icon(p.icon)}</div>
         <div class="org-title">
-          <p class="org-kicker">${p.region === 'people' ? 'Famous people' : esc(region.name) + ' · ' + esc(era.name) + ' · ' + (o ? 'Knowledge organiser' : 'Summary card')}</p>
-          <h2 id="orgTitle">${esc(nameOf(p))}</h2>
+          <p class="org-kicker">${p.region === 'people' ? 'Famous people' : esc(region.name) + ' · ' + esc(era.name) + ' · ' + (sec ? 'Secondary knowledge organiser' : o ? 'Knowledge organiser' : 'Summary card')}</p>
+          <h2 id="orgTitle">${esc(sec && o.title ? o.title : nameOf(p))}</h2>
           <p class="org-dates">${esc(p.dates)}</p>
           ${o ? `<p class="org-q"><span>Enquiry question</span>${esc(pick(o.question))}</p>` : ''}
           <div class="org-actions">
-            ${levelToggleHTML('org-level')}
-            ${o && !p.lowerOnly && state.mode !== 'map' ? `<button class="btn" data-act="compare">${HH.icon('bow')}Compare</button><button class="btn" data-act="print">${HH.icon('scroll')}Print</button>` : ''}
+            ${sec ? '<span class="sec-badge">Years 7–9</span>' : levelToggleHTML('org-level')}
+            ${o && !sec && !p.lowerOnly && state.mode !== 'map' ? `<button class="btn" data-act="compare">${HH.icon('bow')}Compare</button><button class="btn" data-act="print">${HH.icon('scroll')}Print</button>` : ''}
           </div>
         </div>
         <button class="btn icon-btn close" data-act="close" aria-label="Close">✕</button>
@@ -552,12 +562,12 @@
     state.mode = m;
     state.tag = null; state.view = 'overview'; state.zoomOv = 1; state.hidden = new Set();
     state.cmpA = 'roman-britain'; state.cmpB = m === 'lower' ? 'ancient-egypt' : 'roman-cyprus';
-    state.level = m === 'map' ? 'upper' : m;
+    state.level = m === 'map' || m === 'secondary' ? 'upper' : m;
     store.set('mode', m);
     document.body.dataset.mode = m;
     startEl.hidden = true;
-    $('#modeName').textContent = { lower: 'Lower Primary', upper: 'Upper Primary', map: 'Explore the Map' }[m];
-    $('#modeYears').textContent = { lower: 'Years 1–3', upper: 'Years 4–6', map: 'World history' }[m];
+    $('#modeName').textContent = { lower: 'Lower Primary', upper: 'Upper Primary', secondary: 'Secondary', map: 'Explore the Map' }[m];
+    $('#modeYears').textContent = { lower: 'Years 1–3', upper: 'Years 4–6', secondary: 'Years 7–9', map: 'World history' }[m];
     if (HH.explore) HH.explore.stop();
     stage.innerHTML = '';
     render(false);
@@ -715,7 +725,7 @@
 
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (h === 'lower' || h === 'upper' || h === 'map') { if (state.mode !== h) setMode(h); }
+    if (h === 'lower' || h === 'upper' || h === 'secondary' || h === 'map') { if (state.mode !== h) setMode(h); }
     else if (h === 'compare') { if (state.mode !== 'upper') setMode('upper'); if (state.view !== 'compare') setView('compare'); }
     else if (byId[h]) {
       if (!state.mode || (state.mode === 'lower' && !lowerIds.has(h))) setMode(lowerIds.has(h) ? 'lower' : 'upper');
