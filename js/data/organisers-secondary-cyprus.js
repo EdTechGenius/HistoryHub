@@ -7,7 +7,6 @@
   the same periods use their primary organisers or summary cards.
 
   Fields are written for one reading level (no l/u versions).
-  sources: [title, question, extract] from the booklet's sources and interpretations.
   images: [file in images/booklet/, caption] pictures from the booklet that are free to use online.
   extras: [heading, [points]] extra boxes, such as the Thirteen Points.
 */
@@ -66,10 +65,6 @@ HH.secondary = {
       'The economy grew: grain, olive oil, carobs, wine, salt, metals, cotton and above all sugar were exported, and Cypriot wines and luxury fabrics were famous.',
       'Venice and Genoa won trading privileges, and their rivalry over Cyprus weakened the Lusignan kings’ control.'
     ],
-    sources: [
-      ["Interpretation A: Archimandrite Kyprianos, Chronological History of the Island of Cyprus", "What does Kyprianos say about how power was shared in the Kingdom of Cyprus? Who held the most power?", "“Having called to a common assembly all the rulers, nobles, barons, and feudal lords, the King established, with the vote of all, a Royal Council, to which he gave the name High Court. To this council, he gave the supervision of all political affairs, reserving for himself, as King, the supremacy of authority during decisions. He established a second court and gave them the supervision of certain civil affairs and the provision of life, to which he gave the name Lower Court.”"],
-      ["Interpretation B: N. Giorgka, Frankish Rule in Cyprus (1938)", "What impression does this give of Famagusta under the Franks? Who do you think shared in this wealth, and who did not?", "“There were 80 or 90 or 100 ships, small and large, that took and brought merchandise to Cyprus from Egypt and Syria, one after another, worth hundreds of thousands of florins (gold coins). One can say that in Cyprus, and specifically in Famagusta, the pure gold of Arabia, precious stones, spices, beautiful camlets, perfumes, gold-woven and silk fabrics, and all the riches of the world intersected – riches that could suffice for all the needs of the Christian world and adorn its secular and sinful kings.”"]
-    ],
     legacy: [
       'Gothic buildings such as Bellapais Abbey and the former cathedrals of Nicosia and Famagusta are among the finest in the eastern Mediterranean.',
       'The survival of the Orthodox Church through persecution strengthened its role as the centre of Greek Cypriot identity.',
@@ -79,7 +74,7 @@ HH.secondary = {
       'Who benefited most from Frankish rule, and who suffered most? (significance)',
       'Why did the Lusignans try to impose the Latin Church, and why did it prove so difficult? (cause and consequence)',
       'Why did the kingdom decline in the late 1300s and 1400s? Rank the causes. (cause and consequence)',
-      'How useful are Interpretations A and B for understanding religion under the Franks? (interpretations)'
+      'Why did the Orthodox Church survive almost 300 years of Latin rule? (continuity)'
     ],
     notes: [
       'The Lusignan rulers were known as "Franks" because they came from western Europe, mainly France.',
@@ -123,7 +118,7 @@ HH.secondary = {
       ['Catherine Cornaro', 'The last Queen of Cyprus, who handed the island to Venice in 1489.'],
       ['The Venetian governor', 'The most senior official, ruling with two advisers appointed by the Great Council of Venice.'],
       ['Marcantonio Bragadin', 'Captain of Famagusta, who defended the city for eleven months with about 7,000 men before surrendering.'],
-      ['Baumgarten', 'An Austrian traveller who described the Cypriots in 1508 (Source A).']
+      ['Baumgarten', 'An Austrian traveller who described the Cypriots in 1508.']
     ],
     where: 'Nicosia (the capital and largest city) and Famagusta were the only cities. Venice strengthened Kyrenia Castle, built new walls around Nicosia and turned Famagusta, with its Othello Tower, into one of the most heavily fortified cities in the eastern Mediterranean.',
     life: [
@@ -132,12 +127,6 @@ HH.secondary = {
       'Most people (80–85%) lived in villages, most of which had fewer than 100 inhabitants.',
       'Venice pressed Orthodox Cypriots to become Catholic, punishing some who refused, but Orthodox monasteries stayed open and Orthodox worship continued.',
       'The new defences were designed against cannon: Nicosia’s walls had a shorter perimeter to keep away from nearby hills, and Famagusta’s walls were up to 15 metres high and 8 metres thick.'
-    ],
-    sources: [
-      ["Source A: The Austrian traveller Baumgarten on the Cypriots (1508)", "What impression does Baumgarten give of life for ordinary Cypriots? How reliable is a visitor’s account?", "“Moreover, the inhabitants of Cyprus are slaves of the Venetians; they are forced to pay the state one-third of their production and income, regardless of whether their harvest is corn, wine, oil, or anything else. Furthermore, every man among them is obligated to work for the state two days a week, wherever they may choose to employ him, and even worse, there is an annual tax and other debts imposed upon them, with which the poor people are oppressed and exploited, struggling to maintain their soul and body together.”"],
-      ["Source B: A report by Archbishop Constantius (1766)", "This was written almost 200 years after Venetian rule ended, by an Orthodox archbishop. How does that affect its usefulness?", "“Force, sophistry, and threats were daily used against the Orthodox: they were daily oppressed, and their clergy harassed. Some of the bishops and priests were driven into heterodoxy; others, like Archbishop Esaias, fled into far lands; others again, who refused to conform, like Archbishop Neophytus, were banished. Moreover, they compelled the priests and monks, with their congregations, to conform to the Latin rite, and communicate with them, and to acknowledge the Pope.”"],
-      ["Source C: Paolo Paruta, The History of Venice (1658)", "Paruta was a Venetian statesman. How might his background shape his account of the fall of Nicosia?", "“The Turks ran without any order or discipline all over the city, plundering the houses, destroying the churches, dishonouring matrons, violating virgins, and putting all to the sword, without any distinction either of sex, age, or condition. The Turks slew that day above 20,000 persons.”"],
-      ["Source D: Antonio Graziani, The History of the War of Cyprus (1687)", "Compare Sources C and D. What are the strengths and weaknesses of each for understanding the fall of Cyprus?", "“Unfortunate Bragadin escaped this slaughter to satisfy the tyrant’s lust for suffering. Mustafa, wanting to make him suffer more than death, put his dagger to his throat three times, but the distinguished Christian looked at it fearlessly. After cutting off his nose and ears, he was thrown chained into a hole.”"]
     ],
     legacy: [
       'The Venetian walls of Nicosia, with their eleven bastions, still surround the old city today.',
@@ -148,7 +137,7 @@ HH.secondary = {
       'Rank Venice’s reasons for wanting Cyprus. Which mattered most? (cause and consequence)',
       'Why did the new fortifications fail to stop the Ottoman conquest? (cause and consequence)',
       'Was life for most Cypriots better or worse under Venice than under the Franks? (change and continuity)',
-      'How do Sources C and D help us understand the fall of Cyprus? (evidence)'
+      'How did the age of gunpowder and cannon change the way Cyprus was defended? (change and continuity)'
     ],
     notes: [
       'Accounts of the sieges, including the size of the Ottoman army, vary greatly between sources and should be treated with care.',
@@ -171,7 +160,7 @@ HH.secondary = {
     moments: [
       ['1571', 'The Ottoman conquest is completed. Latins are expelled and the Orthodox Church becomes the official church.'],
       ['after 1571', 'Muslim settlers are moved to Cyprus and given free homes and land, and two years without taxes.'],
-      ['1670', 'The writer Noel Dominique Hurtel visits Cyprus (Source E).'],
+      ['1670', 'The writer Noel Dominique Hurtel visits Cyprus.'],
       ['1814', 'The Filiki Eteria (Society of Friends) is founded to free Greece from Ottoman rule.'],
       ['1820', 'Archbishop Kyprianos joins the Filiki Eteria.'],
       ['1821', 'The Greek Revolution begins. Cyprus does not revolt, but Cypriots send money, food and fighters.'],
@@ -200,8 +189,8 @@ HH.secondary = {
       ['The Dragoman of Cyprus', 'The most important political figure after the governor, with great political, economic and religious influence.'],
       ['Archbishop Kyprianos', 'Archbishop of Cyprus and a member of the Filiki Eteria, hanged by the Ottoman authorities on 9 July 1821.'],
       ['Küçük Mehmet', 'The Ottoman governor who ordered the executions of 1821.'],
-      ['Alexander Ypsilantis', 'A leader of the Filiki Eteria who wrote to Kyprianos in 1820 (Source F).'],
-      ['Ioannis Kapodistrias', 'The first governor of independent Greece, to whom a Cypriot committee wrote in 1828 (Source H).']
+      ['Alexander Ypsilantis', 'A leader of the Filiki Eteria who wrote to Kyprianos in 1820.'],
+      ['Ioannis Kapodistrias', 'The first governor of independent Greece, to whom a Cypriot committee wrote in 1828.']
     ],
     where: 'Nicosia was the capital and administrative centre. Cyprus was part of the Ottoman Empire, ruled from Constantinople (Istanbul). In the countryside many villages were either Greek or Turkish, while in the towns Christians and Muslims lived around their churches and mosques; over time, some mixed neighbourhoods formed.',
     life: [
@@ -210,13 +199,6 @@ HH.secondary = {
       'Greek and Turkish Cypriots worked side by side in most jobs, but the law favoured Muslims as the ruling group.',
       'Education was separate for Muslims and Christians. Church-funded Greek schools later helped spread Greek nationalist ideas.',
       'The Orthodox Church gained authority and acted as a tax-collecting partner of the government; almost all Catholic churches became Orthodox churches or mosques.'
-    ],
-    sources: [
-      ["Interpretation: Sant-Cassia, “Politics, Ethnicity and Religion in Cyprus during the Turkocratia”", "Sant-Cassia argues that Cyprus suffered a serious decline under Ottoman rule. How far do you agree? Use evidence from this chapter.", "“There is no doubt that Cyprus suffered a serious decline during the Ottoman period. Governors were appointed for short periods and were more interested in extracting as much revenue as possible to make their bid pay. There was no investment in the infrastructure, and the island was probably in a worse state in 1878 than when the Turks captured it from the Venetians.”"],
-      ["Source E: Noel Dominique Hurtel, a writer who visited Cyprus (1670)", "What does Hurtel suggest about conditions for Christian Cypriots, and why some converted to Islam? What are the strengths and limits of a visitor’s view?", "“The Greeks and other Christian inhabitants cannot be but poor on account of the ill-treatment and tyranny which they suffer from the Turks in their persons and property. Three Greeks who were of our company when we went to see the church of S. Sophia at Nicosia told us that they paid, each of them, as their annual tribute eight piastres. Besides this payment they are obliged to still give their Governor the fifth part of what income they have. Very many of them, unable to bear any longer this cruel tyranny, wish to turn Turk.”"],
-      ["Source F: Letter from Alexander Ypsilantis to Archbishop Kyprianos (1820)", "What does this letter reveal about links between Cyprus and the Greek Revolution? Why might it be worded so carefully?", "“The most patriotic gentleman Demetrios Iatros has assured me of the generous contribution that Your Holiness has promised towards the School of the Peloponnese. Therefore, as general overseer of this school, I consider it my indispensable duty to express my gratitude to Your Holiness and to inform you that the opening of the school is approaching. For this reason, I am sending the honourable Antonios Pelopidas […] to receive whatever Your Holiness is pleased to send from your promised portion, whether in cash, food supply, or other goods.”"],
-      ["Source G: Certificate for a Cypriot fighter of 1821", "What does this source prove about Cypriot involvement in the Greek Revolution, and what can it not tell us?", "“Mr. Michael, Cypriot, in 1821 came to the Peloponnese with the late Captain Nikolas Zerbas and was under my leadership in the siege of Tripoli. He fought bravely, both himself and his comrades, in the battles of Valtetzion, Trikorfon, and the fortress of Grana, where he was seriously wounded and treated in Vitan. After his recovery, he came to the siege of Navplion and remained until its capture. He also participated in all the battles against Dramali from the beginning to the end and in Navplion showed bravery in the battles and courage; therefore, in recognition of all these things, I give him this certificate and recommend him.”"],
-      ["Source H: The Cypriot Committee to Ioannis Kapodistrias (1828)", "How did these Greek Cypriots feel about Greece’s independence? Why?", "“While congratulating our common mother, Greece, which after so many struggles sees today her glorious deeds crowned on her beloved land... we, the unfortunate Cypriots, present our miserable situation before Your Excellency’s philanthropy... and already, while we hoped to dock in the Greek harbour, we are threatened with a terrible shipwreck. At this moment, Most Excellent and God-appointed Man, our tears flow.”"]
     ],
     legacy: [
       'The Ottoman period created the Turkish Cypriot community, part of Cyprus ever since.',
@@ -296,12 +278,6 @@ HH.secondary = {
       'Towns grew, and a new middle class of teachers, lawyers and journalists appeared.',
       'Christians could worship freely, and the Orthodox Church led Greek Cypriot education and politics.',
       'Greek and Turkish Cypriots ran separate schools, which taught Greek and Turkish nationalism. Until 1955 the communities mostly lived peacefully together, including in mixed villages.'
-    ],
-    sources: [
-      ["Source I: Article in the Italian newspaper Bersagliere, 17 July 1878", "How did the crowd react to the British flag being raised? Why did they have such high hopes?", "“The fact that the raising of the English flag would take place shortly had been widely rumoured throughout the city, and for this reason, the area had been occupied by a multitude of people. The crowd, like a wave ‘rolling’ in a rushing and foam-crowned sea, moved with momentum, applauded vibrantly, and shouted with one voice ‘Long Live England! Long Live Queen Victoria.’ Cheers and exclamations were very natural, since apart from other psychological reasons there was the hope, or rather the certainty, that the new regime would be entirely and, in every way, opposite to the previous one and would bring to the island the blessings of a Free State.”"],
-      ["Source J: Memorandum of the Cypriot delegation to the Colonial Office (1889)", "According to this source, why were Cypriots growing poorer under British rule?", "“The chief cause of the economic anomalies in Cyprus, which brings about the progressive impoverishment of the inhabitants... is the annual extraction from the island of the £92,000 paid to the Porte. This sum represents a very large part of the circulating capital of the island, and its systematic withdrawal prevents any accumulation of wealth, leaving the population at the mercy of the first bad harvest.”"],
-      ["Source K: K. Myrianthopoulos, Education in Cyprus during British rule (1946)", "What does this source show about education in Cyprus? Why might the writer have included the size of the government grant?", "“There are 413 schools in Cyprus with 20,621 students. Of these, 269 are Christian schools and 144 are Muslim. With the exception of the Pancyprian Gymnasium, the five Greek Higher Schools, and one Muslim High School, all others are elementary schools. The government grant for all the schools on the island is £4,254. The grant is very small, and many requests have been made to the government for an increase, but in vain.”"],
-      ["Source L: EOKA’s proclamation of armed struggle, signed by Georgios Grivas, 1 April 1955", "What was the purpose of this proclamation, and who was its intended audience? How does its language try to persuade?", "“With God’s help, with faith in the righteousness of the struggle, with the aid of all Hellenism and the help of all Cypriots, we hereby take on the struggle to rid us of the British yoke. […] The time has come to show the world that if international diplomacy is unfair and cowardly, the Cypriot psyche is brave and if the powers that be do not want to grant us our freedom, we will claim it with our own HANDS and BLOOD. Let us show the world once more that a Greek’s neck will not tolerate the noose. The struggle will be hard; the occupier has the means and the numbers. However, we have the SOUL, and JUSTICE on our side. And that is why we shall be victorious. Global envoys, take a look at your own actions. It is a disgrace in the 20th century for a nation to have to shed blood to gain its freedom. […] Hellenes, wherever you are, hear our voice: Go forth, all united for the liberation of Cyprus.”"]
     ],
     legacy: [
       'British law and administration shaped the legal and public services of the later Republic.',
@@ -393,11 +369,6 @@ HH.secondary = {
       'Laws on taxes, municipalities and elections needed separate majorities from both communities, which often led to deadlock.',
       'After 1974, families on both sides lost homes and loved ones; more than 3,000 people died, and around 1,500 Greek Cypriots and 450 Turkish Cypriots were reported missing.',
       'Today people can cross the Green Line at official crossing points, and many still hope for a solution.'
-    ],
-    sources: [
-      ["Source M: CIA Intelligence Report, 20 June 1974", "What does this report reveal about the situation in Cyprus a month before the coup? Why might the CIA have been watching Cyprus closely?", "“EOKA-B, the Greek Cypriot terrorist organisation which favours enosis, recently launched a new offensive against the Makarios government. In the past two weeks EOKA-B has been responsible for a series of explosions and four political murders. Police have responded by arresting over sixty alleged EOKA-B supporters.”"],
-      ["Source N: CIA National Intelligence Bulletin, 1 July 1974", "What tension does this report predict? How useful are Sources M and N for explaining the events of July 1974?", "“Tensions between [Greece and Cyprus] are expected to increase if president Makarios continues to implement plans for removing Greek influence from the Cypriot National Guard. Makarios is determined to assume total control of the Cypriot armed forces, and thus prevent the Greek-officered National Guard from providing support to EOKA-B.”"],
-      ['Comparing perspectives', 'How do Greek Cypriot and Turkish Cypriot accounts describe 1963 and 1974 differently? Why do they differ?']
     ],
     legacy: [
       'Cyprus remains divided, with about 37% of its territory in the north under the control of the self-declared TRNC.',

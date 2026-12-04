@@ -322,7 +322,6 @@
   /* ---------- organiser dialog ---------- */
   const dlg = $('#org');
   const pick = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v[state.level === 'lower' ? 'l' : 'u'] : v;
-  const sourcesHTML = list => `<ul class="sources">${list.map(([t, q, x]) => `<li><b>${esc(t)}</b>${x ? `<blockquote>${esc(x)}</blockquote>` : ''}<span class="src-q">${esc(q)}</span></li>`).join('')}</ul>`;
   const galleryHTML = list => `<div class="gallery">${list.map(([f, c]) => `<figure><a href="images/booklet/${esc(f)}" target="_blank" rel="noopener"><img src="images/booklet/${esc(f)}" alt="${esc(c)}" loading="lazy"></a><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
     <p class="gallery-note">Pictures from the secondary History booklet. Click a picture to see it larger.</p>`;
   const forLevel = arr => (state.level === 'lower' ? arr.filter(a => a[2]) : arr);
@@ -361,7 +360,6 @@
       if (o.life) s.push(['life', sec ? 'Government, society and daily life' : 'Daily life', 'roundhouse', ul(pick(o.life))]);
       if (o.images) s.push(['pictures', 'Pictures from the booklet', 'brush', galleryHTML(o.images), 'span']);
       (o.extras || []).forEach(([h, pts], i) => s.push(['extra' + i, h, 'scroll', ul(pts)]));
-      if (o.sources) s.push(['sources', 'Sources and interpretations', 'seal', sourcesHTML(o.sources), 'span']);
       if (o.evidence) s.push(['evidence', 'How do we know?', 'seal', ul(pick(o.evidence))]);
       if (o.legacy) s.push(['legacy', p.region === 'people' ? 'Why do we remember them?' : 'What did they leave behind?', 'column', ul(pick(o.legacy))]);
     } else {

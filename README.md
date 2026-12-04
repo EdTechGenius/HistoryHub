@@ -8,7 +8,7 @@ When HistoryHub opens, a **This day in history** card (top right) shows an event
 
 - **Lower Primary (Years 1–3)**: the same timeline, simplified to the whole Cyprus row (the same as Upper Primary) plus the Years 1–3 topics (Stone Age, Bronze Age, Iron Age, Ancient Egypt, Romans, Pompeii, Vikings, Normans, Pirates, Victorians, Past and present, Journey into space), with the Years 1–3 reading level.
 - **Upper Primary (Years 4–6)**: the full world timeline, with the Years 4–6 reading level.
-- **Secondary (Years 7–9)**: the full Upper Primary timeline, plus five in-depth Cyprus knowledge organisers (Kingdom of Cyprus, Venetian, Ottoman and British Cyprus, and the Republic and the Cyprus Problem). These are based on the secondary History booklet *A History of Cyprus: From the Franks to Independence and Occupation*, and include its sources and interpretations. Cards with a Secondary organiser show a purple "7–9" badge.
+- **Secondary (Years 7–9)**: the full Upper Primary timeline, plus five in-depth Cyprus knowledge organisers (Kingdom of Cyprus, Venetian, Ottoman and British Cyprus, and the Republic and the Cyprus Problem). These are based on the secondary History booklet *A History of Cyprus: From the Franks to Independence and Occupation*, and include pictures from it. Cards with a Secondary organiser show a purple "7–9" badge.
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
