@@ -12,6 +12,8 @@ When HistoryHub opens, a **This day in history** card (top right) shows an event
 
 The **Change** button in the header goes back to the choice. Links can also open a timeline directly: `index.html#lower` or `index.html#upper`.
 
+- **Kings & Queens**: every monarch from Alfred the Great (871) to King Charles III. It opens with a short **Before England** story map: the Anglo-Saxon kingdoms around 800, the Viking raids and Great Army (793–865), the Danelaw (878) and the first kingdom of England (927). You step through it with Next, and Viking ships sail in. Below that is a vertical timeline with a full-width card for each monarch, grouped into coloured bands for each royal house. Each card shows a large portrait, name and nickname, reign dates and length, how they were related to the monarch before, what they are famous for and a **Horrible history!** fact. Every monarch has a short fact file. Twelve key monarchs (Alfred, Athelstan, Cnut, William I, Richard I, John, Richard III, Henry VIII, Elizabeth I, Charles I, Victoria and Elizabeth II) have a full fact file: how they became king or queen, key events, famous for, how the reign ended, a family snapshot and an **interview** with prepared questions and answers (no AI and no logins). A child-friendly chart at the end shows how each reign ended.
+
 - **Explore the Map**: a world map you can drag and zoom with a time slider along the bottom. Drag the slider (or press ▶ Play) to travel through time. Icons pop up where each period happened, and clicking one opens its knowledge organiser. It shows every period and area, as on Upper Primary. **Shaded areas** show how far empires and kingdoms stretched at the chosen date (for example the Roman Empire growing and shrinking), with a switch to turn them off. These outlines are simplified and approximate.
 
 The full timeline includes:
@@ -55,6 +57,8 @@ All the content lives in `js/data/`, separate from the code:
 | `organisers-topics.js` | Pompeii, Castles & Crusaders, Pirates, Past and present, Journey into space, History of Australia |
 | `events.js` | Curriculum events (for example the Battle of Hastings or Cyprus's independence): title, year, optional month and day, place on the map, linked period and a short description. Events with a month and day can appear in This day in history. |
 | `areas.js` | Simplified shaded areas for Explore the Map: which period, the years shown, and the outline points |
+| `monarchs.js` | Kings & Queens: royal houses (names, dates and colours) and every monarch. A monarch with `full: true` also has the full fact file and interview. |
+| `monarch-portraits.js` | Which monarchs have a portrait in `images/monarchs/`, with each portrait's artist and licence |
 | `places.js` | Map areas and labelled places for each period. The first place listed is where the period's icon appears on Explore the Map. |
 
 - **Changing the Lower Primary topics**: edit `curriculum.js`. Add or remove a period id, and optionally give it a simpler name.
@@ -82,8 +86,11 @@ The start screen photos come from Wikimedia Commons:
 - [Pyramids of Giza](https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg) by Ricardo Liberato, licensed under CC BY-SA 2.0.
 - [Lascaux II cave painting replica](https://commons.wikimedia.org/wiki/File:Lascaux_II.jpg) by Jack Versloot, licensed under CC BY 2.0.
 - [Othello Tower, Famagusta](https://commons.wikimedia.org/wiki/File:Famagusta_01-2017_img26_city_walls_Othello_Tower.jpg) by A.Savin, licensed under the Free Art License.
+- [Portrait of Henry VIII](https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger,_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg) by Hans Holbein the Younger, public domain.
 - [World map, 1570](https://commons.wikimedia.org/wiki/File:OrteliusWorldMap1570.jpg) by Abraham Ortelius, public domain.
 
 The Secondary Cyprus organisers also include pictures from the secondary History booklet (`images/booklet/`). Only the department's own diagrams and historic, public-domain pictures (old maps, portraits, engravings and 19th-century prints) are used. Photos and illustrations from stock-photo or news websites are left out, because they may not be reused online.
+
+The Kings & Queens portraits (`images/monarchs/`) also come from Wikimedia Commons. They are all public domain or under a Creative Commons licence, and each fact file names the artist and licence. Many early portraits were painted long after the monarch died, so they show what later artists imagined.
 
 The credits are also shown on the start screen. Please keep them there if the photos are used.
