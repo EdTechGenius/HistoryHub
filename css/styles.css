@@ -379,34 +379,47 @@ body[data-mode="map"] .app, body[data-mode="monarchs"] .app { grid-template-rows
 .mk-next { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .mk-next:hover { background: color-mix(in srgb, var(--ink) 85%, var(--bg)); }
 
-.mk-line { position: relative; padding-left: 26px; }
-.mk-line::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--line); }
-.mk-house { position: relative; margin-bottom: 26px; }
-.mk-house::before { content: ''; position: absolute; left: -17px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: var(--hc); }
-.mk-band { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 16px; margin-bottom: 12px; border-radius: 14px; background: var(--hc); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
-.mk-band h2 { margin: 0; font: 600 22px/1.1 var(--display); }
-.mk-band span { font-weight: 500; opacity: .92; }
-.mk-card { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; margin: 0 0 14px; padding: 14px; border-radius: 18px; background: var(--surface); border: 2px solid color-mix(in srgb, var(--hc) 35%, var(--line)); }
-.mk-card::before { content: ''; position: absolute; left: -24px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 4px solid var(--hc); }
-.mk-card.full { border-color: var(--hc); box-shadow: 0 6px 18px color-mix(in srgb, var(--hc) 18%, transparent); }
-.mk-pbtn { padding: 0; border: 0; background: none; border-radius: 12px; overflow: hidden; align-self: start; }
-.mk-portrait { display: block; width: 190px; height: 230px; object-fit: cover; object-position: 50% 20%; border-radius: 12px; background: color-mix(in srgb, var(--hc) 14%, var(--surface-2)); }
-.mk-noportrait { display: grid; place-items: center; color: color-mix(in srgb, var(--hc) 60%, var(--surface)); }
-.mk-noportrait svg { width: 45%; }
-.mk-body h3 { margin: 2px 0 2px; font: 600 clamp(24px, 2.6vw, 30px)/1.1 var(--display); }
+.mk-line { position: relative; --gut: 96px; --med: 68px; --lx: 46px; }
+.mk-house { position: relative; padding: 0 0 34px var(--gut); }
+/* a faint track, and the coloured "water" that fills it as you scroll */
+.mk-house::before { content: ''; position: absolute; left: calc(var(--lx) - 1px); top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px); }
+.mk-flow { position: absolute; left: calc(var(--lx) - 3px); top: 0; width: 6px; height: var(--fill, 0px); border-radius: 3px; background: var(--hc); }
+.mk-drop { position: absolute; left: calc(var(--lx) - 7px); top: calc(var(--fill, 0px) - 8px); width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--hc); opacity: 0; transition: opacity .2s; }
+.mk-house.dripping .mk-drop { opacity: 1; }
+.mk-band { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 8px 14px; margin: 0 0 22px calc(var(--lx) - var(--gut) - 4px); border-radius: 12px; background: var(--hc); color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.12); opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; }
+.mk-house.in .mk-band { opacity: 1; transform: none; }
+.mk-band h2 { margin: 0; font: 600 20px/1.1 var(--display); }
+.mk-band span { font-weight: 500; opacity: .92; font-size: 14.5px; }
+.mk-card { position: relative; max-width: 780px; margin: 0 0 30px; }
+.mk-pbtn { position: absolute; left: calc(var(--lx) - var(--gut) - var(--med) / 2); top: 0; z-index: 1; width: var(--med); height: var(--med); padding: 0; border-radius: 50%; overflow: hidden; border: 4px solid var(--hc); background: var(--surface); box-shadow: 0 3px 10px rgba(0,0,0,.15); transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.mk-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.mk-noportrait { display: grid; place-items: center; color: var(--hc); background: color-mix(in srgb, var(--hc) 12%, var(--surface)); }
+.mk-noportrait svg { width: 56%; }
+.mk-body { position: relative; padding: 12px 16px 14px; border-radius: 16px; background: var(--surface); border: 2px solid color-mix(in srgb, var(--hc) 35%, var(--line)); opacity: 0; transform: translateX(-14px); transition: opacity .45s .1s, transform .45s .1s; }
+.mk-body::before { content: ''; position: absolute; left: -10px; top: 24px; width: 14px; height: 14px; background: inherit; border-left: 2px solid color-mix(in srgb, var(--hc) 35%, var(--line)); border-bottom: 2px solid color-mix(in srgb, var(--hc) 35%, var(--line)); transform: rotate(45deg); }
+.mk-card.full .mk-body, .mk-card.full .mk-body::before { border-color: var(--hc); }
+.mk-card.in .mk-pbtn { transform: none; }
+.mk-card.in .mk-body { opacity: 1; transform: none; }
+.mk-body h3 { margin: 0 0 2px; font: 600 clamp(21px, 2.2vw, 25px)/1.15 var(--display); }
 .mk-body h3 button { all: unset; cursor: pointer; }
 .mk-body h3 button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .mk-nick { color: color-mix(in srgb, var(--hc) 75%, var(--ink)); font-weight: 500; }
-.mk-reign { margin: 0 0 6px; font-size: 15.5px; }
-.mk-rel { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-weight: 600; font-size: 14.5px; color: color-mix(in srgb, var(--hc) 70%, var(--ink)); }
-.mk-rel .ico { width: 18px; height: 18px; flex: none; }
-.mk-famous { margin: 0 0 8px; font-size: 16px; }
-.mk-fun { margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: #fff4d6; border: 2px dashed #e0a100; color: #3b2f12; font-size: 15px; }
+.mk-reign { margin: 0 0 4px; font-size: 15px; }
+.mk-rel { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-weight: 600; font-size: 14px; color: color-mix(in srgb, var(--hc) 70%, var(--ink)); }
+.mk-rel .ico { width: 17px; height: 17px; flex: none; }
+.mk-famous { margin: 0 0 8px; font-size: 15.5px; }
+.mk-fun { margin: 0 0 10px; padding: 7px 11px; border-radius: 10px; background: #fff4d6; border: 2px dashed #e0a100; color: #3b2f12; font-size: 14.5px; }
 .mk-fun b { color: #b35c00; }
-.mk-badge, .mk-age { display: inline-block; margin: 0 6px 4px 0; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.mk-badge, .mk-age { display: inline-block; margin: 0 6px 4px 0; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .mk-badge { background: var(--hc); color: #fff; }
 .mk-age { background: color-mix(in srgb, var(--hc) 14%, var(--surface)); color: color-mix(in srgb, var(--hc) 70%, var(--ink)); border: 1px solid color-mix(in srgb, var(--hc) 40%, transparent); }
+.mk-open { padding: 5px 11px; font-size: 14px; }
 .mk-open .ico { color: var(--hc); }
+@media (prefers-reduced-motion: reduce) { .mk-band, .mk-pbtn, .mk-body { transition: none; } }
+@media (max-width: 640px) {
+  .mk-line { --gut: 62px; --med: 48px; --lx: 26px; }
+  .mk-pbtn { border-width: 3px; }
+}
 
 .mk-deaths { margin: 30px 0 10px; padding: 18px; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--line); }
 .mk-deaths h2 { margin: 0; font: 600 28px/1.1 var(--display); }
@@ -454,9 +467,6 @@ dialog.mk-dlg .mk-file { max-height: inherit; height: 94vh; height: 94dvh; overf
 .mk-fnav { display: flex; justify-content: space-between; gap: 10px; padding: 0 22px 20px; }
 @media (max-width: 760px) {
   .mk-story { grid-template-columns: minmax(0, 1fr); }
-  .mk-card { grid-template-columns: minmax(0, 1fr); }
-  .mk-pbtn { justify-self: start; }
-  .mk-portrait { width: 100%; max-width: 320px; height: 300px; }
   .mk-fhead { grid-template-columns: minmax(0, 1fr); }
   .mk-fportrait { width: 160px; height: 200px; }
   .mk-drow { grid-template-columns: minmax(0, 1fr); }

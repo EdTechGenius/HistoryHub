@@ -124,6 +124,7 @@
         const h = houseOf(m.house);
         if (last) html += '</div>';
         html += `<div class="mk-house" style="--hc:${h.color}" id="house-${h.id}">
+          <i class="mk-flow" aria-hidden="true"></i><i class="mk-drop" aria-hidden="true"></i>
           <header class="mk-band"><h2>${esc(h.name)}</h2><span>${esc(h.span)}${h.note ? ' · ' + esc(h.note) : ''}</span></header>`;
         last = m.house;
       }
@@ -131,6 +132,27 @@
     });
     return html + '</div>';
   }
+
+  /* The line grows like dripping water as you scroll, and each monarch pops up when it arrives. */
+  function grow() {
+    if (!root || !root.isConnected) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = root.getBoundingClientRect();
+    const point = box.top + root.clientHeight * 0.7;
+    root.querySelectorAll('.mk-house').forEach(hs => {
+      const r = hs.getBoundingClientRect();
+      const fill = still ? r.height : Math.max(0, Math.min(r.height, point - r.top));
+      hs.style.setProperty('--fill', fill + 'px');
+      hs.classList.toggle('dripping', fill > 0 && fill < r.height);
+      hs.classList.toggle('in', fill > 0);
+    });
+    root.querySelectorAll('.mk-card').forEach(c => {
+      c.classList.toggle('in', still || c.getBoundingClientRect().top + 30 < point);
+    });
+  }
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; grow(); }); } };
+
   function deathChartHTML() {
     const groups = Object.entries(HH.deathTypes).map(([k, [label, color]]) => [k, label, color, HH.monarchs.filter(m => m.death[0] === k)]).filter(g => g[3].length);
     const max = Math.max(...groups.map(g => g[3].length));
@@ -237,6 +259,9 @@
     </div></div>`;
     root = stage.querySelector('.mk');
     showStep(0);
+    root.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    grow();
     root.addEventListener('click', e => {
       const o = e.target.closest('[data-open]'); if (o) return openFile(o.dataset.open);
       const s = e.target.closest('[data-step]'); if (s) return showStep(Number(s.dataset.step));
